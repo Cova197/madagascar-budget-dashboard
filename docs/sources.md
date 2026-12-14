@@ -17,7 +17,7 @@ Mise à jour : 2026-12-14.
 | 2021 | Loi n° 2020-013 | ✅ 📝 | `LFI-2021_loi.pdf` | AN (r2) `archives_textes/pl/2020-013/` | Contient le tableau récapitulatif par institution |
 | 2022 | Projet de loi n° 018/2021 | ✅ 📝 | `LFI-2022_projet-loi.pdf`, `_tome1/2/3.pdf` | AN (r2) `depot_textes/pl/018-2021/` | ⚠️ Version **projet**, à comparer avec la loi votée. Le Tome 1 a peu de texte |
 | 2023 | Loi n° 2022-0?? | ⬜ | | Non trouvé | |
-| 2024 | Loi n° 2023-021 | 🔍 | | CNLEGIS `L2023-021-VF.pdf` (PDF confirmé, téléchargement interrompu) | |
+| 2024 | Loi n° 2023-021 | ✅ 📝 | `LFI-2024_loi.pdf` | CNLEGIS `L2023-021-VF.pdf` | Extraite, tous les contrôles passent |
 | 2025 | Loi n° 2024-025 | ✅ 📝 | `LFI-2025_loi.pdf`, `LFI-2025_volume2.pdf` | CABRI ; aussi CNLEGIS `L2024-025-VF.pdf` | |
 | 2026 | Loi n° 2025-021 du 20/12/2025 | ⬜ | | Pas encore en PDF en ligne (`L2025-021-VF` absent) | LFR 2026 : CNLEGIS `L2026-004-VF.pdf` |
 

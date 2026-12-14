@@ -461,6 +461,246 @@ annee,fichier_source,page,section,institution,nature,montant_milliers_ariary,cat
 2022,LFI-2022_projet-loi.pdf,146,haute_cour_justice,HAUTE COUR DE JUSTICE,invest_interne,0,investissement
 2022,LFI-2022_projet-loi.pdf,146,operations_ordre,MINISTERE DE L'ECONOMIE ET DES FINANCES,invest_interne,0,investissement
 2022,LFI-2022_projet-loi.pdf,146,operations_ordre,MINISTERE DE L'ENVIRONNEMENT ET DU DEVELOPPEMENT DURABLE,invest_interne,0,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,PRESIDENCE DE LA REPUBLIQUE,solde,19558891,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,SENAT,solde,0,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,ASSEMBLEE NATIONALE,solde,0,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,HAUTE COUR CONSTITUTIONNELLE,solde,0,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,PRIMATURE,solde,8282973,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,CONSEIL DU FAMPIHAVANANA MALAGASY,solde,0,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,COMMISSION ELECTORALE NATIONALE INDEPENDANTE,solde,0,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA DEFENSE NATIONALE,solde,462743752,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DES AFFAIRES ETRANGERES,solde,60074641,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA JUSTICE,solde,144698036,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'INTERIEUR ET DE LA DECENTRALISATION,solde,44700658,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'ECONOMIE ET DES FINANCES,solde,605729576,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA SECURITE PUBLIQUE,solde,197332465,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,"MINISTERE DE L'INDUSTRIE, DU COMMERCE ET DE LA CONSOMMATION",solde,20125402,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'AMENAGEMENT DU TERRITOIRE ET DES SERVICES FONCIERS,solde,26792207,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,"MINISTERE DU TRAVAIL, DE L'EMPLOI, DE LA FONCTION PUBLIQUE ET DES LOIS SOCIALES",solde,26408204,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DU TOURISME,solde,5551587,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'ENSEIGNEMENT SUPERIEUR ET DE LA RECHERCHE SCIENTIFIQUE,solde,205387370,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'ENVIRONNEMENT ET DU DEVELOPPEMENT DURABLE,solde,22078058,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'EDUCATION NATIONALE,solde,1374498363,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DES TRANSPORTS ET DE LA METEOROLOGIE,solde,6412308,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA SANTE PUBLIQUE,solde,283032074,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA COMMUNICATION ET DE LA CULTURE,solde,15589512,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DES TRAVAUX PUBLICS,solde,11256999,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DES MINES ET DES RESSOURCES STRATEGIQUES,solde,5982946,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'ENERGIE ET DES HYDROCARBURES,solde,4774846,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,"MINISTERE DE L'EAU, DE L'ASSAINISSEMENT ET DE L'HYGIENE",solde,7654336,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,"MINISTERE DE L'AGRICULTURE, DE L'ELEVAGE",solde,30515542,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA PECHE ET DE L'ECONOMIE BLEUE,solde,6959583,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'ENSEIGNEMENT TECHNIQUE ET DE LA FORMATION PROFESSIONNELLE,solde,71180134,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'ARTISANAT ET DES METIERS,solde,2700295,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,"MINISTERE DU DEVELOPPEMENT NUMERIQUE, DE LA TRANSFORMATION DIGITALE, DES POSTES ET DES TELECOMMUNICATIONS",solde,1474622,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,"MINISTERE DE LA POPULATION, DE LA PROTECTION SOCIALE ET DE LA PROMOTION DE LA FEMME",solde,10146552,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA JEUNESSE ET DES SPORTS,solde,17954173,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,SECRETARIAT D'ETAT CHARGE DES NOUVELLES VILLES ET DE L'HABITAT,solde,1925624,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,SECRETARIAT D'ETAT CHARGE DE LA GENDARMERIE,solde,384998977,fonctionnement
+2024,LFI-2024_loi.pdf,78,organes_constitutionnels,HAUT CONSEIL POUR LA DEFENSE DE LA DEMOCRATIE ET DE L'ETAT DE DROIT (HCDDED),solde,0,fonctionnement
+2024,LFI-2024_loi.pdf,78,organes_constitutionnels,COMMISSION NATIONALE INDEPENDANTE DES DROITS DE L'HOMME (CNIDH),solde,0,fonctionnement
+2024,LFI-2024_loi.pdf,78,haute_cour_justice,HAUTE COUR DE JUSTICE,solde,335094,fonctionnement
+2024,LFI-2024_loi.pdf,78,operations_ordre,MINISTERE DE L'ECONOMIE ET DES FINANCES,solde,0,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,PRESIDENCE DE LA REPUBLIQUE,indemnites,26637339,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,SENAT,indemnites,14143184,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,ASSEMBLEE NATIONALE,indemnites,47866624,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,HAUTE COUR CONSTITUTIONNELLE,indemnites,5977960,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,PRIMATURE,indemnites,14825882,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,CONSEIL DU FAMPIHAVANANA MALAGASY,indemnites,4826000,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,COMMISSION ELECTORALE NATIONALE INDEPENDANTE,indemnites,12857557,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA DEFENSE NATIONALE,indemnites,41221587,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DES AFFAIRES ETRANGERES,indemnites,3921787,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA JUSTICE,indemnites,9563715,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'INTERIEUR ET DE LA DECENTRALISATION,indemnites,28150,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'ECONOMIE ET DES FINANCES,indemnites,21716375,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA SECURITE PUBLIQUE,indemnites,400800,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,"MINISTERE DE L'INDUSTRIE, DU COMMERCE ET DE LA CONSOMMATION",indemnites,2723840,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'AMENAGEMENT DU TERRITOIRE ET DES SERVICES FONCIERS,indemnites,43100,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,"MINISTERE DU TRAVAIL, DE L'EMPLOI, DE LA FONCTION PUBLIQUE ET DES LOIS SOCIALES",indemnites,198290,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DU TOURISME,indemnites,24319,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'ENSEIGNEMENT SUPERIEUR ET DE LA RECHERCHE SCIENTIFIQUE,indemnites,286912,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'ENVIRONNEMENT ET DU DEVELOPPEMENT DURABLE,indemnites,743486,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'EDUCATION NATIONALE,indemnites,28388091,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DES TRANSPORTS ET DE LA METEOROLOGIE,indemnites,39085,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA SANTE PUBLIQUE,indemnites,618257,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA COMMUNICATION ET DE LA CULTURE,indemnites,41738,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DES TRAVAUX PUBLICS,indemnites,54290,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DES MINES ET DES RESSOURCES STRATEGIQUES,indemnites,270000,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'ENERGIE ET DES HYDROCARBURES,indemnites,291000,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,"MINISTERE DE L'EAU, DE L'ASSAINISSEMENT ET DE L'HYGIENE",indemnites,33700,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,"MINISTERE DE L'AGRICULTURE, DE L'ELEVAGE",indemnites,61660,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA PECHE ET DE L'ECONOMIE BLEUE,indemnites,33758,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'ENSEIGNEMENT TECHNIQUE ET DE LA FORMATION PROFESSIONNELLE,indemnites,4068552,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'ARTISANAT ET DES METIERS,indemnites,54150,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,"MINISTERE DU DEVELOPPEMENT NUMERIQUE, DE LA TRANSFORMATION DIGITALE, DES POSTES ET DES TELECOMMUNICATIONS",indemnites,29400,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,"MINISTERE DE LA POPULATION, DE LA PROTECTION SOCIALE ET DE LA PROMOTION DE LA FEMME",indemnites,51732,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA JEUNESSE ET DES SPORTS,indemnites,49776,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,SECRETARIAT D'ETAT CHARGE DES NOUVELLES VILLES ET DE L'HABITAT,indemnites,2154600,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,SECRETARIAT D'ETAT CHARGE DE LA GENDARMERIE,indemnites,4785800,fonctionnement
+2024,LFI-2024_loi.pdf,78,organes_constitutionnels,HAUT CONSEIL POUR LA DEFENSE DE LA DEMOCRATIE ET DE L'ETAT DE DROIT (HCDDED),indemnites,0,fonctionnement
+2024,LFI-2024_loi.pdf,78,organes_constitutionnels,COMMISSION NATIONALE INDEPENDANTE DES DROITS DE L'HOMME (CNIDH),indemnites,0,fonctionnement
+2024,LFI-2024_loi.pdf,78,haute_cour_justice,HAUTE COUR DE JUSTICE,indemnites,3071000,fonctionnement
+2024,LFI-2024_loi.pdf,78,operations_ordre,MINISTERE DE L'ECONOMIE ET DES FINANCES,indemnites,0,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,PRESIDENCE DE LA REPUBLIQUE,biens_services,31226323,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,SENAT,biens_services,7533170,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,ASSEMBLEE NATIONALE,biens_services,37948353,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,HAUTE COUR CONSTITUTIONNELLE,biens_services,5324887,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,PRIMATURE,biens_services,9674538,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,CONSEIL DU FAMPIHAVANANA MALAGASY,biens_services,1896503,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,COMMISSION ELECTORALE NATIONALE INDEPENDANTE,biens_services,3615353,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA DEFENSE NATIONALE,biens_services,34103012,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DES AFFAIRES ETRANGERES,biens_services,20278639,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA JUSTICE,biens_services,38158658,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'INTERIEUR ET DE LA DECENTRALISATION,biens_services,35101340,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'ECONOMIE ET DES FINANCES,biens_services,135859399,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA SECURITE PUBLIQUE,biens_services,27008417,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,"MINISTERE DE L'INDUSTRIE, DU COMMERCE ET DE LA CONSOMMATION",biens_services,3679427,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'AMENAGEMENT DU TERRITOIRE ET DES SERVICES FONCIERS,biens_services,3707221,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,"MINISTERE DU TRAVAIL, DE L'EMPLOI, DE LA FONCTION PUBLIQUE ET DES LOIS SOCIALES",biens_services,3712716,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DU TOURISME,biens_services,3848258,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'ENSEIGNEMENT SUPERIEUR ET DE LA RECHERCHE SCIENTIFIQUE,biens_services,5401314,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'ENVIRONNEMENT ET DU DEVELOPPEMENT DURABLE,biens_services,11685981,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'EDUCATION NATIONALE,biens_services,39696623,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DES TRANSPORTS ET DE LA METEOROLOGIE,biens_services,3812399,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA SANTE PUBLIQUE,biens_services,22216641,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA COMMUNICATION ET DE LA CULTURE,biens_services,11658971,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DES TRAVAUX PUBLICS,biens_services,6503317,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DES MINES ET DES RESSOURCES STRATEGIQUES,biens_services,10987913,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'ENERGIE ET DES HYDROCARBURES,biens_services,2481308,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,"MINISTERE DE L'EAU, DE L'ASSAINISSEMENT ET DE L'HYGIENE",biens_services,4696201,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,"MINISTERE DE L'AGRICULTURE, DE L'ELEVAGE",biens_services,5451707,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA PECHE ET DE L'ECONOMIE BLEUE,biens_services,5134364,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'ENSEIGNEMENT TECHNIQUE ET DE LA FORMATION PROFESSIONNELLE,biens_services,14190301,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'ARTISANAT ET DES METIERS,biens_services,3367590,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,"MINISTERE DU DEVELOPPEMENT NUMERIQUE, DE LA TRANSFORMATION DIGITALE, DES POSTES ET DES TELECOMMUNICATIONS",biens_services,3535318,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,"MINISTERE DE LA POPULATION, DE LA PROTECTION SOCIALE ET DE LA PROMOTION DE LA FEMME",biens_services,31247086,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA JEUNESSE ET DES SPORTS,biens_services,4642879,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,SECRETARIAT D'ETAT CHARGE DES NOUVELLES VILLES ET DE L'HABITAT,biens_services,3315718,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,SECRETARIAT D'ETAT CHARGE DE LA GENDARMERIE,biens_services,22766757,fonctionnement
+2024,LFI-2024_loi.pdf,78,organes_constitutionnels,HAUT CONSEIL POUR LA DEFENSE DE LA DEMOCRATIE ET DE L'ETAT DE DROIT (HCDDED),biens_services,0,fonctionnement
+2024,LFI-2024_loi.pdf,78,organes_constitutionnels,COMMISSION NATIONALE INDEPENDANTE DES DROITS DE L'HOMME (CNIDH),biens_services,0,fonctionnement
+2024,LFI-2024_loi.pdf,78,haute_cour_justice,HAUTE COUR DE JUSTICE,biens_services,362983,fonctionnement
+2024,LFI-2024_loi.pdf,78,operations_ordre,MINISTERE DE L'ECONOMIE ET DES FINANCES,biens_services,2477205000,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,PRESIDENCE DE LA REPUBLIQUE,transferts,22991235,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,SENAT,transferts,400000,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,ASSEMBLEE NATIONALE,transferts,1538766,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,HAUTE COUR CONSTITUTIONNELLE,transferts,183529,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,PRIMATURE,transferts,10606287,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,CONSEIL DU FAMPIHAVANANA MALAGASY,transferts,56644,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,COMMISSION ELECTORALE NATIONALE INDEPENDANTE,transferts,267043,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA DEFENSE NATIONALE,transferts,1128299,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DES AFFAIRES ETRANGERES,transferts,13428332,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA JUSTICE,transferts,5505862,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'INTERIEUR ET DE LA DECENTRALISATION,transferts,135590823,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'ECONOMIE ET DES FINANCES,transferts,1394778677,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA SECURITE PUBLIQUE,transferts,1774806,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,"MINISTERE DE L'INDUSTRIE, DU COMMERCE ET DE LA CONSOMMATION",transferts,23358300,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'AMENAGEMENT DU TERRITOIRE ET DES SERVICES FONCIERS,transferts,2030966,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,"MINISTERE DU TRAVAIL, DE L'EMPLOI, DE LA FONCTION PUBLIQUE ET DES LOIS SOCIALES",transferts,2288080,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DU TOURISME,transferts,3251027,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'ENSEIGNEMENT SUPERIEUR ET DE LA RECHERCHE SCIENTIFIQUE,transferts,84216891,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'ENVIRONNEMENT ET DU DEVELOPPEMENT DURABLE,transferts,1281816,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'EDUCATION NATIONALE,transferts,145976913,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DES TRANSPORTS ET DE LA METEOROLOGIE,transferts,2116503,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA SANTE PUBLIQUE,transferts,46311873,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA COMMUNICATION ET DE LA CULTURE,transferts,1743279,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DES TRAVAUX PUBLICS,transferts,6359338,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DES MINES ET DES RESSOURCES STRATEGIQUES,transferts,842677,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'ENERGIE ET DES HYDROCARBURES,transferts,2230850,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,"MINISTERE DE L'EAU, DE L'ASSAINISSEMENT ET DE L'HYGIENE",transferts,3256300,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,"MINISTERE DE L'AGRICULTURE, DE L'ELEVAGE",transferts,9182196,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA PECHE ET DE L'ECONOMIE BLEUE,transferts,10694579,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'ENSEIGNEMENT TECHNIQUE ET DE LA FORMATION PROFESSIONNELLE,transferts,1460379,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'ARTISANAT ET DES METIERS,transferts,508000,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,"MINISTERE DU DEVELOPPEMENT NUMERIQUE, DE LA TRANSFORMATION DIGITALE, DES POSTES ET DES TELECOMMUNICATIONS",transferts,164100,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,"MINISTERE DE LA POPULATION, DE LA PROTECTION SOCIALE ET DE LA PROMOTION DE LA FEMME",transferts,3165560,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA JEUNESSE ET DES SPORTS,transferts,10826978,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,SECRETARIAT D'ETAT CHARGE DES NOUVELLES VILLES ET DE L'HABITAT,transferts,1776201,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,SECRETARIAT D'ETAT CHARGE DE LA GENDARMERIE,transferts,1045900,fonctionnement
+2024,LFI-2024_loi.pdf,78,organes_constitutionnels,HAUT CONSEIL POUR LA DEFENSE DE LA DEMOCRATIE ET DE L'ETAT DE DROIT (HCDDED),transferts,2105290,fonctionnement
+2024,LFI-2024_loi.pdf,78,organes_constitutionnels,COMMISSION NATIONALE INDEPENDANTE DES DROITS DE L'HOMME (CNIDH),transferts,2107711,fonctionnement
+2024,LFI-2024_loi.pdf,78,haute_cour_justice,HAUTE COUR DE JUSTICE,transferts,6567,fonctionnement
+2024,LFI-2024_loi.pdf,78,operations_ordre,MINISTERE DE L'ECONOMIE ET DES FINANCES,transferts,0,fonctionnement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,PRESIDENCE DE LA REPUBLIQUE,invest_externe,96573908,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,SENAT,invest_externe,0,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,ASSEMBLEE NATIONALE,invest_externe,0,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,HAUTE COUR CONSTITUTIONNELLE,invest_externe,0,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,PRIMATURE,invest_externe,279953874,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,CONSEIL DU FAMPIHAVANANA MALAGASY,invest_externe,0,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,COMMISSION ELECTORALE NATIONALE INDEPENDANTE,invest_externe,0,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA DEFENSE NATIONALE,invest_externe,5172427,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DES AFFAIRES ETRANGERES,invest_externe,0,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA JUSTICE,invest_externe,14310783,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'INTERIEUR ET DE LA DECENTRALISATION,invest_externe,243915002,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'ECONOMIE ET DES FINANCES,invest_externe,397871975,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA SECURITE PUBLIQUE,invest_externe,0,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,"MINISTERE DE L'INDUSTRIE, DU COMMERCE ET DE LA CONSOMMATION",invest_externe,79851068,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'AMENAGEMENT DU TERRITOIRE ET DES SERVICES FONCIERS,invest_externe,101814324,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,"MINISTERE DU TRAVAIL, DE L'EMPLOI, DE LA FONCTION PUBLIQUE ET DES LOIS SOCIALES",invest_externe,0,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DU TOURISME,invest_externe,2075677,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'ENSEIGNEMENT SUPERIEUR ET DE LA RECHERCHE SCIENTIFIQUE,invest_externe,0,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'ENVIRONNEMENT ET DU DEVELOPPEMENT DURABLE,invest_externe,113533687,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'EDUCATION NATIONALE,invest_externe,141786861,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DES TRANSPORTS ET DE LA METEOROLOGIE,invest_externe,4342156,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA SANTE PUBLIQUE,invest_externe,658455453,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA COMMUNICATION ET DE LA CULTURE,invest_externe,8931491,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DES TRAVAUX PUBLICS,invest_externe,1431201673,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DES MINES ET DES RESSOURCES STRATEGIQUES,invest_externe,0,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'ENERGIE ET DES HYDROCARBURES,invest_externe,696516387,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,"MINISTERE DE L'EAU, DE L'ASSAINISSEMENT ET DE L'HYGIENE",invest_externe,249829964,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,"MINISTERE DE L'AGRICULTURE, DE L'ELEVAGE",invest_externe,547117765,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA PECHE ET DE L'ECONOMIE BLEUE,invest_externe,5540382,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'ENSEIGNEMENT TECHNIQUE ET DE LA FORMATION PROFESSIONNELLE,invest_externe,12309050,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'ARTISANAT ET DES METIERS,invest_externe,0,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,"MINISTERE DU DEVELOPPEMENT NUMERIQUE, DE LA TRANSFORMATION DIGITALE, DES POSTES ET DES TELECOMMUNICATIONS",invest_externe,868431,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,"MINISTERE DE LA POPULATION, DE LA PROTECTION SOCIALE ET DE LA PROMOTION DE LA FEMME",invest_externe,100145633,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA JEUNESSE ET DES SPORTS,invest_externe,5492837,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,SECRETARIAT D'ETAT CHARGE DES NOUVELLES VILLES ET DE L'HABITAT,invest_externe,189464676,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,SECRETARIAT D'ETAT CHARGE DE LA GENDARMERIE,invest_externe,0,investissement
+2024,LFI-2024_loi.pdf,78,organes_constitutionnels,HAUT CONSEIL POUR LA DEFENSE DE LA DEMOCRATIE ET DE L'ETAT DE DROIT (HCDDED),invest_externe,0,investissement
+2024,LFI-2024_loi.pdf,78,organes_constitutionnels,COMMISSION NATIONALE INDEPENDANTE DES DROITS DE L'HOMME (CNIDH),invest_externe,0,investissement
+2024,LFI-2024_loi.pdf,78,haute_cour_justice,HAUTE COUR DE JUSTICE,invest_externe,0,investissement
+2024,LFI-2024_loi.pdf,78,operations_ordre,MINISTERE DE L'ECONOMIE ET DES FINANCES,invest_externe,0,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,PRESIDENCE DE LA REPUBLIQUE,invest_interne,67139500,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,SENAT,invest_interne,100000,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,ASSEMBLEE NATIONALE,invest_interne,100000,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,HAUTE COUR CONSTITUTIONNELLE,invest_interne,450000,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,PRIMATURE,invest_interne,6289070,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,CONSEIL DU FAMPIHAVANANA MALAGASY,invest_interne,0,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,COMMISSION ELECTORALE NATIONALE INDEPENDANTE,invest_interne,96547929,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA DEFENSE NATIONALE,invest_interne,18855410,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DES AFFAIRES ETRANGERES,invest_interne,7177605,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA JUSTICE,invest_interne,10000000,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'INTERIEUR ET DE LA DECENTRALISATION,invest_interne,112760905,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'ECONOMIE ET DES FINANCES,invest_interne,429602582,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA SECURITE PUBLIQUE,invest_interne,18732410,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,"MINISTERE DE L'INDUSTRIE, DU COMMERCE ET DE LA CONSOMMATION",invest_interne,10863440,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'AMENAGEMENT DU TERRITOIRE ET DES SERVICES FONCIERS,invest_interne,55525387,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,"MINISTERE DU TRAVAIL, DE L'EMPLOI, DE LA FONCTION PUBLIQUE ET DES LOIS SOCIALES",invest_interne,362688,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DU TOURISME,invest_interne,1906466,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'ENSEIGNEMENT SUPERIEUR ET DE LA RECHERCHE SCIENTIFIQUE,invest_interne,17940000,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'ENVIRONNEMENT ET DU DEVELOPPEMENT DURABLE,invest_interne,21531420,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'EDUCATION NATIONALE,invest_interne,60900361,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DES TRANSPORTS ET DE LA METEOROLOGIE,invest_interne,99134198,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA SANTE PUBLIQUE,invest_interne,121205556,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA COMMUNICATION ET DE LA CULTURE,invest_interne,8144484,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DES TRAVAUX PUBLICS,invest_interne,623723911,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DES MINES ET DES RESSOURCES STRATEGIQUES,invest_interne,2297000,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'ENERGIE ET DES HYDROCARBURES,invest_interne,101875000,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,"MINISTERE DE L'EAU, DE L'ASSAINISSEMENT ET DE L'HYGIENE",invest_interne,331174541,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,"MINISTERE DE L'AGRICULTURE, DE L'ELEVAGE",invest_interne,62529201,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA PECHE ET DE L'ECONOMIE BLEUE,invest_interne,9604249,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'ENSEIGNEMENT TECHNIQUE ET DE LA FORMATION PROFESSIONNELLE,invest_interne,47397142,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE L'ARTISANAT ET DES METIERS,invest_interne,3016600,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,"MINISTERE DU DEVELOPPEMENT NUMERIQUE, DE LA TRANSFORMATION DIGITALE, DES POSTES ET DES TELECOMMUNICATIONS",invest_interne,5455088,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,"MINISTERE DE LA POPULATION, DE LA PROTECTION SOCIALE ET DE LA PROMOTION DE LA FEMME",invest_interne,14800000,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,MINISTERE DE LA JEUNESSE ET DES SPORTS,invest_interne,12235141,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,SECRETARIAT D'ETAT CHARGE DES NOUVELLES VILLES ET DE L'HABITAT,invest_interne,75769505,investissement
+2024,LFI-2024_loi.pdf,77,pouvoirs_publics_ministeres,SECRETARIAT D'ETAT CHARGE DE LA GENDARMERIE,invest_interne,21116896,investissement
+2024,LFI-2024_loi.pdf,78,organes_constitutionnels,HAUT CONSEIL POUR LA DEFENSE DE LA DEMOCRATIE ET DE L'ETAT DE DROIT (HCDDED),invest_interne,0,investissement
+2024,LFI-2024_loi.pdf,78,organes_constitutionnels,COMMISSION NATIONALE INDEPENDANTE DES DROITS DE L'HOMME (CNIDH),invest_interne,0,investissement
+2024,LFI-2024_loi.pdf,78,haute_cour_justice,HAUTE COUR DE JUSTICE,invest_interne,50000,investissement
+2024,LFI-2024_loi.pdf,78,operations_ordre,MINISTERE DE L'ECONOMIE ET DES FINANCES,invest_interne,0,investissement
 2025,LFI-2025_loi.pdf,103,pouvoirs_publics_ministeres,PRESIDENCE DE LA REPUBLIQUE,solde,16848963,fonctionnement
 2025,LFI-2025_loi.pdf,103,pouvoirs_publics_ministeres,SENAT,solde,0,fonctionnement
 2025,LFI-2025_loi.pdf,103,pouvoirs_publics_ministeres,ASSEMBLEE NATIONALE,solde,0,fonctionnement
