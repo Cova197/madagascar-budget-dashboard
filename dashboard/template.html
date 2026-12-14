@@ -3,357 +3,850 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Où va l'argent public de Madagascar ?</title>
+<title>Budget de Madagascar — Tableau de bord</title>
 <style>
-:root{--page:#f5f4f0;--card:#fff;--ink:#17202a;--soft:#5d6570;--line:#e5e3dc;--head:#10324a;--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#d4518b;--other:#b9b7b0}
-@media (prefers-color-scheme:dark){:root{--page:#0d1013;--card:#171b20;--ink:#eef0f2;--soft:#a4abb3;--line:#2b3138;--head:#0f2638;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#cc4a84;--other:#5a5f66}}
-*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-header{background:var(--head);color:#fff;padding:22px 16px 18px}header>div,main,nav>div{max-width:760px;margin:auto}
-h1{font-size:clamp(1.5rem,5vw,2.1rem);line-height:1.15;margin:0}header p{margin:6px 0 0;opacity:.85}
-nav{position:sticky;top:0;z-index:3;background:var(--card);border-bottom:1px solid var(--line)}
-nav>div{display:flex;overflow-x:auto}
-nav button{flex:1 1 0;min-width:0;background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:8px 2px;font-size:.78rem;color:var(--soft)}
-nav button span{display:block;font-size:1.3rem}
-nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--s1);font-weight:700}
-main{padding:4px 16px 56px}
-section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:14px}
-h2{font-size:1.2rem;margin:0 0 6px}p{margin:0 0 12px}.soft{color:var(--soft);font-size:.9rem}
-button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 16px;cursor:pointer}
-.pills{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
-.pills button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
-.big{font-size:clamp(2.1rem,9vw,3.4rem);font-weight:800;line-height:1.1;letter-spacing:-.02em}
-.waffle{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;max-width:340px;margin:14px auto}
-.waffle i{aspect-ratio:1;border-radius:3px}
-.legend{display:flex;flex-direction:column;gap:6px}.legend div{display:flex;gap:10px;align-items:center}
-.legend i{flex:0 0 14px;height:14px;border-radius:3px}.legend b{margin-left:auto;white-space:nowrap}
-.cards{display:grid;gap:12px;margin-top:14px}
-.card{display:block;width:100%;text-align:left;border-radius:16px;padding:18px}
-.card b{display:block;font-size:1.7rem;line-height:1.2}.card em{font-style:normal;color:var(--s1);font-weight:600}
-.row{margin:14px 0}
-.top{display:flex;justify-content:space-between;gap:12px}.top span:last-child{white-space:nowrap;font-weight:700}
-.track{height:12px;background:var(--line);border-radius:6px;margin-top:5px;overflow:hidden}
-.fill{height:100%;background:var(--s1);border-radius:6px;min-width:3px}
-.fill.b{background:var(--s3)}
-.stack{display:flex;gap:2px;height:34px;margin:14px 0}.stack div{border-radius:4px}
-input,select{font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;margin:8px 0}
-details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600}
-section>details:last-child{padding-bottom:0}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:12px 0}
-.step{border:1px solid var(--line);border-radius:12px;padding:10px}.step b{display:block;font-size:2rem;line-height:1.1}
-.cols{display:flex;align-items:flex-end;gap:3px;height:180px;margin-top:12px}
-.cols button{flex:1;min-width:0;padding:0;border:0;border-radius:4px 4px 0 0;background:var(--s1);opacity:.55}
-.cols button[aria-pressed=true]{opacity:1}
-.axis{display:flex;justify-content:space-between;font-size:.8rem;color:var(--soft)}
-.warn{border-left:4px solid var(--s4);padding:6px 12px;margin:12px 0;font-size:.9rem}
+:root {
+  color-scheme: light;
+  --surface: #ffffff;
+  --page: #f7f7f5;
+  --ink: #191919;
+  --ink2: #666666;
+  --ink3: #999999;
+  --rule: #e2e0db;
+  --grid: #e7e7e7;
+  --baseline: #c2c2c2;
+  --s1: #257de0;
+  --s2: #f47230;
+  --s3: #00b894;
+  --s4: #f2a600;
+  --s5: #ee7fac;
+  --other: #b0ada6;
+  --up: #006c10;
+  --seq-100: #cce3fd; --seq-200: #9dc8f7; --seq-300: #6aabf1;
+  --seq-400: #338ced; --seq-500: #257de0; --seq-600: #1757ac;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --surface: #111111;
+    --page: #0a0a0a;
+    --ink: #efefef;
+    --ink2: #9c9c9c;
+    --ink3: #707070;
+    --rule: #2b2b2b;
+    --grid: #303030;
+    --baseline: #474747;
+    --s1: #338ced;
+    --s2: #e76624;
+    --s3: #00a888;
+    --s4: #d28e05;
+    --s5: #e24d8b;
+    --other: #5a5f66;
+    --up: #53c556;
+    --seq-100: #0e3d7e; --seq-200: #1757ac; --seq-300: #2370cd;
+    --seq-400: #338ced; --seq-500: #6aabf1; --seq-600: #9dc8f7;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #111111; --page: #0a0a0a; --ink: #efefef; --ink2: #9c9c9c;
+  --ink3: #707070; --rule: #2b2b2b; --grid: #303030; --baseline: #474747;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b;
+  --other: #5a5f66; --up: #53c556;
+  --seq-100: #0e3d7e; --seq-200: #1757ac; --seq-300: #2370cd;
+  --seq-400: #338ced; --seq-500: #6aabf1; --seq-600: #9dc8f7;
+}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{background:var(--page);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+
+/* --- Layout --- */
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+header{padding:48px 0 40px;border-bottom:1px solid var(--rule)}
+header h1{font-size:clamp(1.6rem,4.5vw,2.2rem);font-weight:700;line-height:1.2;letter-spacing:-.02em}
+header .sub{color:var(--ink2);font-size:.95rem;margin-top:6px;max-width:520px}
+header .source{color:var(--ink3);font-size:.8rem;margin-top:12px}
+
+nav{position:sticky;top:0;z-index:10;background:var(--page);border-bottom:1px solid var(--rule);padding:0}
+nav .wrap{display:flex;gap:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;background:none;border:0;border-bottom:2px solid transparent;padding:12px 16px;font:inherit;font-size:.85rem;color:var(--ink2);cursor:pointer;white-space:nowrap;transition:color .15s,border-color .15s}
+nav button:hover{color:var(--ink)}
+nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--s1);font-weight:600}
+@media (max-width:520px){nav button{padding:12px 10px;font-size:.8rem}}
+
+main{padding:0 0 80px}
+.panel{padding:40px 0 0}
+.panel + .panel{margin-top:0}
+
+/* --- Cards / Sections --- */
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:28px 24px;margin-top:20px}
+.card:first-child{margin-top:0}
+h2{font-size:1.15rem;font-weight:600;line-height:1.3;margin-bottom:4px}
+h3{font-size:.95rem;font-weight:600;margin:20px 0 8px;color:var(--ink)}
+p{margin:0}
+.note{color:var(--ink2);font-size:.88rem;line-height:1.5}
+.note + .note{margin-top:4px}
+
+/* --- Hero figure --- */
+.hero{font-size:clamp(2.4rem,8vw,3.6rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin:8px 0 4px}
+.hero-label{color:var(--ink2);font-size:.88rem}
+.hero-sub{color:var(--ink2);font-size:.95rem;margin-top:2px}
+
+/* --- Stat tiles --- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:16px}
+.stat{padding:16px;border:1px solid var(--rule);border-radius:10px;background:var(--surface)}
+.stat-label{font-size:.78rem;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.stat-value{font-size:1.5rem;font-weight:700;line-height:1.2}
+.stat-note{font-size:.78rem;color:var(--ink3);margin-top:2px}
+
+/* --- Pills (year selector) --- */
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 20px}
+.pills button{background:var(--surface);border:1px solid var(--rule);border-radius:999px;padding:5px 14px;font:inherit;font-size:.82rem;color:var(--ink2);cursor:pointer;transition:all .15s}
+.pills button:hover{border-color:var(--ink3)}
+.pills button[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink);font-weight:600}
+
+/* --- SVG charts --- */
+svg{display:block;width:100%}
+svg text{fill:var(--ink2);font:12px system-ui,-apple-system,sans-serif}
+svg .axis-label{fill:var(--ink2);font-size:11px;font-variant-numeric:tabular-nums}
+svg .bar-label{fill:var(--ink);font-size:12px;font-weight:600}
+svg .grid-line{stroke:var(--grid);stroke-width:1}
+svg .baseline{stroke:var(--baseline);stroke-width:1}
+
+/* --- Tooltip --- */
+.tooltip{position:fixed;z-index:100;pointer-events:none;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:10px 14px;font-size:.82rem;line-height:1.5;box-shadow:0 4px 20px rgba(0,0,0,.12);max-width:280px;opacity:0;transition:opacity .12s}
+.tooltip.show{opacity:1}
+.tooltip-title{font-weight:600;color:var(--ink);margin-bottom:2px}
+.tooltip-row{display:flex;align-items:center;gap:8px}
+.tooltip-swatch{width:10px;height:3px;border-radius:2px;flex-shrink:0}
+.tooltip-value{font-weight:600;color:var(--ink);margin-left:auto}
+
+/* --- Horizontal bar chart --- */
+.hbar-row{display:flex;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid var(--grid)}
+.hbar-row:last-child{border-bottom:0}
+.hbar-name{flex:0 0 180px;font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hbar-track{flex:1;height:14px;position:relative}
+.hbar-fill{height:100%;border-radius:0 4px 4px 0;min-width:3px;transition:width .3s ease}
+.hbar-val{flex:0 0 auto;font-size:.85rem;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;min-width:60px}
+@media (max-width:520px){.hbar-name{flex:0 0 110px;font-size:.8rem}.hbar-val{font-size:.8rem;min-width:48px}}
+
+/* --- Steps (execution funnel) --- */
+.step-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:12px;margin:16px 0}
+.step-box{text-align:center;padding:16px 8px;border:1px solid var(--rule);border-radius:10px}
+.step-pct{font-size:2rem;font-weight:800;line-height:1.1}
+.step-label{font-size:.75rem;color:var(--ink2);margin-top:4px}
+.step-sub{font-size:.72rem;color:var(--ink3);margin-top:2px}
+
+/* --- Toggle / details --- */
+details{border-top:1px solid var(--rule);padding:14px 0}
+summary{cursor:pointer;font-weight:600;font-size:.9rem;padding:2px 0}
+summary::-webkit-details-marker{display:none}
+summary::marker{content:""}
+summary::before{content:"▸ ";color:var(--ink3);font-size:.8rem}
+details[open]>summary::before{content:"▾ "}
+
+/* --- Search --- */
+.search-input{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:10px 14px;width:100%;margin:8px 0;font-size:.9rem}
+.search-input:focus{outline:2px solid var(--s1);outline-offset:-1px;border-color:transparent}
+
+/* --- Callout --- */
+.callout{border-left:3px solid var(--s4);padding:10px 16px;margin:16px 0;font-size:.88rem;color:var(--ink2);background:var(--surface);border-radius:0 8px 8px 0}
+
+/* --- Link cards --- */
+.link-cards{display:grid;gap:12px;margin-top:20px}
+.link-card{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:20px;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s}
+.link-card:hover{border-color:var(--s1)}
+.link-card-title{font-size:.82rem;color:var(--ink2);text-transform:uppercase;letter-spacing:.03em}
+.link-card-value{font-size:1.4rem;font-weight:700;margin:4px 0 2px}
+.link-card-note{font-size:.85rem;color:var(--ink2)}
+.link-card-cta{font-size:.82rem;color:var(--s1);font-weight:600;margin-top:8px}
+
+/* --- Commune result --- */
+.commune-row{padding:14px 0;border-bottom:1px solid var(--grid)}
+.commune-row:last-child{border-bottom:0}
+.commune-name{font-weight:600;font-size:1rem}
+.commune-geo{font-size:.82rem;color:var(--ink2);margin-bottom:6px}
+.commune-line{display:flex;justify-content:space-between;padding:2px 0;font-size:.88rem}
+.commune-line b{font-variant-numeric:tabular-nums}
+.commune-total{font-weight:700;border-top:1px solid var(--rule);margin-top:4px;padding-top:4px}
+
+/* --- Table view toggle --- */
+.table-toggle{display:inline-block;font-size:.78rem;color:var(--s1);cursor:pointer;margin-top:8px;border:0;background:0;font:inherit;padding:0}
+.table-toggle:hover{text-decoration:underline}
+.table-view{margin-top:12px;font-size:.82rem;width:100%;border-collapse:collapse}
+.table-view th,.table-view td{padding:6px 8px;text-align:left;border-bottom:1px solid var(--grid)}
+.table-view th{font-weight:600;color:var(--ink2);font-size:.78rem;text-transform:uppercase;letter-spacing:.03em}
+.table-view td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+
+/* --- Misc --- */
+.more-btn{display:inline-block;font:inherit;font-size:.85rem;color:var(--s1);background:0;border:0;cursor:pointer;padding:8px 0;font-weight:500}
+.more-btn:hover{text-decoration:underline}
+.spacer{height:12px}
+.flex-between{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 </style>
 </head>
 <body>
-<header><div>
-  <h1>Où va l'argent de Madagascar&nbsp;?</h1>
-  <p>Le budget de l'État expliqué simplement, avec les chiffres officiels.</p>
+<header><div class="wrap">
+  <h1>Budget de Madagascar</h1>
+  <p class="sub">Les dépenses publiques expliquées avec les données officielles — lois de finances, comptes d'exécution et douane.</p>
+  <p class="source">Sources : ministère des Finances, Assemblée nationale, Direction générale des douanes, Banque mondiale.</p>
 </div></header>
-<nav aria-label="Rubriques"><div role="tablist" id="nav"></div></nav>
-<main>
 
-<div id="p-accueil" role="tabpanel">
-  <section>
-    <p class="soft" id="hlead"></p>
-    <div class="big" id="htotal"></div>
-    <p id="hperson"></p>
-  </section>
-  <section>
-    <h2>Si l'État avait 100 Ariary…</h2>
-    <p class="soft">Chaque petit carré vaut 1 Ariary.</p>
-    <div class="waffle" id="waffle" aria-hidden="true"></div>
-    <div class="legend" id="wlegend"></div>
-  </section>
-  <div class="cards" id="cards"></div>
+<nav><div class="wrap" role="tablist" id="nav"></div></nav>
+
+<main class="wrap">
+
+<!-- ===== ACCUEIL ===== -->
+<div id="p-accueil" role="tabpanel" class="panel">
+  <div class="card">
+    <p class="hero-label" id="hlabel"></p>
+    <div class="hero" id="htotal"></div>
+    <p class="hero-sub" id="hctx"></p>
+    <div class="stats" id="hstats"></div>
+  </div>
+
+  <div class="card">
+    <h2>Comment se répartit le budget</h2>
+    <p class="note" id="hbar-note"></p>
+    <div id="hbar-chart" style="margin-top:16px"></div>
+  </div>
+
+  <div class="link-cards" id="hlinks"></div>
 </div>
 
-<div id="p-budget" role="tabpanel">
-  <div class="pills" id="years" role="group" aria-label="Année"></div>
-  <section aria-live="polite">
-    <p class="soft" id="headline"></p>
-    <div class="big" id="total"></div>
-    <p class="soft" id="facts"></p>
-    <div class="warn" id="draft" hidden>2022 : il s'agit du <b>projet</b> de loi, pas du texte voté.</div>
-    <div class="warn" id="revised" hidden><span id="revsummary"></span></div>
-  </section>
-  <section>
-    <h2>Par domaine</h2>
-    <p class="soft">Sur 100 Ariary, puis le montant total.</p>
-    <div id="sectors"></div>
-    <button id="secmore"></button>
-  </section>
-  <section>
-    <h2>Pour en savoir plus</h2>
-    <details><summary>Salaires, fonctionnement ou construction ?</summary>
-      <div class="stack" id="stack" aria-hidden="true"></div><div class="legend" id="keys"></div></details>
-    <details><summary>Chercher un ministère</summary>
-      <input id="search" type="search" placeholder="Santé, éducation, sénat…" aria-label="Chercher un ministère">
-      <div id="list"></div><button id="more"></button></details>
-    <details id="revision"><summary>Ce qui a changé en cours d'année</summary><div id="revsectors"></div></details>
-    <details><summary>Évolution d'une année à l'autre</summary>
-      <p class="soft">Barre verte : montants remis aux prix de <span id="ref"></span>, pour retirer la hausse des prix.</p>
-      <select id="topic" aria-label="Domaine"></select><div id="evolution"></div></details>
-  </section>
+<!-- ===== BUDGET ===== -->
+<div id="p-budget" role="tabpanel" class="panel">
+  <div class="pills" id="byears"></div>
+
+  <div class="card" id="budget-hero-card">
+    <p class="hero-label" id="blabel"></p>
+    <div class="hero" id="btotal"></div>
+    <p class="note" id="bfacts"></p>
+    <div class="callout" id="bdraft" hidden></div>
+    <div class="callout" id="brevised" hidden></div>
+  </div>
+
+  <div class="card">
+    <div class="flex-between">
+      <h2>Par domaine</h2>
+      <button class="more-btn" id="bsec-toggle"></button>
+    </div>
+    <p class="note">Part dans le budget total et montant.</p>
+    <div id="bsectors" style="margin-top:12px"></div>
+  </div>
+
+  <div class="card">
+    <h2>Composition des dépenses</h2>
+    <p class="note">Répartition entre salaires, fonctionnement courant et investissement.</p>
+    <div id="bcompo" style="margin-top:16px"></div>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary>Chercher un ministère</summary>
+      <input class="search-input" id="bsearch" type="search" placeholder="Santé, éducation, défense…" aria-label="Chercher un ministère">
+      <div id="blist"></div>
+      <button class="more-btn" id="blist-toggle"></button>
+    </details>
+    <details id="brevision">
+      <summary>Révisions en cours d'année</summary>
+      <div id="brevsectors"></div>
+    </details>
+    <details>
+      <summary>Évolution d'une année à l'autre</summary>
+      <p class="note">Montants corrigés de l'inflation (prix de <span id="bref"></span>).</p>
+      <select class="search-input" id="btopic" style="margin-top:8px" aria-label="Domaine"></select>
+      <div id="bevo" style="margin-top:12px"></div>
+    </details>
+  </div>
 </div>
 
-<div id="p-depense" role="tabpanel">
-  <div class="pills" id="exyears" role="group" aria-label="Année d'exécution"></div>
-  <section>
+<!-- ===== DÉPENSÉ ===== -->
+<div id="p-depense" role="tabpanel" class="panel">
+  <div class="pills" id="exyears"></div>
+
+  <div class="card">
     <h2>Ce qui était prévu a-t-il été dépensé ?</h2>
-    <p class="soft" id="exnote"></p>
+    <p class="note" id="exnote"></p>
     <div id="exsteps"></div>
-    <p class="soft">Hors investissements payés par l'étranger.</p>
-  </section>
-  <section>
-    <h2>Ministère par ministère</h2>
-    <div class="pills" id="exkinds" style="margin:0"></div>
-    <p class="soft" id="exhelp" style="margin-top:10px"></p>
-    <div id="exmin"></div>
-    <button id="exmore"></button>
-  </section>
+    <p class="note" style="margin-top:12px">Hors investissements financés par l'extérieur.</p>
+  </div>
+
+  <div class="card">
+    <div class="flex-between">
+      <h2>Ministère par ministère</h2>
+    </div>
+    <div class="pills" id="exkinds" style="margin-top:8px"></div>
+    <p class="note" id="exhelp" style="margin-top:8px"></p>
+    <div id="exmin" style="margin-top:12px"></div>
+    <button class="more-btn" id="exmore"></button>
+  </div>
 </div>
 
-<div id="p-douane" role="tabpanel">
-  <section>
-    <p class="soft" id="dglead"></p>
-    <div class="big" id="dgtotal"></div>
-    <p id="dgsummary"></p>
-    <div class="cols" id="dgcols" role="group" aria-label="Recettes par année"></div>
-    <div class="axis"><span id="dgfirst"></span><span>Touchez une barre</span><span id="dglast"></span></div>
-    <p class="soft" style="margin-top:10px">Montants aux prix de chaque année.</p>
-  </section>
-  <section>
-    <h2>D'où viennent 100 Ariary de douane ?</h2>
-    <div class="stack" id="dgstack" aria-hidden="true"></div>
-    <div class="legend" id="dgparts"></div>
-    <p class="soft" style="margin-top:14px">Fin 2024, 157,3 milliards Ar de droits et taxes restaient à recouvrer.</p>
-  </section>
+<!-- ===== DOUANE ===== -->
+<div id="p-douane" role="tabpanel" class="panel">
+  <div class="card">
+    <p class="hero-label" id="dglabel"></p>
+    <div class="hero" id="dgtotal"></div>
+    <p class="hero-sub" id="dgsub"></p>
+  </div>
+
+  <div class="card">
+    <h2>Évolution des recettes douanières</h2>
+    <p class="note">En milliards d'ariary, aux prix courants. Cliquez sur une barre pour le détail.</p>
+    <div id="dgchart" style="margin-top:16px"></div>
+    <p class="note" id="dgsel" style="margin-top:8px"></p>
+  </div>
+
+  <div class="card">
+    <h2 id="dgbreak-title"></h2>
+    <p class="note">Composition des recettes douanières.</p>
+    <div id="dgbreak" style="margin-top:16px"></div>
+  </div>
+
+  <div class="callout">Fin 2024, 157,3 milliards Ar de droits et taxes restaient à recouvrer par la douane.</div>
 </div>
 
-<div id="p-commune" role="tabpanel">
-  <section>
+<!-- ===== COMMUNE ===== -->
+<div id="p-commune" role="tabpanel" class="panel">
+  <div class="card">
     <h2>Que reçoit ma commune ?</h2>
-    <p class="soft">Subventions <b>prévues</b> en 2025. Cela ne prouve pas que l'argent a été versé.</p>
-    <input id="commune" type="search" placeholder="Nom de la commune, du district ou de la région" aria-label="Chercher une commune">
-    <p class="soft" id="ccount" aria-live="polite"></p>
-    <div id="communes"></div>
-  </section>
+    <p class="note">Subventions <b>prévues</b> en 2025. Ces montants ne prouvent pas que l'argent a été effectivement versé.</p>
+    <input class="search-input" id="csearch" type="search" placeholder="Nom de la commune, du district ou de la région" aria-label="Chercher une commune">
+    <p class="note" id="ccount" aria-live="polite"></p>
+    <div id="cresults"></div>
+  </div>
 </div>
 
-<div id="p-aide" role="tabpanel">
-  <section>
-    <h2>Comprendre les mots</h2>
-    <details><summary>Loi de finances</summary><p>La loi votée chaque année qui autorise les dépenses et les recettes de l'État.</p></details>
-    <details><summary>Prévu, engagé, mandaté, payé</summary><p><b>Prévu</b> : écrit dans la loi. <b>Engagé</b> : la dépense est lancée. <b>Mandaté</b> : l'ordre de payer est donné. <b>Payé</b> : l'argent est versé.</p></details>
-    <details><summary>Investissement</summary><p>Construire ou équiper : routes, écoles, réseaux d'eau…</p></details>
-    <details><summary>Financement extérieur</summary><p>Investissement payé avec des dons ou des emprunts venus de l'étranger.</p></details>
-    <details><summary>Ce qui n'est pas compté</summary><p>Les totaux du budget ne comptent ni les intérêts de la dette ni les « opérations d'ordre » (écritures comptables). Côté recettes, seule la douane est traitée.</p></details>
-    <details><summary>Sources</summary><p>Lois de finances (CNLEGIS, Assemblée nationale, CABRI), comptes rendus d'exécution des 4es trimestres 2023 et 2024 (ministère des Finances), Direction Générale des Douanes, Banque mondiale (population, prix, PIB).</p></details>
-  </section>
+<!-- ===== COMPRENDRE ===== -->
+<div id="p-aide" role="tabpanel" class="panel">
+  <div class="card">
+    <h2>Comprendre les termes</h2>
+    <details><summary>Loi de finances</summary><p class="note">La loi votée chaque année par l'Assemblée nationale qui autorise les recettes et les dépenses de l'État pour l'exercice suivant.</p></details>
+    <details><summary>Prévu, engagé, mandaté, payé</summary><p class="note"><b>Prévu</b> : inscrit dans la loi de finances. <b>Engagé</b> : la dépense est officiellement lancée. <b>Mandaté</b> : l'ordre de payer a été donné. <b>Payé</b> : l'argent a effectivement été versé au bénéficiaire.</p></details>
+    <details><summary>Investissement</summary><p class="note">Dépenses pour construire ou équiper : routes, écoles, hôpitaux, réseaux d'eau et d'électricité.</p></details>
+    <details><summary>Financement extérieur</summary><p class="note">Part de l'investissement financée par des dons ou des emprunts venus de partenaires étrangers (Banque mondiale, Union européenne, etc.).</p></details>
+    <details><summary>Opérations d'ordre</summary><p class="note">Écritures comptables internes, sans mouvement réel d'argent. Elles sont exclues des totaux affichés.</p></details>
+    <details><summary>Ce qui n'est pas compté ici</summary><p class="note">Les totaux du budget n'incluent ni les intérêts de la dette publique, ni les opérations d'ordre. Côté recettes, seule la douane est traitée en détail.</p></details>
+    <details><summary>Sources des données</summary><p class="note">Lois de finances initiales et rectificatives (CNLEGIS, Assemblée nationale, CABRI). Comptes rendus d'exécution budgétaire des 4ᵉˢ trimestres 2023 et 2024 (ministère des Finances). Direction générale des douanes (recettes et tarif). Banque mondiale (population, indice des prix, PIB).</p></details>
+  </div>
 </div>
+
 </main>
+
+<!-- Tooltip element -->
+<div class="tooltip" id="tip"></div>
+
 <script>
 const D = /*DATA*/;
+
+/* ── Utilities ── */
 const $ = id => document.getElementById(id);
-const nf = (v,d=0) => v.toLocaleString("fr-FR",{maximumFractionDigits:d,minimumFractionDigits:d});
-const money = v => nf(v/1e9,v<1e10?1:0)+" milliards Ar";
-const per100 = (v,t) => { const p=100*v/t; return p<1 ? "moins de 1" : nf(p,p<10?1:0) };
-const sum = rows => rows.reduce((a,r)=>a+r.total,0);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e };
+const nf = (v, d = 0) => v.toLocaleString('fr-FR', { maximumFractionDigits: d, minimumFractionDigits: d });
+const md = v => nf(v / 1e9, v < 1e10 ? 1 : 0) + ' Md Ar';
+const money = v => nf(v / 1e9, v < 1e10 ? 1 : 0) + ' milliards Ar';
+// Customs & execution data are already in billions Ar
+const mdB = v => nf(v, v < 10 ? 1 : 0) + ' Md Ar';
+const moneyB = v => nf(v, v < 10 ? 1 : 0) + ' milliards Ar';
+const pct = (v, t) => { const p = 100 * v / t; return p < 1 ? '< 1' : nf(p, p < 10 ? 1 : 0) };
+const sum = rows => rows.reduce((a, r) => a + r.total, 0);
 const years = Object.keys(D.context).map(Number);
 const refYear = Math.max(...years);
-const el = (tag,cls,text) => { const e=document.createElement(tag); if(cls)e.className=cls; if(text!=null)e.textContent=text; return e };
-let year = refYear, showAll = false;
+const norm = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const CAT_COLORS = ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)', 'var(--s5)', 'var(--other)'];
 
-const ICONS={"Administration et territoire":"🏛️","Affaires étrangères":"🌍","Agriculture, élevage et pêche":"🌾","Commerce, industrie et tourisme":"🏪","Défense et sécurité":"🛡️","Environnement":"🌳","Infrastructures et transports":"🛣️","Jeunesse et sports":"⚽","Justice":"⚖️","Numérique, communication et culture":"📡","Pouvoirs publics et institutions":"🏢","Protection sociale et emploi":"🤝","Santé":"🏥","Économie et finances":"💰","Éducation":"🎓","Énergie, eau et mines":"💡"};
-const icon=n=>(ICONS[n]||"•")+" "+n;
-function bar(label,value,max,right,cls){
-  const r=el("div","row"), top=el("div","top"), tr=el("div","track"), f=el("div","fill"+(cls||""));
-  top.append(el("span",null,label), el("span",null,right));
-  f.style.width=Math.min(100,max?100*value/max:0)+"%"; tr.append(f); r.append(top,tr); return r;
+/* ── Tooltip ── */
+const tip = $('tip');
+function showTip(e, html) {
+  tip.innerHTML = html; tip.classList.add('show');
+  const r = tip.getBoundingClientRect(), vw = innerWidth, vh = innerHeight;
+  let x = e.clientX + 14, y = e.clientY - 10;
+  if (x + r.width > vw - 10) x = e.clientX - r.width - 14;
+  if (y + r.height > vh - 10) y = vh - r.height - 10;
+  if (y < 10) y = 10;
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
 }
-const color=i=>i<5?"var(--s"+(i+1)+")":"var(--other)";
-function legend(items){ return items.map(([n,right],i)=>{const d=el("div"),sw=el("i"); sw.style.background=color(i); d.append(sw,el("span",null,n),el("b",null,right)); return d}) }
-function stacked(values){ return values.map((v,i)=>{const d=el("div"); d.style.cssText=`flex:${v} 1 0;background:${color(i)}`; return d}) }
-function pills(id,values,label,current,pick){
-  $(id).replaceChildren(...values.map(v=>{const b=el("button",null,label(v)); b.setAttribute("aria-pressed",v===current); b.onclick=()=>pick(v); return b}));
-}
-const md=v=>nf(v,v<100?1:0)+" milliards Ar";
+function hideTip() { tip.classList.remove('show'); }
 
-function ranked(rows,key){
-  const g={}; rows.forEach(r=>g[r[key]]=(g[r[key]]||0)+r.total);
-  return Object.entries(g).sort((a,b)=>b[1]-a[1]);
-}
-
-function renderList(){
-  const rows=D.rows.filter(r=>r.year===year), total=sum(rows), pop=D.context[year].population;
-  const norm=s=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
-  const q=norm($("search").value.trim());
-  const all=ranked(rows,"name"), found=all.filter(([n])=>norm(n).includes(q));
-  const shown=(q||showAll)?found:found.slice(0,10);
-  $("list").replaceChildren(...shown.map(([n,v])=>{
-    const node=bar(n,v,all[0][1],money(v));
-    node.append(el("div","soft",per100(v,total)+" Ar sur 100 · environ "+nf(v/pop)+" Ar par habitant"));
-    return node;
-  }));
-  if(!shown.length) $("list").append(el("p",null,"Aucun résultat pour cette année."));
-  $("more").hidden=!!q; $("more").textContent=showAll?"Voir les 10 premiers":"Voir les "+all.length;
+/* ── Ranked bars ── */
+function ranked(rows, key) {
+  const g = {}; rows.forEach(r => g[r[key]] = (g[r[key]] || 0) + r.total);
+  return Object.entries(g).sort((a, b) => b[1] - a[1]);
 }
 
-function renderEvolution(){
-  const topic=$("topic").value;
-  const vals=years.map(y=>{
-    const v=sum(D.rows.filter(r=>r.year===y && (!topic||r.sector===topic)));
-    return {y,now:v,real:v*D.context[refYear].ipc/D.context[y].ipc};
+function hbarChart(container, items, { max, total, color, unit, showPct }) {
+  container.innerHTML = '';
+  items.forEach(([name, value]) => {
+    const row = el('div', 'hbar-row');
+    const nm = el('div', 'hbar-name', name);
+    const track = el('div', 'hbar-track');
+    const fill = el('div', 'hbar-fill');
+    fill.style.width = Math.min(100, max ? 100 * value / max : 0) + '%';
+    fill.style.background = color || 'var(--s1)';
+    track.append(fill);
+    const val = el('div', 'hbar-val');
+    if (showPct && total) {
+      val.textContent = pct(value, total) + ' %';
+    } else {
+      val.textContent = unit === 'md' ? md(value) : money(value);
+    }
+    row.append(nm, track, val);
+    row.addEventListener('pointerenter', e => {
+      let html = `<div class="tooltip-title">${name.replace(/</g,'&lt;')}</div>`;
+      html += `<div>${money(value)}</div>`;
+      if (total) html += `<div>${pct(value, total)} % du total</div>`;
+      showTip(e, html);
+    });
+    row.addEventListener('pointermove', e => showTip(e, tip.innerHTML));
+    row.addEventListener('pointerleave', hideTip);
+    container.append(row);
   });
-  const max=Math.max(...vals.flatMap(v=>[v.now,v.real]));
-  const line=(name,v,cls)=>{ const p=el("div","pair"), t=el("div","track"), f=el("div","fill"+cls);
-    f.style.width=100*v/max+"%"; t.append(f); p.append(el("span","soft",name),t,el("span",null,money(v))); return p };
-  const nodes=vals.map(v=>{ const d=el("div","row");
-    d.append(el("b",null,v.y+(D.context[v.y].draft?" (projet)":"")), line("Montant affiché",v.now,""), line("Prix de "+refYear,v.real," b")); return d });
-  const a=vals[0], b=vals[vals.length-1], change=100*(b.real/a.real-1);
-  nodes.push(el("p",null,"Une fois la hausse des prix retirée, de "+a.y+" à "+b.y+", ce budget "+
-    (Math.abs(change)<1?"est resté stable.":(change>0?"a augmenté de ":"a baissé de ")+nf(Math.abs(change))+" %.")));
-  $("evolution").replaceChildren(...nodes);
 }
 
+/* ── SVG Column chart ── */
+function columnChart(container, data, { onSelect, selectedIdx, label, fmtB: chartFmtB }) {
+  container.innerHTML = '';
+  const W = 700, padL = 50, padR = 10, padT = 20, padB = 36;
+  const plotW = W - padL - padR, plotH = 200;
+  const H = plotH + padT + padB;
+  const max = Math.max(...data.map(d => d.value));
+  const barW = Math.min(24, (plotW / data.length) * 0.65);
+  const gap = (plotW - barW * data.length) / (data.length - 1 || 1);
 
-function renderHome(){
-  const rows=D.rows.filter(r=>r.year===refYear), total=sum(rows), pop=D.context[refYear].population;
-  $("hlead").textContent="En "+refYear+", l'État prévoit de dépenser";
-  $("htotal").textContent=money(total);
-  $("hperson").textContent="Soit environ "+nf(total/pop/365)+" Ar par habitant et par jour.";
-  const sec=ranked(rows,"sector"), top=sec.slice(0,5);
-  top.push(["Tout le reste",total-top.reduce((a,x)=>a+x[1],0)]);
-  // largest remainder, so that the squares add up to exactly 100
-  const exact=top.map(x=>100*x[1]/total), cells=exact.map(Math.floor);
-  exact.map((v,i)=>[v-cells[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,100-cells.reduce((a,v)=>a+v,0)).forEach(([,i])=>cells[i]++);
-  $("waffle").replaceChildren(...cells.flatMap((n,i)=>Array.from({length:n},()=>{const c=el("i"); c.style.background=color(i); return c})));
-  $("wlegend").replaceChildren(...legend(top.map(([n],i)=>[i<5?icon(n):n,cells[i]+" Ar"])));
-  const spent=D.execution[2023].categories.find(r=>r.categorie.includes("investissement"));
-  const last=D.customs[D.customs.length-1];
-  $("cards").replaceChildren(...[
-    ["depense","Construction et équipement en 2023",nf(100*spent.paye/spent.prevu_lf)+" Ar payés sur 100","prévus sur financement intérieur.","Voir ce qui a été dépensé →"],
-    ["douane","La douane en "+last.annee,md(last.total_douanes),"collectés pour l'État.","Voir les recettes →"],
-    ["commune","Près de chez vous",nf(D.communes.length)+" communes","avec leurs subventions prévues en 2025.","Chercher ma commune →"]
-  ].map(([tab,title,value,after,go])=>{const b=el("button","card"); b.append(el("span","soft",title),el("b",null,value),el("span",null,after+" "),el("em",null,go)); b.onclick=()=>show(tab); return b}));
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', label || 'Graphique');
+
+  // Grid lines
+  const ticks = 5;
+  for (let i = 0; i <= ticks; i++) {
+    const v = max * i / ticks;
+    const y = padT + plotH - plotH * (v / max);
+    const line = document.createElementNS(ns, 'line');
+    Object.entries({ x1: padL, x2: W - padR, y1: y, y2: y, class: 'grid-line' }).forEach(([k, val]) => line.setAttribute(k, val));
+    svg.append(line);
+    const txt = document.createElementNS(ns, 'text');
+    txt.setAttribute('x', padL - 6); txt.setAttribute('y', y + 4);
+    txt.setAttribute('text-anchor', 'end'); txt.classList.add('axis-label');
+    txt.textContent = chartFmtB ? nf(v, 0) : (v >= 1e9 ? nf(v / 1e9, 0) : nf(v / 1e6, 0));
+    svg.append(txt);
+  }
+  // Baseline
+  const bl = document.createElementNS(ns, 'line');
+  Object.entries({ x1: padL, x2: W - padR, y1: padT + plotH, y2: padT + plotH, class: 'baseline' }).forEach(([k, v]) => bl.setAttribute(k, v));
+  svg.append(bl);
+
+  // Bars
+  data.forEach((d, i) => {
+    const x = padL + i * (barW + gap);
+    const h = max ? plotH * (d.value / max) : 0;
+    const y = padT + plotH - h;
+
+    // Invisible hit target
+    const hit = document.createElementNS(ns, 'rect');
+    hit.setAttribute('x', x - gap / 2); hit.setAttribute('y', padT);
+    hit.setAttribute('width', barW + gap); hit.setAttribute('height', plotH + padB);
+    hit.setAttribute('fill', 'transparent'); hit.style.cursor = 'pointer';
+
+    const bar = document.createElementNS(ns, 'rect');
+    bar.setAttribute('x', x); bar.setAttribute('y', y);
+    bar.setAttribute('width', barW); bar.setAttribute('height', h);
+    bar.setAttribute('rx', '3'); bar.setAttribute('ry', '3');
+    bar.setAttribute('fill', 'var(--s1)');
+    bar.style.opacity = selectedIdx != null ? (i === selectedIdx ? 1 : 0.35) : 0.7;
+    bar.style.transition = 'opacity .15s';
+
+    // X label
+    const txt = document.createElementNS(ns, 'text');
+    txt.setAttribute('x', x + barW / 2); txt.setAttribute('y', padT + plotH + 18);
+    txt.setAttribute('text-anchor', 'middle'); txt.classList.add('axis-label');
+    txt.textContent = d.label;
+    // Show every N labels to avoid overlap
+    const showEvery = data.length > 15 ? 5 : data.length > 8 ? 2 : 1;
+    if (i % showEvery !== 0 && i !== data.length - 1) txt.setAttribute('visibility', 'hidden');
+
+    hit.addEventListener('pointerenter', e => {
+      bar.style.opacity = 1;
+      const fmt = d.fmtB ? moneyB : money;
+    showTip(e, `<div class="tooltip-title">${d.label}</div><div>${fmt(d.value)}</div>${d.extra || ''}`);
+    });
+    hit.addEventListener('pointermove', e => showTip(e, tip.innerHTML));
+    hit.addEventListener('pointerleave', () => { bar.style.opacity = selectedIdx != null ? (i === selectedIdx ? 1 : 0.35) : 0.7; hideTip(); });
+    if (onSelect) hit.addEventListener('click', () => onSelect(d, i));
+
+    svg.append(bar, txt, hit);
+  });
+
+  container.append(svg);
 }
 
-let secAll=false;
-function render(){
-  const rows=D.rows.filter(r=>r.year===year), total=sum(rows), c=D.context[year];
-  pills("years",years,y=>y+(D.context[y].draft?" (projet)":""),year,y=>{year=y;render()});
-  $("headline").textContent="Budget de dépenses prévu pour "+year;
-  $("total").textContent=money(total);
-  const k=f=>rows.reduce((a,r)=>a+r[f],0);
-  $("facts").textContent=nf(total/c.population)+" Ar par habitant sur l'année · "+nf(100*total/c.gdp,1)+" % de la richesse du pays (PIB).";
-  $("draft").hidden=!c.draft;
-  const sec=ranked(rows,"sector");
-  $("sectors").replaceChildren(...(secAll?sec:sec.slice(0,6)).map(([n,v])=>{const r=bar(icon(n),v,sec[0][1],per100(v,total)+" Ar"); r.append(el("div","soft",money(v))); return r}));
-  $("secmore").textContent=secAll?"Voir moins":"Voir les "+sec.length+" domaines";
-  const kinds=[["Salaires",k("solde")],["Fonctionnement",k("indemnites")+k("biens_services")+k("transferts")],
-    ["Construction payée par Madagascar",k("invest_interne")],["Construction payée par l'étranger",k("invest_externe")]];
-  $("stack").replaceChildren(...stacked(kinds.map(x=>x[1])));
-  $("keys").replaceChildren(...legend(kinds.map(([n,v])=>[n,per100(v,total)+" Ar"])));
-  renderRevision(rows,total);
-  renderList();
-}
-$("secmore").onclick=()=>{secAll=!secAll;render()};
+/* ── Segmented bar (composition) ── */
+function segmentedBar(container, items, { height, showLabels, fmtB }) {
+  container.innerHTML = '';
+  const total = items.reduce((a, x) => a + x[1], 0);
+  if (!total) return;
 
-function renderRevision(rows,total){
-  const rev=D.revised.filter(r=>r.year===year);
-  $("revised").hidden=$("revision").hidden=!rev.length;
-  if(!rev.length) return;
-  const after=sum(rev);
-  $("revsummary").textContent="Modifié en cours d'année : de "+money(total)+" à "+money(after)+". Les chiffres affichés sont ceux du départ.";
-  const before=Object.fromEntries(ranked(rows,"sector")), now=Object.fromEntries(ranked(rev,"sector"));
-  const names=Object.keys(before).sort((a,b)=>before[b]-before[a]);
-  $("revsectors").replaceChildren(...names.map(n=>{const change=100*((now[n]||0)/before[n]-1);
-    const d=el("div","top"); d.append(el("span",null,icon(n)),el("span",null,(change>=0?"+":"−")+nf(Math.abs(change))+" %")); return d}));
-}
+  const bar = el('div'); bar.style.cssText = `display:flex;gap:2px;height:${height || 28}px;border-radius:4px;overflow:hidden;margin-bottom:12px`;
+  items.forEach(([name, value], i) => {
+    const seg = el('div');
+    seg.style.cssText = `flex:${value} 0 0;background:${CAT_COLORS[i] || 'var(--other)'};border-radius:3px;position:relative;min-width:2px`;
+    const fmt2 = fmtB ? moneyB : money;
+    seg.addEventListener('pointerenter', e => showTip(e, `<div class="tooltip-title">${name.replace(/</g,'&lt;')}</div><div>${fmt2(value)}</div><div>${pct(value, total)} %</div>`));
+    seg.addEventListener('pointermove', e => showTip(e, tip.innerHTML));
+    seg.addEventListener('pointerleave', hideTip);
+    bar.append(seg);
+  });
+  container.append(bar);
 
-function renderEvolution(){
-  const topic=$("topic").value;
-  const vals=years.map(y=>{const v=sum(D.rows.filter(r=>r.year===y&&(!topic||r.sector===topic))); return {y,real:v*D.context[refYear].ipc/D.context[y].ipc}});
-  const max=Math.max(...vals.map(v=>v.real));
-  const nodes=vals.map(v=>bar(v.y+(D.context[v.y].draft?" (projet)":""),v.real,max,money(v.real)," b"));
-  nodes.push(el("p","soft","Il manque 2023 dans les lois de finances."));
-  $("evolution").replaceChildren(...nodes);
+  // Legend
+  const legend = el('div'); legend.style.cssText = 'display:flex;flex-direction:column;gap:6px';
+  items.forEach(([name, value], i) => {
+    const row = el('div'); row.style.cssText = 'display:flex;align-items:center;gap:10px;font-size:.85rem';
+    const sw = el('span'); sw.style.cssText = `flex:0 0 12px;height:12px;border-radius:3px;background:${CAT_COLORS[i] || 'var(--other)'}`;
+    const nm = el('span', null, name); nm.style.flex = '1';
+    const val = el('span', null, pct(value, total) + ' %'); val.style.cssText = 'font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap';
+    const amt = el('span', null, fmtB ? mdB(value) : md(value)); amt.style.cssText = 'color:var(--ink2);font-size:.82rem;white-space:nowrap';
+    row.append(sw, nm, val, amt);
+    legend.append(row);
+  });
+  container.append(legend);
 }
 
-let exYear=2023, exKind="investissement_interne", exAll=false;
-const exValues=r=>({plan:r.prevu_lfr??r.prevu_lf,engaged:r.engage,ordered:r.mandate,paid:r.paye});
-function renderExecution(){
-  const data=D.execution[exYear], cats=data.categories.filter(r=>!r.categorie.includes("Intérêts")).map(r=>[r.categorie,exValues(r)]);
-  pills("exyears",[2023,2024],String,exYear,y=>{exYear=y;renderExecution()});
-  $("exnote").textContent=exYear===2023?"Sur 100 Ariary du budget voté au départ.":"Sur 100 Ariary du budget révisé. Le rapport 2024 ne dit pas ce qui a été payé.";
-  const labels={"Dépenses de solde":"Salaires","Dépenses de fonctionnement":"Fonctionnement","Dépenses d'investissement":"Construction et équipement"};
-  $("exsteps").replaceChildren(...cats.map(([n,v])=>{
-    const box=el("div"), grid=el("div","steps"); box.append(el("h2",null,labels[n]||n));
-    [["lancés (engagés)",v.engaged],["ordre de payer donné",v.ordered],["vraiment payés",v.paid]].forEach(([t,x])=>{
-      const st=el("div","step"); st.append(el("b",null,x==null?"?":nf(100*x/v.plan)), el("span","soft",x==null?t+" : non publié":t)); grid.append(st)});
-    box.append(grid, el("p","soft","Prévu : "+md(v.plan))); return box;
+/* ── Tabs ── */
+const TABS = [['accueil', 'Accueil'], ['budget', 'Budget'], ['depense', 'Exécution'], ['douane', 'Douane'], ['commune', 'Communes'], ['aide', 'Comprendre']];
+function show(tab, noScroll) {
+  TABS.forEach(([id]) => { $('p-' + id).hidden = id !== tab; $('t-' + id).setAttribute('aria-selected', id === tab); });
+  if (!noScroll) { try { history.replaceState(null, '', '#' + tab) } catch (e) {} scrollTo(0, 0); }
+}
+TABS.forEach(([id, name]) => {
+  const b = el('button'); b.id = 't-' + id; b.setAttribute('role', 'tab'); b.textContent = name;
+  b.onclick = () => show(id); $('nav').append(b);
+});
+
+/* ══════════════════════════════════════════
+   ACCUEIL
+   ══════════════════════════════════════════ */
+function renderHome() {
+  const rows = D.rows.filter(r => r.year === refYear), total = sum(rows);
+  const c = D.context[refYear], pop = c.population;
+
+  $('hlabel').textContent = 'Budget ' + refYear + ' — dépenses prévues';
+  $('htotal').textContent = money(total);
+  $('hctx').textContent = 'Environ ' + nf(Math.round(total / pop)) + ' Ar par habitant sur l’année.';
+
+  const stats = $('hstats');
+  stats.innerHTML = '';
+  [[nf(total / pop / 365, 0) + ' Ar', 'Par habitant et par jour', ''],
+   [nf(100 * total / c.gdp, 1) + ' %', 'Part du PIB', ''],
+   [nf(pop / 1e6, 1) + ' M', 'Population', '']
+  ].forEach(([val, label, note]) => {
+    const s = el('div', 'stat');
+    s.append(el('div', 'stat-label', label), el('div', 'stat-value', val));
+    if (note) s.append(el('div', 'stat-note', note));
+    stats.append(s);
+  });
+
+  // Ranked bar chart of sectors
+  const sec = ranked(rows, 'sector');
+  $('hbar-note').textContent = 'Les ' + sec.length + ' domaines, du plus gros au plus petit.';
+  hbarChart($('hbar-chart'), sec.slice(0, 8), { max: sec[0][1], total, color: 'var(--s1)', showPct: true });
+
+  // Link cards
+  const links = $('hlinks');
+  links.innerHTML = '';
+  const spent = D.execution[2023]?.categories.find(r => r.categorie.includes('investissement'));
+  const lastC = D.customs[D.customs.length - 1];
+  [
+    ['budget', 'Budget détaillé', years.length + ' années disponibles', 'Répartition par domaine, composition et évolution.', 'Explorer le budget'],
+    ['depense', 'Exécution 2023', spent ? nf(100 * spent.paye / spent.prevu_lf, 0) + ' % payés en investissement' : '', 'Ce qui a réellement été dépensé.', 'Voir l’exécution'],
+    ['douane', 'Recettes douanières ' + lastC.annee, mdB(lastC.total_douanes) + ' collectés', 'Évolution depuis 2005.', 'Voir la douane'],
+    ['commune', nf(D.communes.length) + ' communes', 'Subventions prévues en 2025', 'Chercher votre commune.', 'Chercher']
+  ].forEach(([tab, title, value, note, cta]) => {
+    const btn = el('button', 'link-card');
+    btn.append(el('div', 'link-card-title', title), el('div', 'link-card-value', value), el('div', 'link-card-note', note), el('div', 'link-card-cta', cta));
+    btn.onclick = () => show(tab);
+    links.append(btn);
+  });
+}
+
+/* ══════════════════════════════════════════
+   BUDGET
+   ══════════════════════════════════════════ */
+let bYear = refYear, bSecAll = false, bListAll = false;
+
+function pills(id, values, labelFn, current, pick) {
+  const c = $(id); c.innerHTML = '';
+  values.forEach(v => {
+    const b = el('button', null, labelFn(v));
+    b.setAttribute('aria-pressed', v === current);
+    b.onclick = () => pick(v); c.append(b);
+  });
+}
+
+function renderBudget() {
+  const rows = D.rows.filter(r => r.year === bYear), total = sum(rows), c = D.context[bYear];
+  pills('byears', years, y => y + (D.context[y].draft ? ' (projet)' : ''), bYear, y => { bYear = y; renderBudget(); });
+
+  $('blabel').textContent = (c.draft ? 'Projet de loi de finances ' : 'Budget prévu pour ') + bYear;
+  $('btotal').textContent = money(total);
+  $('bfacts').textContent = nf(Math.round(total / c.population)) + ' Ar par habitant · ' + nf(100 * total / c.gdp, 1) + ' % du PIB.';
+
+  $('bdraft').hidden = !c.draft;
+  if (c.draft) $('bdraft').textContent = bYear + ' : il s’agit du projet de loi, pas du texte définitivement voté.';
+
+  // Revision
+  const rev = D.revised.filter(r => r.year === bYear);
+  $('brevised').hidden = !rev.length;
+  $('brevision').hidden = !rev.length;
+  if (rev.length) {
+    const after = sum(rev);
+    $('brevised').textContent = 'Budget révisé en cours d’année : de ' + money(total) + ' à ' + money(after) + '. Les chiffres affichés sont ceux du budget initial.';
+  }
+
+  // Sectors
+  const sec = ranked(rows, 'sector');
+  const shown = bSecAll ? sec : sec.slice(0, 8);
+  hbarChart($('bsectors'), shown, { max: sec[0][1], total, color: 'var(--s1)', showPct: true });
+  $('bsec-toggle').textContent = bSecAll ? 'Voir moins' : 'Les ' + sec.length + ' domaines';
+
+  // Composition
+  const k = f => rows.reduce((a, r) => a + r[f], 0);
+  const compo = [
+    ['Salaires', k('solde')],
+    ['Fonctionnement courant', k('indemnites') + k('biens_services') + k('transferts')],
+    ['Investissement (Madagascar)', k('invest_interne')],
+    ['Investissement (extérieur)', k('invest_externe')]
+  ];
+  segmentedBar($('bcompo'), compo, { height: 28 });
+
+  // Ministry list
+  renderBudgetList(rows, total, sec);
+
+  // Revision sectors
+  if (rev.length) {
+    const before = Object.fromEntries(ranked(rows, 'sector')), now = Object.fromEntries(ranked(rev, 'sector'));
+    const names = Object.keys(before).sort((a, b) => before[b] - before[a]);
+    const revC = $('brevsectors'); revC.innerHTML = '';
+    names.forEach(n => {
+      const change = 100 * ((now[n] || 0) / before[n] - 1);
+      const row = el('div', 'hbar-row');
+      row.append(el('div', 'hbar-name', n));
+      const val = el('div', 'hbar-val', (change >= 0 ? '+' : '−') + nf(Math.abs(change), 1) + ' %');
+      val.style.color = change >= 0 ? 'var(--s2)' : 'var(--s1)';
+      row.append(el('div', 'hbar-track'), val);
+      revC.append(row);
+    });
+  }
+}
+
+function renderBudgetList(rows, total, sec) {
+  const q = norm($('bsearch').value.trim());
+  const all = ranked(rows, 'name');
+  const found = all.filter(([n]) => norm(n).includes(q));
+  const shown = (q || bListAll) ? found : found.slice(0, 10);
+  hbarChart($('blist'), shown, { max: all[0][1], total, color: 'var(--s1)', unit: 'md' });
+  if (!shown.length) $('blist').append(el('p', 'note', 'Aucun résultat.'));
+  $('blist-toggle').hidden = !!q;
+  $('blist-toggle').textContent = bListAll ? 'Voir moins' : 'Les ' + all.length + ' institutions';
+}
+
+function renderEvolution() {
+  const topic = $('btopic').value;
+  const vals = years.map(y => {
+    const v = sum(D.rows.filter(r => r.year === y && (!topic || r.sector === topic)));
+    return { y, real: v * D.context[refYear].ipc / D.context[y].ipc };
+  });
+  const max = Math.max(...vals.map(v => v.real));
+  const c = $('bevo'); c.innerHTML = '';
+  vals.forEach(v => {
+    const row = el('div', 'hbar-row');
+    const nm = el('div', 'hbar-name', v.y + (D.context[v.y].draft ? ' (projet)' : ''));
+    const track = el('div', 'hbar-track');
+    const fill = el('div', 'hbar-fill');
+    fill.style.width = (100 * v.real / max) + '%';
+    fill.style.background = 'var(--s3)';
+    track.append(fill);
+    const val = el('div', 'hbar-val', md(v.real));
+    row.append(nm, track, val);
+    c.append(row);
+  });
+  const a = vals[0], b = vals[vals.length - 1], ch = 100 * (b.real / a.real - 1);
+  c.append(el('p', 'note', 'De ' + a.y + ' à ' + b.y + ', ' +
+    (Math.abs(ch) < 1 ? 'le budget est resté stable en termes réels.' :
+      (ch > 0 ? 'hausse réelle de ' : 'baisse réelle de ') + nf(Math.abs(ch), 0) + ' %.')));
+}
+
+$('bsec-toggle').onclick = () => { bSecAll = !bSecAll; renderBudget(); };
+$('blist-toggle').onclick = () => { bListAll = !bListAll; renderBudget(); };
+$('bsearch').oninput = () => {
+  const rows = D.rows.filter(r => r.year === bYear);
+  renderBudgetList(rows, sum(rows), ranked(rows, 'sector'));
+};
+$('btopic').onchange = renderEvolution;
+
+/* ══════════════════════════════════════════
+   EXÉCUTION
+   ══════════════════════════════════════════ */
+let exYear = 2023, exKind = 'investissement_interne', exAll = false;
+const exValues = r => ({ plan: r.prevu_lfr ?? r.prevu_lf, engaged: r.engage, ordered: r.mandate, paid: r.paye });
+
+function renderExecution() {
+  const data = D.execution[exYear], cats = data.categories.filter(r => !r.categorie.includes('Intérêts')).map(r => [r.categorie, exValues(r)]);
+  pills('exyears', [2023, 2024], String, exYear, y => { exYear = y; renderExecution(); });
+  $('exnote').textContent = exYear === 2023
+    ? 'Pour chaque type de dépense : le pourcentage du budget voté qui a été effectivement utilisé.'
+    : 'Sur le budget révisé. Le rapport 2024 ne fournit pas les montants payés.';
+
+  const labels = { 'Dépenses de solde': 'Salaires', 'Dépenses de fonctionnement': 'Fonctionnement', "Dépenses d'investissement": 'Investissement' };
+  const steps = $('exsteps'); steps.innerHTML = '';
+
+  cats.forEach(([name, v]) => {
+    const section = el('div'); section.style.marginTop = '20px';
+    section.append(el('h3', null, labels[name] || name));
+
+    const grid = el('div', 'step-grid');
+    [['Engagé', v.engaged, 'Dépense lancée'], ['Mandaté', v.ordered, 'Ordre de payer donné'], ['Payé', v.paid, 'Argent versé']].forEach(([label, val, sub]) => {
+      const box = el('div', 'step-box');
+      const pctVal = val == null ? '—' : nf(100 * val / v.plan, 0) + '%';
+      box.append(el('div', 'step-pct', pctVal), el('div', 'step-label', label));
+      if (val == null) box.append(el('div', 'step-sub', 'Non publié'));
+      else box.append(el('div', 'step-sub', mdB(val)));
+      box.addEventListener('pointerenter', e => showTip(e, `<div class="tooltip-title">${labels[name] || name} — ${label}</div><div>${val == null ? 'Données non publiées' : moneyB(val) + ' sur ' + moneyB(v.plan) + ' prévus'}</div>`));
+      box.addEventListener('pointermove', e => showTip(e, tip.innerHTML));
+      box.addEventListener('pointerleave', hideTip);
+      grid.append(box);
+    });
+    section.append(grid);
+    section.append(el('p', 'note', 'Prévu : ' + mdB(v.plan)));
+    steps.append(section);
+  });
+
+  // Ministry bars
+  const hasPaid = exYear === 2023, key = hasPaid ? 'paid' : 'engaged', word = hasPaid ? 'payé' : 'engagé';
+  pills('exkinds', ['investissement_interne', 'fonctionnement_hors_solde'],
+    v => v === 'investissement_interne' ? 'Investissement' : 'Fonctionnement', exKind,
+    v => { exKind = v; renderExecution(); });
+  $('exhelp').textContent = 'Part ' + (hasPaid ? 'payée' : 'engagée') + ' du budget prévu, par institution.';
+
+  const list = data.ministeres.filter(r => r.nature === exKind && (r.prevu_lfr ?? r.prevu_lf) > 0)
+    .map(r => [r.institution_nom, exValues(r)]).sort((a, b) => b[1].plan - a[1].plan);
+  const shown = exAll ? list : list.slice(0, 8);
+  const exminC = $('exmin'); exminC.innerHTML = '';
+
+  shown.forEach(([name, v]) => {
+    const rate = v[key] / v.plan;
+    const row = el('div', 'hbar-row');
+    const nm = el('div', 'hbar-name', name);
+    const track = el('div', 'hbar-track');
+    const fill = el('div', 'hbar-fill');
+    fill.style.width = Math.min(100, 100 * rate) + '%';
+    fill.style.background = rate > 0.8 ? 'var(--s3)' : rate > 0.5 ? 'var(--s4)' : 'var(--s2)';
+    track.append(fill);
+    const val = el('div', 'hbar-val', nf(100 * rate, 0) + ' %');
+    row.append(nm, track, val);
+    row.addEventListener('pointerenter', e => showTip(e, `<div class="tooltip-title">${name.replace(/</g,'&lt;')}</div><div>${mdB(v[key])} ${word} sur ${mdB(v.plan)} prévus</div>`));
+    row.addEventListener('pointermove', e => showTip(e, tip.innerHTML));
+    row.addEventListener('pointerleave', hideTip);
+    exminC.append(row);
+  });
+  $('exmore').textContent = exAll ? 'Voir moins' : 'Les ' + list.length + ' institutions';
+}
+$('exmore').onclick = () => { exAll = !exAll; renderExecution(); };
+
+/* ══════════════════════════════════════════
+   DOUANE
+   ══════════════════════════════════════════ */
+let dgYear = D.customs[D.customs.length - 1].annee;
+
+function renderCustoms() {
+  const all = D.customs, r = all.find(x => x.annee === dgYear);
+
+  $('dglabel').textContent = 'Recettes douanières en ' + r.annee;
+  $('dgtotal').textContent = mdB(r.total_douanes);
+  $('dgsub').textContent = pct(r.total_douanes, r.total_recettes_fiscales) + ' % des recettes fiscales du pays.';
+
+  // Column chart
+  const chartData = all.map((x, i) => ({
+    label: String(x.annee).slice(-2),
+    value: x.total_douanes,
+    fmtB: true,
+    extra: `<div>${pct(x.total_douanes, x.total_recettes_fiscales)} % des recettes fiscales</div>`,
+    annee: x.annee
   }));
-  const hasPaid=exYear===2023, key=hasPaid?"paid":"engaged", word=hasPaid?"payé":"engagé";
-  pills("exkinds",["investissement_interne","fonctionnement_hors_solde"],v=>v==="investissement_interne"?"Construction":"Fonctionnement",exKind,v=>{exKind=v;renderExecution()});
-  $("exhelp").textContent="Part "+(hasPaid?"payée":"engagée")+" du budget prévu, plus gros budgets en premier.";
-  const list=data.ministeres.filter(r=>r.nature===exKind&&(r.prevu_lfr??r.prevu_lf)>0).map(r=>[r.institution_nom,exValues(r)]).sort((a,b)=>b[1].plan-a[1].plan);
-  $("exmin").replaceChildren(...(exAll?list:list.slice(0,8)).map(([n,v])=>{
-    const r=bar(n,v[key],v.plan,nf(100*v[key]/v.plan)+" %");
-    r.append(el("div","soft",md(v[key])+" "+word+" sur "+md(v.plan)+" prévus")); return r}));
-  $("exmore").textContent=exAll?"Voir moins":"Voir les "+list.length+" institutions";
-}
-$("exmore").onclick=()=>{exAll=!exAll;renderExecution()};
+  const selIdx = all.findIndex(x => x.annee === dgYear);
+  columnChart($('dgchart'), chartData, {
+    selectedIdx: selIdx,
+    label: 'Recettes douanières ' + all[0].annee + '–' + all[all.length - 1].annee,
+    fmtB: true,
+    onSelect: (d) => { dgYear = d.annee; renderCustoms(); }
+  });
 
-let dgYear=D.customs[D.customs.length-1].annee;
-function renderCustoms(){
-  const all=D.customs, r=all.find(x=>x.annee===dgYear), max=Math.max(...all.map(x=>x.total_douanes));
-  $("dglead").textContent="En "+r.annee+", la douane a collecté";
-  $("dgtotal").textContent=md(r.total_douanes);
-  $("dgsummary").textContent="Soit "+nf(100*r.total_douanes/r.total_recettes_fiscales)+" % des impôts et taxes du pays.";
-  $("dgcols").replaceChildren(...all.map(x=>{const b=el("button"); b.style.height=100*x.total_douanes/max+"%";
-    b.title=b.ariaLabel=x.annee+" : "+md(x.total_douanes); b.setAttribute("aria-pressed",x.annee===dgYear); b.onclick=()=>{dgYear=x.annee;renderCustoms()}; return b}));
-  $("dgfirst").textContent=all[0].annee; $("dglast").textContent=all[all.length-1].annee;
-  const parts=[["TVA sur les importations",r.tva_import],["Droits de douane",r.droit_de_douane],["TVA sur le carburant et pétrole",r.tva_petroliers],
-    ["Taxe sur le carburant et pétrole",r.taxe_petroliers],["Autres",r.autres_taxes+r.droit_de_sortie]];
-  $("dgstack").replaceChildren(...stacked(parts.map(p=>p[1])));
-  $("dgparts").replaceChildren(...legend(parts.map(([n,v])=>[n,per100(v,r.total_douanes)+" Ar"])));
+  $('dgsel').textContent = r.annee + ' : ' + moneyB(r.total_douanes) + ' collectés par la douane.';
+  $('dgbreak-title').textContent = 'Composition en ' + r.annee;
+
+  // Breakdown
+  const parts = [
+    ['TVA sur les importations', r.tva_import],
+    ['Droits de douane', r.droit_de_douane],
+    ['TVA carburant et pétrole', r.tva_petroliers],
+    ['Taxe carburant et pétrole', r.taxe_petroliers],
+    ['Droits de sortie et autres', r.autres_taxes + r.droit_de_sortie]
+  ];
+  segmentedBar($('dgbreak'), parts, { height: 28, fmtB: true });
 }
 
-const TABS=[["accueil","🏠","Accueil"],["budget","📊","Budget"],["depense","✅","Dépensé"],["douane","🚢","Douane"],["commune","📍","Commune"],["aide","❓","Aide"]];
-function show(tab,keep){
-  TABS.forEach(([id])=>{$("p-"+id).hidden=id!==tab; $("t-"+id).setAttribute("aria-selected",id===tab)});
-  if(!keep){ try{history.replaceState(null,"","#"+tab)}catch(e){} scrollTo(0,0) }
-}
-TABS.forEach(([id,i,n])=>{const b=el("button"); b.id="t-"+id; b.setAttribute("role","tab"); b.append(el("span",null,i),n); b.onclick=()=>show(id); $("nav").append(b)});
+/* ══════════════════════════════════════════
+   COMMUNES
+   ══════════════════════════════════════════ */
+const plain = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const communeIdx = D.communes.map(r => ({ r, name: plain(r[2]), all: plain(r[2] + ' ' + r[1] + ' ' + r[0]) }));
 
-$("topic").append(new Option("Tout le budget",""), ...[...new Set(D.rows.map(r=>r.sector))].sort((a,b)=>a.localeCompare(b,"fr")).map(x=>new Option(x,x)));
-$("ref").textContent=refYear;
-// Communes : montants en milliers d'Ariary dans la loi.
-const plain=s=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
-const communes=D.communes.map(r=>({r, name:plain(r[2]), all:plain(r[2]+" "+r[1]+" "+r[0])}));
-function renderCommunes(){
-  const words=plain($("commune").value).split(" ").filter(Boolean), q=words.join(" ");
-  const found=words.length?communes.filter(c=>words.every(w=>c.all.includes(w)))
-    .sort((a,b)=>(b.name===q)-(a.name===q)||b.name.startsWith(q)-a.name.startsWith(q)):[];
-  $("ccount").textContent=!words.length?nf(communes.length)+" communes. Tapez un nom.":
-    !found.length?"Aucune commune trouvée.":found.length>8?nf(found.length)+" résultats, les 8 premiers sont affichés.":"";
-  $("communes").replaceChildren(...found.slice(0,8).map(({r})=>{const d=el("div","row");
-    d.append(el("b",null,r[2]), el("div","soft","District : "+r[1]+" · Région : "+r[0]));
-    [["Fonctionnement de la commune",r[3]],["Centres de santé de base",r[4]],["Secrétaires d'état civil",r[5]],["Écoles primaires publiques",r[6]],["Total",r[3]+r[4]+r[5]+r[6]]]
-      .forEach(([n,v])=>{const p=el("div");p.style.cssText="display:flex;justify-content:space-between;gap:12px";
-        const a=el(n==="Total"?"b":"span",null,nf(v*1000)+" Ar"); a.style.whiteSpace="nowrap"; p.append(el(n==="Total"?"b":"span",null,n), a);d.append(p)});
-    return d }));
+function renderCommunes() {
+  const words = plain($('csearch').value).split(' ').filter(Boolean);
+  const found = words.length
+    ? communeIdx.filter(c => words.every(w => c.all.includes(w)))
+        .sort((a, b) => (b.name === words.join(' ')) - (a.name === words.join(' ')) || b.name.startsWith(words[0]) - a.name.startsWith(words[0]))
+    : [];
+  $('ccount').textContent = !words.length ? nf(communeIdx.length) + ' communes disponibles.'
+    : !found.length ? 'Aucune commune trouvée.'
+    : found.length > 8 ? nf(found.length) + ' résultats — les 8 premiers sont affichés.' : '';
+
+  const c = $('cresults'); c.innerHTML = '';
+  found.slice(0, 8).forEach(({ r }) => {
+    const row = el('div', 'commune-row');
+    row.append(el('div', 'commune-name', r[2]), el('div', 'commune-geo', 'District de ' + r[1] + ' — Région ' + r[0]));
+    const items = [['Fonctionnement', r[3]], ['Centres de santé', r[4]], ['État civil', r[5]], ['Écoles primaires', r[6]]];
+    const total = items.reduce((a, x) => a + x[1], 0);
+    items.forEach(([name, val]) => {
+      const line = el('div', 'commune-line');
+      line.append(el('span', null, name), el('b', null, nf(val * 1000) + ' Ar'));
+      row.append(line);
+    });
+    const totalLine = el('div', 'commune-line commune-total');
+    totalLine.append(el('span', null, 'Total'), el('b', null, nf(total * 1000) + ' Ar'));
+    row.append(totalLine);
+    c.append(row);
+  });
 }
-$("commune").oninput=renderCommunes; renderCommunes();
-$("search").oninput=renderList; $("topic").onchange=renderEvolution;
-$("more").onclick=()=>{showAll=!showAll;renderList()};
-renderHome(); render(); renderEvolution(); renderExecution(); renderCustoms();
-const start=location.hash.slice(1);
-show(TABS.some(t=>t[0]===start)?start:"accueil",true);
+$('csearch').oninput = renderCommunes;
+
+/* ── Init ── */
+$('btopic').append(new Option('Tout le budget', ''), ...[...new Set(D.rows.map(r => r.sector))].sort((a, b) => a.localeCompare(b, 'fr')).map(x => new Option(x, x)));
+$('bref').textContent = refYear;
+
+renderHome();
+renderBudget();
+renderEvolution();
+renderExecution();
+renderCustoms();
+renderCommunes();
+
+const start = location.hash.slice(1);
+show(TABS.some(t => t[0] === start) ? start : 'accueil', true);
 </script>
 </body>
 </html>
