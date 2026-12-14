@@ -1,6 +1,6 @@
 # Where does Madagascar's public money go?
 
-> 🚧 Work in progress
+> 🚧 Work in progress. **Dashboard:** [Looker Studio report](https://lookerstudio.google.com/reporting/680ac8cd-6616-40fa-8bc6-b3447476a408) (private until finished)
 
 An end-to-end data project turning Madagascar's annual Finance Laws (*Lois de finances*, 2019–2026), published as PDFs, into a public, easy-to-read dashboard.
 
