@@ -4,15 +4,15 @@
 
 An end-to-end data project turning Madagascar's annual Finance Laws (*Lois de finances*), published as PDFs, into an easy-to-read dashboard.
 
-**Years covered so far: 2021, 2022 (bill submitted to Parliament, not the voted law) and 2025.**
+**Years covered so far: 2021, 2022 (bill submitted to Parliament, not the voted law), 2024 and 2025.**
 
 ## Key figures
-| | 2021 | 2022 (bill) | 2025 |
-|---|---|---|---|
-| Total spending, billion Ariary | 10,189 | 11,152 | 14,416 |
-| Share of investment financed externally | 61% | 63% | 71% |
+| | 2021 | 2022 (bill) | 2024 | 2025 |
+|---|---|---|---|---|
+| Total spending, billion Ariary | 10,189 | 11,152 | 14,775 | 14,416 |
+| Share of investment financed externally | 61% | 63% | 69% | 71% |
 
-Initial budget appropriations in current Ariary (not adjusted for inflation), excluding accounting entries (*opérations d'ordre*). Every extracted total is checked against the totals printed in the law.
+Initial budget appropriations in current Ariary (not adjusted for inflation), excluding accounting entries (*opérations d'ordre*). Every extracted total is checked against the totals printed in the law. The 2024 budget was later cut to about 11,404 billion by an amending law (LFR), not included here.
 
 ## Questions addressed
 1. How much does the State spend in total, per capita and as a share of GDP?
@@ -21,7 +21,7 @@ Initial budget appropriations in current Ariary (not adjusted for inflation), ex
 4. After inflation, did education and health budgets really grow?
 
 ## Coming next
-- Finance Laws for 2019, 2020, 2023, 2024 and 2026
+- Finance Laws for 2019, 2020, 2023 and 2026
 - Revenue: taxes, customs, grants, borrowing
 - Screenshots of the dashboard
 
