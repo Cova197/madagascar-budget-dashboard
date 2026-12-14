@@ -8,34 +8,40 @@
 :root {
   color-scheme: light;
   --surface: #ffffff;
-  --page: #f7f7f5;
-  --ink: #191919;
-  --ink2: #666666;
-  --ink3: #999999;
-  --rule: #e2e0db;
-  --grid: #e7e7e7;
-  --baseline: #c2c2c2;
+  --page: #f5f6f8;
+  --ink: #1a1a2e;
+  --ink2: #5f6368;
+  --ink3: #9aa0a6;
+  --rule: #e1e3e6;
+  --grid: #eceef1;
+  --baseline: #dadce0;
   --s1: #257de0;
   --s2: #f47230;
   --s3: #00b894;
   --s4: #f2a600;
   --s5: #ee7fac;
   --other: #b0ada6;
-  --up: #006c10;
+  --up: #1e8e3e;
+  --down: #d93025;
+  --hover: #f1f3f4;
+  --sidebar: #ffffff;
+  --sidebar-active: #e8f0fe;
+  --sidebar-ink: #5f6368;
+  --sidebar-active-ink: #1967d2;
   --seq-100: #cce3fd; --seq-200: #9dc8f7; --seq-300: #6aabf1;
   --seq-400: #338ced; --seq-500: #257de0; --seq-600: #1757ac;
 }
 @media (prefers-color-scheme: dark) {
   :root:where(:not([data-theme="light"])) {
     color-scheme: dark;
-    --surface: #111111;
-    --page: #0a0a0a;
-    --ink: #efefef;
-    --ink2: #9c9c9c;
-    --ink3: #707070;
-    --rule: #2b2b2b;
-    --grid: #303030;
-    --baseline: #474747;
+    --surface: #1e1e2e;
+    --page: #131320;
+    --ink: #e4e4ef;
+    --ink2: #9c9cad;
+    --ink3: #6b6b7b;
+    --rule: #2e2e40;
+    --grid: #252538;
+    --baseline: #3a3a50;
     --s1: #338ced;
     --s2: #e76624;
     --s3: #00a888;
@@ -43,206 +49,267 @@
     --s5: #e24d8b;
     --other: #5a5f66;
     --up: #53c556;
+    --down: #f28b82;
+    --hover: #252538;
+    --sidebar: #1a1a2a;
+    --sidebar-active: #1d2d4e;
+    --sidebar-ink: #9c9cad;
+    --sidebar-active-ink: #6aabf1;
     --seq-100: #0e3d7e; --seq-200: #1757ac; --seq-300: #2370cd;
     --seq-400: #338ced; --seq-500: #6aabf1; --seq-600: #9dc8f7;
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --surface: #111111; --page: #0a0a0a; --ink: #efefef; --ink2: #9c9c9c;
-  --ink3: #707070; --rule: #2b2b2b; --grid: #303030; --baseline: #474747;
+  --surface: #1e1e2e; --page: #131320; --ink: #e4e4ef; --ink2: #9c9cad;
+  --ink3: #6b6b7b; --rule: #2e2e40; --grid: #252538; --baseline: #3a3a50;
   --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b;
-  --other: #5a5f66; --up: #53c556;
+  --other: #5a5f66; --up: #53c556; --down: #f28b82;
+  --hover: #252538; --sidebar: #1a1a2a; --sidebar-active: #1d2d4e;
+  --sidebar-ink: #9c9cad; --sidebar-active-ink: #6aabf1;
   --seq-100: #0e3d7e; --seq-200: #1757ac; --seq-300: #2370cd;
   --seq-400: #338ced; --seq-500: #6aabf1; --seq-600: #9dc8f7;
 }
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
-body{background:var(--page);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body{background:var(--page);color:var(--ink);font:14px/1.5 'Inter',system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 
-/* --- Layout --- */
-.wrap{max-width:720px;margin:0 auto;padding:0 20px}
-header{padding:48px 0 40px;border-bottom:1px solid var(--rule)}
-header h1{font-size:clamp(1.6rem,4.5vw,2.2rem);font-weight:700;line-height:1.2;letter-spacing:-.02em}
-header .sub{color:var(--ink2);font-size:.95rem;margin-top:6px;max-width:520px}
-header .source{color:var(--ink3);font-size:.8rem;margin-top:12px}
+/* --- Analytics Layout --- */
+.app{display:flex;min-height:100vh}
 
-nav{position:sticky;top:0;z-index:10;background:var(--page);border-bottom:1px solid var(--rule);padding:0}
-nav .wrap{display:flex;gap:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-nav .wrap::-webkit-scrollbar{display:none}
-nav button{flex:0 0 auto;background:none;border:0;border-bottom:2px solid transparent;padding:12px 16px;font:inherit;font-size:.85rem;color:var(--ink2);cursor:pointer;white-space:nowrap;transition:color .15s,border-color .15s}
-nav button:hover{color:var(--ink)}
-nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--s1);font-weight:600}
-@media (max-width:520px){nav button{padding:12px 10px;font-size:.8rem}}
+/* Sidebar */
+.sidebar{width:220px;flex-shrink:0;background:var(--sidebar);border-right:1px solid var(--rule);padding:20px 0;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column}
+.sidebar-brand{padding:0 20px 20px;font-size:1rem;font-weight:700;letter-spacing:-.01em;color:var(--ink);line-height:1.3}
+.sidebar-brand small{display:block;font-size:.72rem;font-weight:400;color:var(--ink3);margin-top:2px;text-transform:uppercase;letter-spacing:.06em}
+.sidebar nav{flex:1}
+.sidebar button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 20px;background:none;border:0;font:inherit;font-size:.82rem;color:var(--sidebar-ink);cursor:pointer;text-align:left;transition:all .12s;border-left:3px solid transparent}
+.sidebar button:hover{background:var(--hover);color:var(--ink)}
+.sidebar button[aria-selected=true]{background:var(--sidebar-active);color:var(--sidebar-active-ink);font-weight:600;border-left-color:var(--sidebar-active-ink)}
+.sidebar button .icon{font-size:1rem;width:20px;text-align:center;flex-shrink:0}
+.sidebar-footer{padding:12px 20px;border-top:1px solid var(--rule);font-size:.7rem;color:var(--ink3);line-height:1.4}
 
-main{padding:0 0 80px}
-.panel{padding:40px 0 0}
-.panel + .panel{margin-top:0}
+/* Main content */
+.main{flex:1;min-width:0;padding:24px 32px 60px}
 
-/* --- Cards / Sections --- */
-.card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:28px 24px;margin-top:20px}
-.card:first-child{margin-top:0}
-h2{font-size:1.15rem;font-weight:600;line-height:1.3;margin-bottom:4px}
-h3{font-size:.95rem;font-weight:600;margin:20px 0 8px;color:var(--ink)}
+/* Top bar */
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.topbar h1{font-size:1.1rem;font-weight:600;letter-spacing:-.01em}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.theme-toggle{background:none;border:1px solid var(--rule);border-radius:8px;padding:6px 10px;font:inherit;font-size:.78rem;cursor:pointer;color:var(--ink2);display:flex;align-items:center;gap:4px;transition:all .12s}
+.theme-toggle:hover{border-color:var(--ink3)}
+
+/* Panels */
+.panel{display:none}
+.panel.active{display:block}
+
+/* KPI Row */
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px}
+.kpi{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:20px}
+.kpi-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink3);margin-bottom:4px;font-weight:500}
+.kpi-value{font-size:1.6rem;font-weight:700;line-height:1.2;letter-spacing:-.02em}
+.kpi-trend{display:inline-flex;align-items:center;gap:3px;font-size:.75rem;font-weight:600;margin-top:4px;padding:2px 7px;border-radius:4px}
+.kpi-trend.up{color:var(--up);background:rgba(30,142,62,.1)}
+.kpi-trend.down{color:var(--down);background:rgba(217,48,37,.1)}
+.kpi-sub{font-size:.78rem;color:var(--ink3);margin-top:4px}
+
+/* Cards grid */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.grid-1{margin-bottom:16px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:20px;overflow:hidden}
+h2{font-size:.88rem;font-weight:600;line-height:1.3;margin-bottom:4px;color:var(--ink)}
+h3{font-size:.82rem;font-weight:600;margin:16px 0 6px;color:var(--ink)}
 p{margin:0}
-.note{color:var(--ink2);font-size:.88rem;line-height:1.5}
-.note + .note{margin-top:4px}
+.note{color:var(--ink2);font-size:.78rem;line-height:1.5}
+.note + .note{margin-top:3px}
+.card-header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.card-header h2{margin-bottom:0}
 
-/* --- Hero figure --- */
-.hero{font-size:clamp(2.4rem,8vw,3.6rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin:8px 0 4px}
-.hero-label{color:var(--ink2);font-size:.88rem}
-.hero-sub{color:var(--ink2);font-size:.95rem;margin-top:2px}
+/* Hero (for single-panel focus) */
+.hero{font-size:clamp(2rem,5vw,2.8rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin:4px 0 2px}
+.hero-label{color:var(--ink3);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;font-weight:500}
+.hero-sub{color:var(--ink2);font-size:.82rem;margin-top:2px}
 
-/* --- Stat tiles --- */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:16px}
-.stat{padding:16px;border:1px solid var(--rule);border-radius:10px;background:var(--surface)}
-.stat-label{font-size:.78rem;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
-.stat-value{font-size:1.5rem;font-weight:700;line-height:1.2}
-.stat-note{font-size:.78rem;color:var(--ink3);margin-top:2px}
+/* Stats tiles */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:12px}
+.stat{padding:12px;border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
+.stat-label{font-size:.68rem;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:1px;font-weight:500}
+.stat-value{font-size:1.2rem;font-weight:700;line-height:1.2}
+.stat-note{font-size:.7rem;color:var(--ink3);margin-top:1px}
 
-/* --- Pills (year selector) --- */
-.pills{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 20px}
-.pills button{background:var(--surface);border:1px solid var(--rule);border-radius:999px;padding:5px 14px;font:inherit;font-size:.82rem;color:var(--ink2);cursor:pointer;transition:all .15s}
+/* Pills */
+.pills{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 16px}
+.pills button{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:4px 12px;font:inherit;font-size:.75rem;color:var(--ink2);cursor:pointer;transition:all .12s}
 .pills button:hover{border-color:var(--ink3)}
-.pills button[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink);font-weight:600}
+.pills button[aria-pressed=true]{background:var(--s1);color:#fff;border-color:var(--s1);font-weight:600}
 
-/* --- SVG charts --- */
+/* SVG charts */
 svg{display:block;width:100%}
-svg text{fill:var(--ink2);font:12px system-ui,-apple-system,sans-serif}
-svg .axis-label{fill:var(--ink2);font-size:11px;font-variant-numeric:tabular-nums}
-svg .bar-label{fill:var(--ink);font-size:12px;font-weight:600}
+svg text{fill:var(--ink2);font:11px system-ui,-apple-system,sans-serif}
+svg .axis-label{fill:var(--ink3);font-size:10px;font-variant-numeric:tabular-nums}
+svg .bar-label{fill:var(--ink);font-size:11px;font-weight:600}
 svg .grid-line{stroke:var(--grid);stroke-width:1}
 svg .baseline{stroke:var(--baseline);stroke-width:1}
 
-/* --- Tooltip --- */
-.tooltip{position:fixed;z-index:100;pointer-events:none;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:10px 14px;font-size:.82rem;line-height:1.5;box-shadow:0 4px 20px rgba(0,0,0,.12);max-width:280px;opacity:0;transition:opacity .12s}
+/* Tooltip */
+.tooltip{position:fixed;z-index:100;pointer-events:none;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:10px 14px;font-size:.78rem;line-height:1.5;box-shadow:0 4px 24px rgba(0,0,0,.12);max-width:280px;opacity:0;transition:opacity .1s}
 .tooltip.show{opacity:1}
-.tooltip-title{font-weight:600;color:var(--ink);margin-bottom:2px}
+.tooltip-title{font-weight:600;color:var(--ink);margin-bottom:2px;font-size:.82rem}
 .tooltip-row{display:flex;align-items:center;gap:8px}
 .tooltip-swatch{width:10px;height:3px;border-radius:2px;flex-shrink:0}
 .tooltip-value{font-weight:600;color:var(--ink);margin-left:auto}
 
-/* --- Horizontal bar chart --- */
-.hbar-row{display:flex;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid var(--grid)}
+/* Horizontal bar chart */
+.hbar-row{display:flex;align-items:center;gap:10px;padding:5px 0;border-bottom:1px solid var(--grid)}
 .hbar-row:last-child{border-bottom:0}
-.hbar-name{flex:0 0 180px;font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hbar-track{flex:1;height:14px;position:relative}
-.hbar-fill{height:100%;border-radius:0 4px 4px 0;min-width:3px;transition:width .3s ease}
-.hbar-val{flex:0 0 auto;font-size:.85rem;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;min-width:60px}
-@media (max-width:520px){.hbar-name{flex:0 0 110px;font-size:.8rem}.hbar-val{font-size:.8rem;min-width:48px}}
+.hbar-name{flex:0 0 160px;font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hbar-track{flex:1;height:12px;position:relative;background:var(--grid);border-radius:6px}
+.hbar-fill{height:100%;border-radius:6px;min-width:3px;transition:width .3s ease}
+.hbar-val{flex:0 0 auto;font-size:.78rem;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;min-width:56px}
 
-/* --- Steps (execution funnel) --- */
-.step-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:12px;margin:16px 0}
-.step-box{text-align:center;padding:16px 8px;border:1px solid var(--rule);border-radius:10px}
-.step-pct{font-size:2rem;font-weight:800;line-height:1.1}
-.step-label{font-size:.75rem;color:var(--ink2);margin-top:4px}
-.step-sub{font-size:.72rem;color:var(--ink3);margin-top:2px}
+/* Steps (execution funnel) */
+.step-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;margin:12px 0}
+.step-box{text-align:center;padding:14px 6px;border:1px solid var(--rule);border-radius:10px;background:var(--surface);transition:border-color .12s}
+.step-box:hover{border-color:var(--s1)}
+.step-pct{font-size:1.6rem;font-weight:800;line-height:1.1}
+.step-label{font-size:.68rem;color:var(--ink2);margin-top:3px;text-transform:uppercase;letter-spacing:.03em;font-weight:500}
+.step-sub{font-size:.68rem;color:var(--ink3);margin-top:1px}
 
-/* --- Toggle / details --- */
-details{border-top:1px solid var(--rule);padding:14px 0}
-summary{cursor:pointer;font-weight:600;font-size:.9rem;padding:2px 0}
+/* Toggle / details */
+details{border-top:1px solid var(--rule);padding:12px 0}
+summary{cursor:pointer;font-weight:600;font-size:.82rem;padding:2px 0;color:var(--ink)}
 summary::-webkit-details-marker{display:none}
 summary::marker{content:""}
-summary::before{content:"▸ ";color:var(--ink3);font-size:.8rem}
+summary::before{content:"▸ ";color:var(--ink3);font-size:.75rem}
 details[open]>summary::before{content:"▾ "}
 
-/* --- Search --- */
-.search-input{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:10px 14px;width:100%;margin:8px 0;font-size:.9rem}
+/* Search */
+.search-input{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:8px 12px;width:100%;margin:6px 0;font-size:.82rem}
 .search-input:focus{outline:2px solid var(--s1);outline-offset:-1px;border-color:transparent}
 
-/* --- Callout --- */
-.callout{border-left:3px solid var(--s4);padding:10px 16px;margin:16px 0;font-size:.88rem;color:var(--ink2);background:var(--surface);border-radius:0 8px 8px 0}
+/* Callout */
+.callout{border-left:3px solid var(--s4);padding:10px 14px;margin:12px 0;font-size:.78rem;color:var(--ink2);background:var(--surface);border-radius:0 8px 8px 0}
 
-/* --- Link cards --- */
-.link-cards{display:grid;gap:12px;margin-top:20px}
-.link-card{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:20px;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s}
-.link-card:hover{border-color:var(--s1)}
-.link-card-title{font-size:.82rem;color:var(--ink2);text-transform:uppercase;letter-spacing:.03em}
-.link-card-value{font-size:1.4rem;font-weight:700;margin:4px 0 2px}
-.link-card-note{font-size:.85rem;color:var(--ink2)}
-.link-card-cta{font-size:.82rem;color:var(--s1);font-weight:600;margin-top:8px}
+/* Link cards (home) */
+.link-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.link-card{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:16px;cursor:pointer;font:inherit;color:inherit;transition:all .15s}
+.link-card:hover{border-color:var(--s1);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.link-card-title{font-size:.7rem;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em;font-weight:500}
+.link-card-value{font-size:1.1rem;font-weight:700;margin:3px 0 2px}
+.link-card-note{font-size:.75rem;color:var(--ink2)}
+.link-card-cta{font-size:.75rem;color:var(--s1);font-weight:600;margin-top:6px}
 
-/* --- Commune result --- */
-.commune-row{padding:14px 0;border-bottom:1px solid var(--grid)}
+/* Commune result */
+.commune-row{padding:12px 0;border-bottom:1px solid var(--grid)}
 .commune-row:last-child{border-bottom:0}
-.commune-name{font-weight:600;font-size:1rem}
-.commune-geo{font-size:.82rem;color:var(--ink2);margin-bottom:6px}
-.commune-line{display:flex;justify-content:space-between;padding:2px 0;font-size:.88rem}
+.commune-name{font-weight:600;font-size:.88rem}
+.commune-geo{font-size:.75rem;color:var(--ink2);margin-bottom:4px}
+.commune-line{display:flex;justify-content:space-between;padding:2px 0;font-size:.8rem}
 .commune-line b{font-variant-numeric:tabular-nums}
-.commune-total{font-weight:700;border-top:1px solid var(--rule);margin-top:4px;padding-top:4px}
+.commune-total{font-weight:700;border-top:1px solid var(--rule);margin-top:3px;padding-top:3px}
 
-/* --- Table view toggle --- */
-.table-toggle{display:inline-block;font-size:.78rem;color:var(--s1);cursor:pointer;margin-top:8px;border:0;background:0;font:inherit;padding:0}
+/* Table view */
+.table-toggle{display:inline-block;font-size:.72rem;color:var(--s1);cursor:pointer;margin-top:6px;border:0;background:0;font:inherit;padding:0}
 .table-toggle:hover{text-decoration:underline}
-.table-view{margin-top:12px;font-size:.82rem;width:100%;border-collapse:collapse}
-.table-view th,.table-view td{padding:6px 8px;text-align:left;border-bottom:1px solid var(--grid)}
-.table-view th{font-weight:600;color:var(--ink2);font-size:.78rem;text-transform:uppercase;letter-spacing:.03em}
+.table-view{margin-top:10px;font-size:.75rem;width:100%;border-collapse:collapse}
+.table-view th,.table-view td{padding:5px 6px;text-align:left;border-bottom:1px solid var(--grid)}
+.table-view th{font-weight:600;color:var(--ink3);font-size:.7rem;text-transform:uppercase;letter-spacing:.03em}
 .table-view td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
 
-/* --- Misc --- */
-.more-btn{display:inline-block;font:inherit;font-size:.85rem;color:var(--s1);background:0;border:0;cursor:pointer;padding:8px 0;font-weight:500}
+/* Misc */
+.more-btn{display:inline-block;font:inherit;font-size:.78rem;color:var(--s1);background:0;border:0;cursor:pointer;padding:6px 0;font-weight:500}
 .more-btn:hover{text-decoration:underline}
-.spacer{height:12px}
+.spacer{height:10px}
 .flex-between{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+
+/* Responsive */
+@media (max-width:900px){
+  .sidebar{display:none}
+  .mobile-nav{display:flex !important}
+  .grid-2{grid-template-columns:1fr}
+  .link-cards{grid-template-columns:1fr}
+  .main{padding:16px}
+  .kpi-row{grid-template-columns:repeat(2,1fr)}
+}
+@media (min-width:901px){
+  .mobile-nav{display:none !important}
+}
+@media (max-width:520px){
+  .kpi-row{grid-template-columns:1fr}
+  .hbar-name{flex:0 0 100px;font-size:.72rem}
+  .hbar-val{font-size:.72rem;min-width:44px}
+}
+
+/* Mobile nav (top bar tabs) */
+.mobile-nav{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--rule);padding:0 16px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:0}
+.mobile-nav::-webkit-scrollbar{display:none}
+.mobile-nav button{flex:0 0 auto;background:none;border:0;border-bottom:2px solid transparent;padding:10px 12px;font:inherit;font-size:.78rem;color:var(--ink2);cursor:pointer;white-space:nowrap;transition:color .12s,border-color .12s}
+.mobile-nav button:hover{color:var(--ink)}
+.mobile-nav button[aria-selected=true]{color:var(--s1);border-bottom-color:var(--s1);font-weight:600}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <h1>Budget de Madagascar</h1>
-  <p class="sub">Les dépenses publiques expliquées avec les données officielles — lois de finances, comptes d'exécution et douane.</p>
-  <p class="source">Sources : ministère des Finances, Assemblée nationale, Direction générale des douanes, Banque mondiale.</p>
-</div></header>
+<div class="app">
 
-<nav><div class="wrap" role="tablist" id="nav"></div></nav>
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">Budget Madagascar<small>Tableau de bord analytique</small></div>
+  <nav id="nav"></nav>
+  <div class="sidebar-footer">Sources : ministère des Finances, Assemblée nationale, DGD, Banque mondiale.</div>
+</aside>
 
-<main class="wrap">
+<!-- Mobile nav -->
+<div class="mobile-nav" role="tablist" id="mnav"></div>
+
+<!-- Main content -->
+<div class="main">
+
+<div class="topbar">
+  <h1 id="page-title">Vue d'ensemble</h1>
+  <div class="topbar-right">
+    <button class="theme-toggle" id="theme-btn" title="Changer de thème">◑ Thème</button>
+  </div>
+</div>
 
 <!-- ===== ACCUEIL ===== -->
-<div id="p-accueil" role="tabpanel" class="panel">
-  <div class="card">
-    <p class="hero-label" id="hlabel"></p>
-    <div class="hero" id="htotal"></div>
-    <p class="hero-sub" id="hctx"></p>
-    <div class="stats" id="hstats"></div>
+<div id="p-accueil" class="panel">
+  <div class="kpi-row" id="hkpis"></div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header"><h2>Répartition par domaine</h2></div>
+      <p class="note" id="hbar-note"></p>
+      <div id="hbar-chart" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><h2>Composition des dépenses</h2></div>
+      <p class="note">Salaires, fonctionnement et investissement.</p>
+      <div id="hcompo" style="margin-top:10px"></div>
+    </div>
   </div>
-
-  <div class="card">
-    <h2>Comment se répartit le budget</h2>
-    <p class="note" id="hbar-note"></p>
-    <div id="hbar-chart" style="margin-top:16px"></div>
-  </div>
-
   <div class="link-cards" id="hlinks"></div>
 </div>
 
 <!-- ===== BUDGET ===== -->
-<div id="p-budget" role="tabpanel" class="panel">
+<div id="p-budget" class="panel">
   <div class="pills" id="byears"></div>
-
-  <div class="card" id="budget-hero-card">
-    <p class="hero-label" id="blabel"></p>
-    <div class="hero" id="btotal"></div>
-    <p class="note" id="bfacts"></p>
-    <div class="callout" id="bdraft" hidden></div>
-    <div class="callout" id="brevised" hidden></div>
-  </div>
-
-  <div class="card">
-    <div class="flex-between">
-      <h2>Par domaine</h2>
-      <button class="more-btn" id="bsec-toggle"></button>
+  <div class="kpi-row" id="bkpis"></div>
+  <div class="callout" id="bdraft" hidden></div>
+  <div class="callout" id="brevised" hidden></div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header">
+        <h2>Par domaine</h2>
+        <button class="more-btn" id="bsec-toggle"></button>
+      </div>
+      <p class="note">Part dans le budget total et montant.</p>
+      <div id="bsectors" style="margin-top:8px"></div>
     </div>
-    <p class="note">Part dans le budget total et montant.</p>
-    <div id="bsectors" style="margin-top:12px"></div>
+    <div class="card">
+      <div class="card-header"><h2>Composition</h2></div>
+      <p class="note">Répartition entre salaires, fonctionnement courant et investissement.</p>
+      <div id="bcompo" style="margin-top:10px"></div>
+    </div>
   </div>
-
-  <div class="card">
-    <h2>Composition des dépenses</h2>
-    <p class="note">Répartition entre salaires, fonctionnement courant et investissement.</p>
-    <div id="bcompo" style="margin-top:16px"></div>
-  </div>
-
-  <div class="card">
+  <div class="card" style="margin-top:16px">
     <details>
       <summary>Chercher un ministère</summary>
       <input class="search-input" id="bsearch" type="search" placeholder="Santé, éducation, défense…" aria-label="Chercher un ministère">
@@ -254,64 +321,58 @@ details[open]>summary::before{content:"▾ "}
       <div id="brevsectors"></div>
     </details>
     <details>
-      <summary>Évolution d'une année à l'autre</summary>
+      <summary>Évolution pluriannuelle</summary>
       <p class="note">Montants corrigés de l'inflation (prix de <span id="bref"></span>).</p>
-      <select class="search-input" id="btopic" style="margin-top:8px" aria-label="Domaine"></select>
-      <div id="bevo" style="margin-top:12px"></div>
+      <select class="search-input" id="btopic" style="margin-top:6px" aria-label="Domaine"></select>
+      <div id="bevo" style="margin-top:10px"></div>
     </details>
   </div>
 </div>
 
-<!-- ===== DÉPENSÉ ===== -->
-<div id="p-depense" role="tabpanel" class="panel">
+<!-- ===== EXÉCUTION ===== -->
+<div id="p-depense" class="panel">
   <div class="pills" id="exyears"></div>
-
+  <div class="kpi-row" id="exkpis"></div>
   <div class="card">
-    <h2>Ce qui était prévu a-t-il été dépensé ?</h2>
+    <div class="card-header"><h2>Taux d'exécution par type</h2></div>
     <p class="note" id="exnote"></p>
     <div id="exsteps"></div>
-    <p class="note" style="margin-top:12px">Hors investissements financés par l'extérieur.</p>
+    <p class="note" style="margin-top:10px">Hors investissements financés par l'extérieur.</p>
   </div>
-
-  <div class="card">
-    <div class="flex-between">
-      <h2>Ministère par ministère</h2>
+  <div class="card" style="margin-top:16px">
+    <div class="card-header">
+      <h2>Par institution</h2>
     </div>
-    <div class="pills" id="exkinds" style="margin-top:8px"></div>
-    <p class="note" id="exhelp" style="margin-top:8px"></p>
-    <div id="exmin" style="margin-top:12px"></div>
+    <div class="pills" id="exkinds" style="margin-top:4px"></div>
+    <p class="note" id="exhelp" style="margin-top:4px"></p>
+    <div id="exmin" style="margin-top:8px"></div>
     <button class="more-btn" id="exmore"></button>
   </div>
 </div>
 
 <!-- ===== DOUANE ===== -->
-<div id="p-douane" role="tabpanel" class="panel">
-  <div class="card">
-    <p class="hero-label" id="dglabel"></p>
-    <div class="hero" id="dgtotal"></div>
-    <p class="hero-sub" id="dgsub"></p>
+<div id="p-douane" class="panel">
+  <div class="kpi-row" id="dgkpis"></div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header"><h2>Évolution des recettes</h2></div>
+      <p class="note">En milliards d'ariary, aux prix courants.</p>
+      <div id="dgchart" style="margin-top:10px"></div>
+      <p class="note" id="dgsel" style="margin-top:6px"></p>
+    </div>
+    <div class="card">
+      <div class="card-header"><h2 id="dgbreak-title"></h2></div>
+      <p class="note">Composition des recettes douanières.</p>
+      <div id="dgbreak" style="margin-top:10px"></div>
+    </div>
   </div>
-
-  <div class="card">
-    <h2>Évolution des recettes douanières</h2>
-    <p class="note">En milliards d'ariary, aux prix courants. Cliquez sur une barre pour le détail.</p>
-    <div id="dgchart" style="margin-top:16px"></div>
-    <p class="note" id="dgsel" style="margin-top:8px"></p>
-  </div>
-
-  <div class="card">
-    <h2 id="dgbreak-title"></h2>
-    <p class="note">Composition des recettes douanières.</p>
-    <div id="dgbreak" style="margin-top:16px"></div>
-  </div>
-
-  <div class="callout">Fin 2024, 157,3 milliards Ar de droits et taxes restaient à recouvrer par la douane.</div>
+  <div class="callout" style="margin-top:16px">Fin 2024, 157,3 milliards Ar de droits et taxes restaient à recouvrer par la douane.</div>
 </div>
 
 <!-- ===== COMMUNE ===== -->
-<div id="p-commune" role="tabpanel" class="panel">
+<div id="p-commune" class="panel">
   <div class="card">
-    <h2>Que reçoit ma commune ?</h2>
+    <div class="card-header"><h2>Que reçoit ma commune ?</h2></div>
     <p class="note">Subventions <b>prévues</b> en 2025. Ces montants ne prouvent pas que l'argent a été effectivement versé.</p>
     <input class="search-input" id="csearch" type="search" placeholder="Nom de la commune, du district ou de la région" aria-label="Chercher une commune">
     <p class="note" id="ccount" aria-live="polite"></p>
@@ -320,7 +381,7 @@ details[open]>summary::before{content:"▾ "}
 </div>
 
 <!-- ===== COMPRENDRE ===== -->
-<div id="p-aide" role="tabpanel" class="panel">
+<div id="p-aide" class="panel">
   <div class="card">
     <h2>Comprendre les termes</h2>
     <details><summary>Loi de finances</summary><p class="note">La loi votée chaque année par l'Assemblée nationale qui autorise les recettes et les dépenses de l'État pour l'exercice suivant.</p></details>
@@ -333,7 +394,8 @@ details[open]>summary::before{content:"▾ "}
   </div>
 </div>
 
-</main>
+</div><!-- .main -->
+</div><!-- .app -->
 
 <!-- Tooltip element -->
 <div class="tooltip" id="tip"></div>
@@ -345,17 +407,38 @@ const D = /*DATA*/;
 const $ = id => document.getElementById(id);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e };
 const nf = (v, d = 0) => v.toLocaleString('fr-FR', { maximumFractionDigits: d, minimumFractionDigits: d });
-const md = v => nf(v / 1e9, v < 1e10 ? 1 : 0) + ' Md Ar';
+const md = v => nf(v / 1e9, v < 1e10 ? 1 : 0) + ' Md Ar';
 const money = v => nf(v / 1e9, v < 1e10 ? 1 : 0) + ' milliards Ar';
 // Customs & execution data are already in billions Ar
-const mdB = v => nf(v, v < 10 ? 1 : 0) + ' Md Ar';
+const mdB = v => nf(v, v < 10 ? 1 : 0) + ' Md Ar';
 const moneyB = v => nf(v, v < 10 ? 1 : 0) + ' milliards Ar';
-const pct = (v, t) => { const p = 100 * v / t; return p < 1 ? '< 1' : nf(p, p < 10 ? 1 : 0) };
+const pct = (v, t) => { const p = 100 * v / t; return p < 1 ? '< 1' : nf(p, p < 10 ? 1 : 0) };
 const sum = rows => rows.reduce((a, r) => a + r.total, 0);
 const years = Object.keys(D.context).map(Number);
 const refYear = Math.max(...years);
 const norm = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const CAT_COLORS = ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)', 'var(--s5)', 'var(--other)'];
+
+/* ── Theme toggle ── */
+$('theme-btn').onclick = () => {
+  const r = document.documentElement;
+  const cur = r.getAttribute('data-theme');
+  r.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+  $('theme-btn').textContent = (r.getAttribute('data-theme') === 'dark' ? '☀ Clair' : '◑ Sombre');
+};
+
+/* ── KPI helper ── */
+function kpiCard(label, value, opts = {}) {
+  const k = el('div', 'kpi');
+  k.append(el('div', 'kpi-label', label), el('div', 'kpi-value', value));
+  if (opts.trend != null) {
+    const up = opts.trend >= 0;
+    const t = el('span', 'kpi-trend ' + (up ? 'up' : 'down'), (up ? '↑ ' : '↓ ') + nf(Math.abs(opts.trend), 1) + ' %');
+    k.append(t);
+  }
+  if (opts.sub) k.append(el('div', 'kpi-sub', opts.sub));
+  return k;
+}
 
 /* ── Tooltip ── */
 const tip = $('tip');
@@ -388,7 +471,7 @@ function hbarChart(container, items, { max, total, color, unit, showPct }) {
     track.append(fill);
     const val = el('div', 'hbar-val');
     if (showPct && total) {
-      val.textContent = pct(value, total) + ' %';
+      val.textContent = pct(value, total) + ' %';
     } else {
       val.textContent = unit === 'md' ? md(value) : money(value);
     }
@@ -396,7 +479,7 @@ function hbarChart(container, items, { max, total, color, unit, showPct }) {
     row.addEventListener('pointerenter', e => {
       let html = `<div class="tooltip-title">${name.replace(/</g,'&lt;')}</div>`;
       html += `<div>${money(value)}</div>`;
-      if (total) html += `<div>${pct(value, total)} % du total</div>`;
+      if (total) html += `<div>${pct(value, total)} % du total</div>`;
       showTip(e, html);
     });
     row.addEventListener('pointermove', e => showTip(e, tip.innerHTML));
@@ -446,7 +529,6 @@ function columnChart(container, data, { onSelect, selectedIdx, label, fmtB: char
     const h = max ? plotH * (d.value / max) : 0;
     const y = padT + plotH - h;
 
-    // Invisible hit target
     const hit = document.createElementNS(ns, 'rect');
     hit.setAttribute('x', x - gap / 2); hit.setAttribute('y', padT);
     hit.setAttribute('width', barW + gap); hit.setAttribute('height', plotH + padB);
@@ -460,12 +542,10 @@ function columnChart(container, data, { onSelect, selectedIdx, label, fmtB: char
     bar.style.opacity = selectedIdx != null ? (i === selectedIdx ? 1 : 0.35) : 0.7;
     bar.style.transition = 'opacity .15s';
 
-    // X label
     const txt = document.createElementNS(ns, 'text');
     txt.setAttribute('x', x + barW / 2); txt.setAttribute('y', padT + plotH + 18);
     txt.setAttribute('text-anchor', 'middle'); txt.classList.add('axis-label');
     txt.textContent = d.label;
-    // Show every N labels to avoid overlap
     const showEvery = data.length > 15 ? 5 : data.length > 8 ? 2 : 1;
     if (i % showEvery !== 0 && i !== data.length - 1) txt.setAttribute('visibility', 'hidden');
 
@@ -490,12 +570,12 @@ function segmentedBar(container, items, { height, showLabels, fmtB }) {
   const total = items.reduce((a, x) => a + x[1], 0);
   if (!total) return;
 
-  const bar = el('div'); bar.style.cssText = `display:flex;gap:2px;height:${height || 28}px;border-radius:4px;overflow:hidden;margin-bottom:12px`;
+  const bar = el('div'); bar.style.cssText = `display:flex;gap:2px;height:${height || 24}px;border-radius:6px;overflow:hidden;margin-bottom:10px`;
   items.forEach(([name, value], i) => {
     const seg = el('div');
-    seg.style.cssText = `flex:${value} 0 0;background:${CAT_COLORS[i] || 'var(--other)'};border-radius:3px;position:relative;min-width:2px`;
+    seg.style.cssText = `flex:${value} 0 0;background:${CAT_COLORS[i] || 'var(--other)'};border-radius:4px;position:relative;min-width:2px`;
     const fmt2 = fmtB ? moneyB : money;
-    seg.addEventListener('pointerenter', e => showTip(e, `<div class="tooltip-title">${name.replace(/</g,'&lt;')}</div><div>${fmt2(value)}</div><div>${pct(value, total)} %</div>`));
+    seg.addEventListener('pointerenter', e => showTip(e, `<div class="tooltip-title">${name.replace(/</g,'&lt;')}</div><div>${fmt2(value)}</div><div>${pct(value, total)} %</div>`));
     seg.addEventListener('pointermove', e => showTip(e, tip.innerHTML));
     seg.addEventListener('pointerleave', hideTip);
     bar.append(seg);
@@ -503,13 +583,13 @@ function segmentedBar(container, items, { height, showLabels, fmtB }) {
   container.append(bar);
 
   // Legend
-  const legend = el('div'); legend.style.cssText = 'display:flex;flex-direction:column;gap:6px';
+  const legend = el('div'); legend.style.cssText = 'display:flex;flex-direction:column;gap:4px';
   items.forEach(([name, value], i) => {
-    const row = el('div'); row.style.cssText = 'display:flex;align-items:center;gap:10px;font-size:.85rem';
-    const sw = el('span'); sw.style.cssText = `flex:0 0 12px;height:12px;border-radius:3px;background:${CAT_COLORS[i] || 'var(--other)'}`;
+    const row = el('div'); row.style.cssText = 'display:flex;align-items:center;gap:8px;font-size:.78rem';
+    const sw = el('span'); sw.style.cssText = `flex:0 0 10px;height:10px;border-radius:3px;background:${CAT_COLORS[i] || 'var(--other)'}`;
     const nm = el('span', null, name); nm.style.flex = '1';
-    const val = el('span', null, pct(value, total) + ' %'); val.style.cssText = 'font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap';
-    const amt = el('span', null, fmtB ? mdB(value) : md(value)); amt.style.cssText = 'color:var(--ink2);font-size:.82rem;white-space:nowrap';
+    const val = el('span', null, pct(value, total) + ' %'); val.style.cssText = 'font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap';
+    const amt = el('span', null, fmtB ? mdB(value) : md(value)); amt.style.cssText = 'color:var(--ink2);font-size:.75rem;white-space:nowrap';
     row.append(sw, nm, val, amt);
     legend.append(row);
   });
@@ -517,14 +597,33 @@ function segmentedBar(container, items, { height, showLabels, fmtB }) {
 }
 
 /* ── Tabs ── */
-const TABS = [['accueil', 'Accueil'], ['budget', 'Budget'], ['depense', 'Exécution'], ['douane', 'Douane'], ['commune', 'Communes'], ['aide', 'Comprendre']];
+const TABS = [
+  ['accueil', 'Vue d\'ensemble', '📊'],
+  ['budget', 'Budget', '💰'],
+  ['depense', 'Exécution', '📋'],
+  ['douane', 'Douane', '🚢'],
+  ['commune', 'Communes', '🏘'],
+  ['aide', 'Glossaire', 'ℹ']
+];
+const TAB_TITLES = { accueil: 'Vue d\'ensemble', budget: 'Budget détaillé', depense: 'Exécution budgétaire', douane: 'Recettes douanières', commune: 'Subventions communales', aide: 'Glossaire' };
+
 function show(tab, noScroll) {
-  TABS.forEach(([id]) => { $('p-' + id).hidden = id !== tab; $('t-' + id).setAttribute('aria-selected', id === tab); });
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  const panel = $('p-' + tab);
+  if (panel) panel.classList.add('active');
+  document.querySelectorAll('#nav button, #mnav button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
+  $('page-title').textContent = TAB_TITLES[tab] || tab;
   if (!noScroll) { try { history.replaceState(null, '', '#' + tab) } catch (e) {} scrollTo(0, 0); }
 }
-TABS.forEach(([id, name]) => {
-  const b = el('button'); b.id = 't-' + id; b.setAttribute('role', 'tab'); b.textContent = name;
+
+TABS.forEach(([id, name, icon]) => {
+  // Sidebar button
+  const b = el('button'); b.dataset.tab = id; b.setAttribute('role', 'tab');
+  const ic = el('span', 'icon', icon); b.append(ic, document.createTextNode(' ' + name));
   b.onclick = () => show(id); $('nav').append(b);
+  // Mobile button
+  const mb = el('button'); mb.dataset.tab = id; mb.setAttribute('role', 'tab'); mb.textContent = name;
+  mb.onclick = () => show(id); $('mnav').append(mb);
 });
 
 /* ══════════════════════════════════════════
@@ -534,26 +633,33 @@ function renderHome() {
   const rows = D.rows.filter(r => r.year === refYear), total = sum(rows);
   const c = D.context[refYear], pop = c.population;
 
-  $('hlabel').textContent = 'Budget ' + refYear + ' — dépenses prévues';
-  $('htotal').textContent = money(total);
-  $('hctx').textContent = 'Environ ' + nf(Math.round(total / pop)) + ' Ar par habitant sur l’année.';
+  // KPIs
+  const kpis = $('hkpis'); kpis.innerHTML = '';
+  // YoY budget growth
+  const prevYear = years.length >= 2 ? years[years.length - 2] : null;
+  const prevTotal = prevYear ? sum(D.rows.filter(r => r.year === prevYear)) : null;
+  const growth = prevTotal ? 100 * (total / prevTotal - 1) : null;
+  kpis.append(
+    kpiCard('Budget ' + refYear, money(total), { trend: growth, sub: 'Dépenses prévues' }),
+    kpiCard('Par habitant', nf(Math.round(total / pop)) + ' Ar', { sub: nf(Math.round(total / pop / 365)) + ' Ar/jour' }),
+    kpiCard('Part du PIB', nf(100 * total / c.gdp, 1) + ' %', { sub: 'PIB ' + nf(c.gdp / 1e12, 1) + ' T Ar' }),
+    kpiCard('Population', nf(pop / 1e6, 1) + ' M', { sub: 'Estimation ' + refYear })
+  );
 
-  const stats = $('hstats');
-  stats.innerHTML = '';
-  [[nf(total / pop / 365, 0) + ' Ar', 'Par habitant et par jour', ''],
-   [nf(100 * total / c.gdp, 1) + ' %', 'Part du PIB', ''],
-   [nf(pop / 1e6, 1) + ' M', 'Population', '']
-  ].forEach(([val, label, note]) => {
-    const s = el('div', 'stat');
-    s.append(el('div', 'stat-label', label), el('div', 'stat-value', val));
-    if (note) s.append(el('div', 'stat-note', note));
-    stats.append(s);
-  });
-
-  // Ranked bar chart of sectors
+  // Sector bars
   const sec = ranked(rows, 'sector');
-  $('hbar-note').textContent = 'Les ' + sec.length + ' domaines, du plus gros au plus petit.';
+  $('hbar-note').textContent = sec.length + ' domaines, du plus gros au plus petit.';
   hbarChart($('hbar-chart'), sec.slice(0, 8), { max: sec[0][1], total, color: 'var(--s1)', showPct: true });
+
+  // Composition on home
+  const k = f => rows.reduce((a, r) => a + r[f], 0);
+  const compo = [
+    ['Salaires', k('solde')],
+    ['Fonctionnement courant', k('indemnites') + k('biens_services') + k('transferts')],
+    ['Investissement (interne)', k('invest_interne')],
+    ['Investissement (extérieur)', k('invest_externe')]
+  ];
+  segmentedBar($('hcompo'), compo, { height: 24 });
 
   // Link cards
   const links = $('hlinks');
@@ -561,10 +667,10 @@ function renderHome() {
   const spent = D.execution[2023]?.categories.find(r => r.categorie.includes('investissement'));
   const lastC = D.customs[D.customs.length - 1];
   [
-    ['budget', 'Budget détaillé', years.length + ' années disponibles', 'Répartition par domaine, composition et évolution.', 'Explorer le budget'],
-    ['depense', 'Exécution 2023', spent ? nf(100 * spent.paye / spent.prevu_lf, 0) + ' % payés en investissement' : '', 'Ce qui a réellement été dépensé.', 'Voir l’exécution'],
-    ['douane', 'Recettes douanières ' + lastC.annee, mdB(lastC.total_douanes) + ' collectés', 'Évolution depuis 2005.', 'Voir la douane'],
-    ['commune', nf(D.communes.length) + ' communes', 'Subventions prévues en 2025', 'Chercher votre commune.', 'Chercher']
+    ['budget', 'Budget détaillé', years.length + ' années', 'Domaines, composition, évolution', 'Explorer →'],
+    ['depense', 'Exécution', spent ? nf(100 * spent.paye / spent.prevu_lf, 0) + ' % payés' : '', 'Ce qui a été dépensé', 'Voir →'],
+    ['douane', 'Douane ' + lastC.annee, mdB(lastC.total_douanes), 'Recettes depuis 2005', 'Voir →'],
+    ['commune', nf(D.communes.length) + ' communes', 'Subventions 2025', 'Chercher votre commune', 'Chercher →']
   ].forEach(([tab, title, value, note, cta]) => {
     const btn = el('button', 'link-card');
     btn.append(el('div', 'link-card-title', title), el('div', 'link-card-value', value), el('div', 'link-card-note', note), el('div', 'link-card-cta', cta));
@@ -591,12 +697,19 @@ function renderBudget() {
   const rows = D.rows.filter(r => r.year === bYear), total = sum(rows), c = D.context[bYear];
   pills('byears', years, y => y + (D.context[y].draft ? ' (projet)' : ''), bYear, y => { bYear = y; renderBudget(); });
 
-  $('blabel').textContent = (c.draft ? 'Projet de loi de finances ' : 'Budget prévu pour ') + bYear;
-  $('btotal').textContent = money(total);
-  $('bfacts').textContent = nf(Math.round(total / c.population)) + ' Ar par habitant · ' + nf(100 * total / c.gdp, 1) + ' % du PIB.';
+  // KPIs for budget page
+  const kpis = $('bkpis'); kpis.innerHTML = '';
+  const prevIdx = years.indexOf(bYear) - 1;
+  const prevT = prevIdx >= 0 ? sum(D.rows.filter(r => r.year === years[prevIdx])) : null;
+  const growth = prevT ? 100 * (total / prevT - 1) : null;
+  kpis.append(
+    kpiCard((c.draft ? 'Projet ' : 'Budget ') + bYear, money(total), { trend: growth }),
+    kpiCard('Par habitant', nf(Math.round(total / c.population)) + ' Ar', {}),
+    kpiCard('Part du PIB', nf(100 * total / c.gdp, 1) + ' %', {})
+  );
 
   $('bdraft').hidden = !c.draft;
-  if (c.draft) $('bdraft').textContent = bYear + ' : il s’agit du projet de loi, pas du texte définitivement voté.';
+  if (c.draft) $('bdraft').textContent = bYear + " : il s’agit du projet de loi, pas du texte définitivement voté.";
 
   // Revision
   const rev = D.revised.filter(r => r.year === bYear);
@@ -604,14 +717,14 @@ function renderBudget() {
   $('brevision').hidden = !rev.length;
   if (rev.length) {
     const after = sum(rev);
-    $('brevised').textContent = 'Budget révisé en cours d’année : de ' + money(total) + ' à ' + money(after) + '. Les chiffres affichés sont ceux du budget initial.';
+    $('brevised').textContent = 'Budget révisé : de ' + money(total) + ' à ' + money(after) + '. Les chiffres affichés sont ceux du budget initial.';
   }
 
   // Sectors
   const sec = ranked(rows, 'sector');
   const shown = bSecAll ? sec : sec.slice(0, 8);
   hbarChart($('bsectors'), shown, { max: sec[0][1], total, color: 'var(--s1)', showPct: true });
-  $('bsec-toggle').textContent = bSecAll ? 'Voir moins' : 'Les ' + sec.length + ' domaines';
+  $('bsec-toggle').textContent = bSecAll ? 'Voir moins' : 'Tous (' + sec.length + ')';
 
   // Composition
   const k = f => rows.reduce((a, r) => a + r[f], 0);
@@ -621,7 +734,7 @@ function renderBudget() {
     ['Investissement (Madagascar)', k('invest_interne')],
     ['Investissement (extérieur)', k('invest_externe')]
   ];
-  segmentedBar($('bcompo'), compo, { height: 28 });
+  segmentedBar($('bcompo'), compo, { height: 24 });
 
   // Ministry list
   renderBudgetList(rows, total, sec);
@@ -635,7 +748,7 @@ function renderBudget() {
       const change = 100 * ((now[n] || 0) / before[n] - 1);
       const row = el('div', 'hbar-row');
       row.append(el('div', 'hbar-name', n));
-      const val = el('div', 'hbar-val', (change >= 0 ? '+' : '−') + nf(Math.abs(change), 1) + ' %');
+      const val = el('div', 'hbar-val', (change >= 0 ? '+' : '−') + nf(Math.abs(change), 1) + ' %');
       val.style.color = change >= 0 ? 'var(--s2)' : 'var(--s1)';
       row.append(el('div', 'hbar-track'), val);
       revC.append(row);
@@ -651,7 +764,7 @@ function renderBudgetList(rows, total, sec) {
   hbarChart($('blist'), shown, { max: all[0][1], total, color: 'var(--s1)', unit: 'md' });
   if (!shown.length) $('blist').append(el('p', 'note', 'Aucun résultat.'));
   $('blist-toggle').hidden = !!q;
-  $('blist-toggle').textContent = bListAll ? 'Voir moins' : 'Les ' + all.length + ' institutions';
+  $('blist-toggle').textContent = bListAll ? 'Voir moins' : 'Tous (' + all.length + ')';
 }
 
 function renderEvolution() {
@@ -677,7 +790,7 @@ function renderEvolution() {
   const a = vals[0], b = vals[vals.length - 1], ch = 100 * (b.real / a.real - 1);
   c.append(el('p', 'note', 'De ' + a.y + ' à ' + b.y + ', ' +
     (Math.abs(ch) < 1 ? 'le budget est resté stable en termes réels.' :
-      (ch > 0 ? 'hausse réelle de ' : 'baisse réelle de ') + nf(Math.abs(ch), 0) + ' %.')));
+      (ch > 0 ? 'hausse réelle de ' : 'baisse réelle de ') + nf(Math.abs(ch), 0) + ' %.')));
 }
 
 $('bsec-toggle').onclick = () => { bSecAll = !bSecAll; renderBudget(); };
@@ -697,6 +810,18 @@ const exValues = r => ({ plan: r.prevu_lfr ?? r.prevu_lf, engaged: r.engage, ord
 function renderExecution() {
   const data = D.execution[exYear], cats = data.categories.filter(r => !r.categorie.includes('Intérêts')).map(r => [r.categorie, exValues(r)]);
   pills('exyears', [2023, 2024], String, exYear, y => { exYear = y; renderExecution(); });
+
+  // KPIs
+  const kpis = $('exkpis'); kpis.innerHTML = '';
+  const totalPlan = cats.reduce((a, [, v]) => a + v.plan, 0);
+  const totalPaid = cats.reduce((a, [, v]) => a + (v.paid || 0), 0);
+  const totalEngaged = cats.reduce((a, [, v]) => a + (v.engaged || 0), 0);
+  kpis.append(
+    kpiCard('Budget prévu', mdB(totalPlan), { sub: exYear }),
+    kpiCard('Taux d\'engagement', nf(100 * totalEngaged / totalPlan, 0) + ' %', { sub: mdB(totalEngaged) + ' engagés' }),
+    kpiCard('Taux de paiement', totalPaid ? nf(100 * totalPaid / totalPlan, 0) + ' %' : '—', { sub: totalPaid ? mdB(totalPaid) + ' payés' : 'Non publié (' + exYear + ')' })
+  );
+
   $('exnote').textContent = exYear === 2023
     ? 'Pour chaque type de dépense : le pourcentage du budget voté qui a été effectivement utilisé.'
     : 'Sur le budget révisé. Le rapport 2024 ne fournit pas les montants payés.';
@@ -705,7 +830,7 @@ function renderExecution() {
   const steps = $('exsteps'); steps.innerHTML = '';
 
   cats.forEach(([name, v]) => {
-    const section = el('div'); section.style.marginTop = '20px';
+    const section = el('div'); section.style.marginTop = '16px';
     section.append(el('h3', null, labels[name] || name));
 
     const grid = el('div', 'step-grid');
@@ -746,14 +871,14 @@ function renderExecution() {
     fill.style.width = Math.min(100, 100 * rate) + '%';
     fill.style.background = rate > 0.8 ? 'var(--s3)' : rate > 0.5 ? 'var(--s4)' : 'var(--s2)';
     track.append(fill);
-    const val = el('div', 'hbar-val', nf(100 * rate, 0) + ' %');
+    const val = el('div', 'hbar-val', nf(100 * rate, 0) + ' %');
     row.append(nm, track, val);
     row.addEventListener('pointerenter', e => showTip(e, `<div class="tooltip-title">${name.replace(/</g,'&lt;')}</div><div>${mdB(v[key])} ${word} sur ${mdB(v.plan)} prévus</div>`));
     row.addEventListener('pointermove', e => showTip(e, tip.innerHTML));
     row.addEventListener('pointerleave', hideTip);
     exminC.append(row);
   });
-  $('exmore').textContent = exAll ? 'Voir moins' : 'Les ' + list.length + ' institutions';
+  $('exmore').textContent = exAll ? 'Voir moins' : 'Tous (' + list.length + ')';
 }
 $('exmore').onclick = () => { exAll = !exAll; renderExecution(); };
 
@@ -765,16 +890,22 @@ let dgYear = D.customs[D.customs.length - 1].annee;
 function renderCustoms() {
   const all = D.customs, r = all.find(x => x.annee === dgYear);
 
-  $('dglabel').textContent = 'Recettes douanières en ' + r.annee;
-  $('dgtotal').textContent = mdB(r.total_douanes);
-  $('dgsub').textContent = pct(r.total_douanes, r.total_recettes_fiscales) + ' % des recettes fiscales du pays.';
+  // KPIs
+  const kpis = $('dgkpis'); kpis.innerHTML = '';
+  const prevC = all.find(x => x.annee === dgYear - 1);
+  const growth = prevC ? 100 * (r.total_douanes / prevC.total_douanes - 1) : null;
+  kpis.append(
+    kpiCard('Recettes ' + r.annee, mdB(r.total_douanes), { trend: growth, sub: 'Total douane' }),
+    kpiCard('Part des recettes fiscales', pct(r.total_douanes, r.total_recettes_fiscales) + ' %', { sub: 'Sur ' + mdB(r.total_recettes_fiscales) + ' au total' }),
+    kpiCard('TVA import', mdB(r.tva_import), { sub: pct(r.tva_import, r.total_douanes) + ' % des recettes douane' })
+  );
 
   // Column chart
   const chartData = all.map((x, i) => ({
     label: String(x.annee).slice(-2),
     value: x.total_douanes,
     fmtB: true,
-    extra: `<div>${pct(x.total_douanes, x.total_recettes_fiscales)} % des recettes fiscales</div>`,
+    extra: `<div>${pct(x.total_douanes, x.total_recettes_fiscales)} % des recettes fiscales</div>`,
     annee: x.annee
   }));
   const selIdx = all.findIndex(x => x.annee === dgYear);
@@ -786,7 +917,7 @@ function renderCustoms() {
   });
 
   $('dgsel').textContent = r.annee + ' : ' + moneyB(r.total_douanes) + ' collectés par la douane.';
-  $('dgbreak-title').textContent = 'Composition en ' + r.annee;
+  $('dgbreak-title').textContent = 'Composition ' + r.annee;
 
   // Breakdown
   const parts = [
@@ -796,7 +927,7 @@ function renderCustoms() {
     ['Taxe carburant et pétrole', r.taxe_petroliers],
     ['Droits de sortie et autres', r.autres_taxes + r.droit_de_sortie]
   ];
-  segmentedBar($('dgbreak'), parts, { height: 28, fmtB: true });
+  segmentedBar($('dgbreak'), parts, { height: 24, fmtB: true });
 }
 
 /* ══════════════════════════════════════════
