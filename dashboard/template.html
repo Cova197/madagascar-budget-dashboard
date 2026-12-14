@@ -426,7 +426,24 @@ details[open]>summary::before{content:"▾ "}
       <div id="eco-debt" style="margin-top:10px"></div>
     </div>
   </div>
-  <div class="grid-1">
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header"><h2>Taux de change MGA/USD</h2></div>
+      <p class="note">Ariary pour 1 dollar US, moyenne annuelle. <em>Source : Banque mondiale via FRED.</em></p>
+      <div id="eco-fx" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><h2>Compte courant</h2></div>
+      <p class="note">Solde du compte courant en % du PIB. <em>Source : Banque mondiale, FMI.</em></p>
+      <div id="eco-ca" style="margin-top:10px"></div>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header"><h2>IDE entrants</h2></div>
+      <p class="note">Investissements directs étrangers entrants, en millions USD. <em>Série partielle — Source : CNUCED.</em></p>
+      <div id="eco-fdi" style="margin-top:10px"></div>
+    </div>
     <div class="card">
       <div class="card-header"><h2>Population</h2></div>
       <p class="note">Évolution démographique depuis 2000. <em>Source : Banque mondiale via FRED.</em></p>
@@ -1155,6 +1172,7 @@ function renderEconomy() {
   if (!M) return;
   const gdp = M.gdp || [], pop = M.population || [], infl = M.inflation || [];
   const fisc = M.fiscalite || [], trade = M.commerce || [], debt = M.dette || [];
+  const fx = M.taux_change || [], ca = M.compte_courant || [], fdi = M.ide || [];
 
   // KPIs — latest values
   const kpis = $('ecokpis'); kpis.innerHTML = '';
@@ -1171,6 +1189,14 @@ function renderEconomy() {
   if (latestPop) kpis.append(kpiCard('Population ' + latestPop.year, nf(latestPop.population/1e6,1)+' M', {}));
   if (latestInfl) kpis.append(kpiCard('Inflation ' + latestInfl.year, nf(latestInfl.inflation_pct,1)+' %', {}));
   if (latestFisc) kpis.append(kpiCard('Pression fiscale ' + latestFisc.year, nf(latestFisc.tax_revenue_pct_gdp,1)+' %', {sub:'Recettes fiscales / PIB'}));
+  const latestFx = fx.length ? fx[fx.length-1] : null;
+  if (latestFx) {
+    const prevFx = fx.length>=2 ? fx[fx.length-2] : null;
+    const fxTrend = prevFx ? 100*(latestFx.mga_per_usd/prevFx.mga_per_usd-1) : null;
+    kpis.append(kpiCard('Taux de change ' + latestFx.year, nf(Math.round(latestFx.mga_per_usd))+' MGA/USD', {trend:fxTrend}));
+  }
+  const latestCa = ca.length ? ca[ca.length-1] : null;
+  if (latestCa) kpis.append(kpiCard('Compte courant ' + latestCa.year, nf(latestCa.compte_courant_pct_gdp,1)+' % PIB', {}));
 
   // GDP growth chart
   if (gdp.length > 1) {
@@ -1219,6 +1245,24 @@ function renderEconomy() {
   if (pop.length > 1) {
     const popData = pop.map(r=>({x:r.year,value:r.population/1e6}));
     lineChart($('eco-pop'), popData, {label:'Population',suffix:' M',color:'var(--s1)',yMin:0});
+  }
+
+  // Taux de change MGA/USD
+  if (fx.length > 1) {
+    const fxData = fx.map(r=>({x:r.year,value:r.mga_per_usd}));
+    lineChart($('eco-fx'), fxData, {label:'Taux de change',suffix:' MGA',color:'var(--s5)',yMin:0});
+  }
+
+  // Compte courant (% PIB) — peut être négatif
+  if (ca.length > 1) {
+    const caData = ca.map(r=>({x:r.year,value:r.compte_courant_pct_gdp}));
+    lineChart($('eco-ca'), caData, {label:'Compte courant',suffix:' %',color:'var(--s6)'});
+  }
+
+  // IDE entrants
+  if (fdi.length > 1) {
+    const fdiData = fdi.map(r=>({x:r.year,value:r.ide_inflows_musd}));
+    lineChart($('eco-fdi'), fdiData, {label:'IDE entrants',suffix:' M$',color:'var(--s3)',yMin:0});
   }
 }
 

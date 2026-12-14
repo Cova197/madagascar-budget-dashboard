@@ -72,6 +72,9 @@ def build_data() -> dict:
         "fiscalite": records("macro_fiscalite.csv"),
         "commerce": records("macro_commerce.csv"),
         "dette": records("macro_dette.csv"),
+        "taux_change": records("macro_taux_change.csv"),
+        "compte_courant": records("macro_compte_courant.csv"),
+        "ide": records("macro_ide.csv"),
     }
     return {"context": context, "rows": rows, "revised": revised, "execution": execution,
             "customs": records("douanes_recettes.csv"),
