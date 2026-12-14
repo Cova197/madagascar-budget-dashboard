@@ -1,0 +1,73 @@
+# Where does Madagascar's public money go?
+
+> 🚧 Work in progress
+
+An end-to-end data project turning Madagascar's annual Finance Laws (*Lois de finances*, 2019–2026), published as PDFs, into a public, easy-to-read dashboard.
+
+## Questions answered
+1. How much does the State spend in total, per capita and as a share of GDP?
+2. Which ministries receive the most, and how have their shares changed?
+3. How is spending split between operating costs and investment?
+4. Where does revenue come from (taxes, customs, grants, borrowing)?
+5. After inflation, did education and health budgets really grow?
+
+## Stack
+```
+Finance Law PDFs ─► Python (pdfplumber / camelot) ─► raw CSV
+World Bank API ───► Python ──────────────────────────┘
+                              │
+                     BigQuery (sandbox)
+                              │
+            dbt: staging ─► intermediate ─► marts (+ tests)
+                              │
+                      Looker Studio (public)
+```
+
+## Repository structure
+| Folder | Content |
+|---|---|
+| `data/raw/lois_finances/` | Original Finance Law PDFs (2019–2026) |
+| `data/raw/contexte/` | GDP, population, CPI, exchange rates |
+| `data/processed/` | Clean CSV extracted from the PDFs |
+| `extraction/` | Python extraction & download scripts |
+| `dbt/` | dbt project (models, tests, docs) |
+| `dashboard/` | Dashboard link, screenshots |
+| `docs/` | Methodology, data dictionary, sources |
+
+## Run the extraction
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python extraction/extract_lfi.py
+```
+Outputs in `data/processed/`:
+- `lfi_depenses_institutions.csv`: one row per year × institution × spending nature (thousands of Ariary)
+- `lfi_controles.csv`: every consistency check (row arithmetic, section totals, grand total)
+
+## Load to BigQuery and build the models
+```powershell
+gcloud auth application-default login
+$env:GCP_PROJECT_ID = "<your-project-id>"
+python extraction/load_bigquery.py          # -> dataset mg_budget_raw
+copy dbt\profiles.example.yml $HOME\.dbt\profiles.yml
+cd dbt
+dbt build                                   # seed + models + 25 tests
+```
+
+dbt layers:
+| Layer | Model | Purpose |
+|---|---|---|
+| seed | `institution_mapping` | Maps each name printed in the law to a stable `institution_id` and a sector, so ministries can be followed across reshuffles |
+| staging | `stg_lfi__depenses` | Typed, cleaned lines in Ariary |
+| intermediate | `int_depenses_institutions` | Lines joined to the mapping |
+| marts | `fct_budget`, `dim_institution` | Star schema |
+| marts | `mart_budget_institution_annee` | Dashboard table (Looker Studio), accounting entries excluded |
+
+Key test: `assert_total_egal_total_general_loi`. For every year, the modelled total must equal the TOTAL GENERAL printed in the law.
+
+## Data sources
+See [docs/sources.md](docs/sources.md).
+
+## Author
+Ny Tsiry David Razafindrazaka, Data Analyst based in Antananarivo, Madagascar.

@@ -1,0 +1,14 @@
+# Copy to ~/.dbt/profiles.yml (or keep here and run with --profiles-dir .).
+# No secret inside: authentication uses `gcloud auth application-default login`.
+madagascar_budget:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GCP_PROJECT_ID') }}"
+      dataset: mg_budget          # prefix: models land in mg_budget_staging, mg_budget_marts, ...
+      location: "{{ env_var('BQ_LOCATION', 'EU') }}"
+      threads: 4
+      priority: interactive
+      job_execution_timeout_seconds: 300

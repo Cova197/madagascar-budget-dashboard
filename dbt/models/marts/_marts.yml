@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: dim_institution
+    description: "Stable institutions (ministries keep their id across reshuffles) with sector and latest official name."
+    columns:
+      - name: institution_id
+        data_tests: [unique, not_null]
+
+  - name: dim_annee
+    description: >
+      One row per budget year with World Bank context (GDP, population, CPI, inflation).
+      `coef_prix_constants` converts current Ariary into Ariary of `annee_prix_constants`
+      (latest year with a published CPI). Null when the World Bank has not published the year yet.
+    columns:
+      - name: annee
+        data_tests: [unique, not_null]
+      - name: contexte_complet
+        description: "False when GDP, population or CPI is missing for the year (e.g. the current year)."
+
+  - name: fct_budget
+    description: "LFI credits by year x institution x section x nature, in Ariary. Includes opérations d'ordre (flag is_operation_ordre)."
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [annee, institution_id, section, nature]
+    columns:
+      - name: institution_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_institution')
+                field: institution_id
+
+  - name: mart_budget_institution_annee
+    description: "Dashboard table: one row per year x institution, opérations d'ordre excluded. Amounts in Ariary."
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [annee, institution_id]
+    columns:
+      - name: total
+        description: "solde + fonctionnement hors solde + investissement"
+      - name: part_budget_annee
+        description: "Share of the year's total spending (opérations d'ordre excluded)."
+      - name: part_invest_externe
+        description: "Share of investment financed externally (donors, loans)."
+      - name: total_prix_constants
+        description: "Total in Ariary of `annee_prix_constants` (CPI-deflated). Null if the year's CPI is not published."
+      - name: total_par_habitant
+        description: "Total divided by the World Bank population of the year, current Ariary."
+      - name: part_pib
+        description: "Total as a share of nominal GDP."

@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: stg_lfi__depenses
+    description: "LFI spending by institution label and nature. `financement` = externe only for externally funded investment."
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [annee, libelle_source, section, nature]
+    columns:
+      - name: libelle_source
+        description: "Institution name exactly as printed in the law (upper case)."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('institution_mapping')
+                field: libelle_source
+              config:
+                severity: error
+      - name: montant_ariary
+        data_tests: [not_null]

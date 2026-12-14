@@ -1,0 +1,56 @@
+libelle_source,institution_id,institution_nom,secteur,type_institution,note
+PRESIDENCE DE LA REPUBLIQUE,presidence,Présidence de la République,Pouvoirs publics et institutions,institution,
+SENAT,senat,Sénat,Pouvoirs publics et institutions,institution,
+ASSEMBLEE NATIONALE,assemblee_nationale,Assemblée nationale,Pouvoirs publics et institutions,institution,
+HAUTE COUR CONSTITUTIONNELLE,hcc,Haute Cour constitutionnelle,Pouvoirs publics et institutions,institution,
+PRIMATURE,primature,Primature,Pouvoirs publics et institutions,institution,
+CONSEIL DU FAMPIHAVANANA MALAGASY,cfm,Conseil du Fampihavanana Malagasy,Pouvoirs publics et institutions,institution,
+COMMISSION ELECTORALE NATIONALE INDEPENDANTE,ceni,Commission électorale nationale indépendante (CENI),Pouvoirs publics et institutions,institution,
+HAUT CONSEIL POUR LA DEFENSE DE LA DEMOCRATIE ET DE L'ETAT DE DROIT (HCDDED),hcdded,HCDDED,Pouvoirs publics et institutions,organe_constitutionnel,
+COMMISSION NATIONALE INDEPENDANTE DES DROITS DE L'HOMME (CNIDH),cnidh,CNIDH,Pouvoirs publics et institutions,organe_constitutionnel,
+HAUTE COUR DE JUSTICE,hcj,Haute Cour de justice,Pouvoirs publics et institutions,institution,
+MINISTERE DE LA DEFENSE NATIONALE,defense,Défense nationale,Défense et sécurité,ministere,
+SECRETARIAT D'ETAT CHARGE DE LA GENDARMERIE,gendarmerie,Gendarmerie nationale,Défense et sécurité,secretariat_etat,Secrétariat d'État en 2021-2022 puis ministère délégué en 2025
+SECRETARIAT D'ETAT AUPRES DU MINISTERE DE LA DEFENSE NATIONALE CHARGE DE LA GENDARMERIE,gendarmerie,Gendarmerie nationale,Défense et sécurité,secretariat_etat,
+MINISTERE DELEGUE CHARGE DE LA GENDARMERIE,gendarmerie,Gendarmerie nationale,Défense et sécurité,ministere,
+MINISTERE DE LA SECURITE PUBLIQUE,securite_publique,Sécurité publique,Défense et sécurité,ministere,
+MINISTERE DE LA JUSTICE,justice,Justice,Justice,ministere,
+MINISTERE DES AFFAIRES ETRANGERES,affaires_etrangeres,Affaires étrangères,Affaires étrangères,ministere,
+MINISTERE DE L'ECONOMIE ET DES FINANCES,economie_finances,Économie et Finances,Économie et finances,ministere,Porte aussi les opérations d'ordre (écritures comptables)
+MINISTERE DE L'INTERIEUR ET DE LA DECENTRALISATION,interieur,Intérieur,Administration et territoire,ministere,La décentralisation passe au ministère de l'Aménagement en 2025
+MINISTERE DE L'INTERIEUR,interieur,Intérieur,Administration et territoire,ministere,
+MINISTERE DE L'AMENAGEMENT DU TERRITOIRE ET DES TRAVAUX PUBLICS,amenagement_territoire,Aménagement du territoire,Infrastructures et transports,ministere,Inclut les travaux publics en 2021 : classé en Infrastructures cette année-là
+MINISTERE DE L'AMENAGEMENT DU TERRITOIRE ET DES SERVICES FONCIERS,amenagement_territoire,Aménagement du territoire,Administration et territoire,ministere,
+MINISTERE DE LA DECENTRALISATION ET DE L'AMENAGEMENT DU TERRITOIRE,amenagement_territoire,Aménagement du territoire,Administration et territoire,ministere,
+"MINISTERE DU TRAVAIL, DE L'EMPLOI, DE LA FONCTION PUBLIQUE ET DES LOIS SOCIALES",travail_fonction_publique,Travail et Fonction publique,Protection sociale et emploi,ministere,
+"MINISTERE DU TRAVAIL, DE L'EMPLOI ET DE LA FONCTION PUBLIQUE",travail_fonction_publique,Travail et Fonction publique,Protection sociale et emploi,ministere,
+"MINISTERE DE LA POPULATION, DE LA PROTECTION SOCIALE ET DE LA PROMOTION DE LA FEMME",population_solidarites,Population et Solidarités,Protection sociale et emploi,ministere,
+MINISTERE DE LA POPULATION ET DES SOLIDARITES,population_solidarites,Population et Solidarités,Protection sociale et emploi,ministere,
+MINISTERE DE L'EDUCATION NATIONALE,education_nationale,Éducation nationale,Éducation,ministere,
+MINISTERE DE L'ENSEIGNEMENT TECHNIQUE ET DE LA FORMATION PROFESSIONNELLE,enseignement_technique,Enseignement technique et Formation professionnelle,Éducation,ministere,
+MINISTERE DE L'ENSEIGNEMENT SUPERIEUR ET DE LA RECHERCHE SCIENTIFIQUE,enseignement_superieur,Enseignement supérieur et Recherche,Éducation,ministere,
+MINISTERE DE LA SANTE PUBLIQUE,sante,Santé publique,Santé,ministere,
+"MINISTERE DE L'AGRICULTURE, DE L'ELEVAGE ET DE LA PECHE",agriculture_elevage,Agriculture et Élevage,"Agriculture, élevage et pêche",ministere,Inclut la pêche en 2021 (ministère séparé ensuite)
+MINISTERE DE L'AGRICULTURE ET DE L'ELEVAGE,agriculture_elevage,Agriculture et Élevage,"Agriculture, élevage et pêche",ministere,
+MINISTERE DE LA PECHE ET DE L'ECONOMIE BLEUE,peche,Pêche et Économie bleue,"Agriculture, élevage et pêche",ministere,
+SECRETARIAT D'ETAT EN CHARGE DE LA SOUVERAINETE ALIMENTAIRE,souverainete_alimentaire,Souveraineté alimentaire,"Agriculture, élevage et pêche",secretariat_etat,
+MINISTERE DE L'ENERGIE ET DES HYDROCARBURES,energie,Énergie et Hydrocarbures,"Énergie, eau et mines",ministere,
+"MINISTERE DE L'EAU, DE L'ASSAINISSEMENT ET DE L'HYGIENE",eau_assainissement,"Eau, Assainissement et Hygiène","Énergie, eau et mines",ministere,
+MINISTERE DES MINES ET DES RESSOURCES STRATEGIQUES,mines,Mines et Ressources stratégiques,"Énergie, eau et mines",ministere,
+MINISTERE DES TRAVAUX PUBLICS,travaux_publics,Travaux publics,Infrastructures et transports,ministere,
+"MINISTERE DES TRANSPORTS, DU TOURISME ET DE LA METEOROLOGIE",transports,Transports et Météorologie,Infrastructures et transports,ministere,Inclut le tourisme en 2021 (ministère séparé ensuite)
+MINISTERE DES TRANSPORTS ET DE LA METEOROLOGIE,transports,Transports et Météorologie,Infrastructures et transports,ministere,
+SECRETARIAT D'ETAT CHARGE DES NOUVELLES VILLES ET DE L'HABITAT AUPRES DE LA PRESIDENCE DE LA REPUBLIQUE,nouvelles_villes_habitat,Nouvelles villes et Habitat,Infrastructures et transports,secretariat_etat,
+SECRETARIAT D'ETAT EN CHARGE DES NOUVELLES VILLES ET DE L'HABITAT,nouvelles_villes_habitat,Nouvelles villes et Habitat,Infrastructures et transports,secretariat_etat,
+"MINISTERE DE L'INDUSTRIE, DU COMMERCE ET DE L'ARTISANAT",industrie_commerce,Industrie et Commerce,"Commerce, industrie et tourisme",ministere,Inclut l'artisanat en 2021
+"MINISTERE DE L'INDUSTRIALISATION, DU COMMERCE ET DE LA CONSOMMATION",industrie_commerce,Industrie et Commerce,"Commerce, industrie et tourisme",ministere,
+MINISTERE DE L'INDUSTRIALISATION ET DU COMMERCE,industrie_commerce,Industrie et Commerce,"Commerce, industrie et tourisme",ministere,
+MINISTERE DE L'ARTISANAT ET DES METIERS,artisanat,Artisanat et Métiers,"Commerce, industrie et tourisme",ministere,Ministère distinct en 2022 seulement
+MINISTERE DU TOURISME,tourisme,Tourisme,"Commerce, industrie et tourisme",ministere,
+MINISTERE DU TOURISME ET DE L'ARTISANAT,tourisme,Tourisme,"Commerce, industrie et tourisme",ministere,Reprend l'artisanat en 2025
+"MINISTERE DES POSTES, DES TELECOMMUNICATIONS ET DU DEVELOPPEMENT NUMERIQUE",numerique,Développement numérique et Télécommunications,"Numérique, communication et culture",ministere,
+"MINISTERE DU DEVELOPPEMENT NUMERIQUE, DE LA TRANSFORMATION DIGITALE, DES POSTES ET DES TELECOMMUNICATIONS",numerique,Développement numérique et Télécommunications,"Numérique, communication et culture",ministere,
+"MINISTERE DU DEVELOPPEMENT NUMERIQUE, DES POSTES ET DES TELECOMMUNICATIONS",numerique,Développement numérique et Télécommunications,"Numérique, communication et culture",ministere,
+MINISTERE DE LA COMMUNICATION ET DE LA CULTURE,communication_culture,Communication et Culture,"Numérique, communication et culture",ministere,
+MINISTERE DE LA JEUNESSE ET DES SPORTS,jeunesse_sports,Jeunesse et Sports,Jeunesse et sports,ministere,
+MINISTERE DE L'ENVIRONNEMENT ET DU DEVELOPPEMENT DURABLE,environnement,Environnement et Développement durable,Environnement,ministere,

@@ -1,0 +1,35 @@
+name: madagascar_budget
+version: "1.0.0"
+config-version: 2
+profile: madagascar_budget
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  madagascar_budget:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: view
+      +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: marts
+
+seeds:
+  madagascar_budget:
+    +schema: reference
+    institution_mapping:
+      +column_types:
+        libelle_source: string
+        institution_id: string
+        institution_nom: string
+        secteur: string
+        type_institution: string
+        note: string

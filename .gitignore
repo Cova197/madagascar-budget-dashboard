@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+.venv/
+*.pyc
+.ipynb_checkpoints/
+
+# dbt
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+profiles.yml
+
+# Secrets
+.env
+*.json.key
+service-account*.json
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Regenerable exports
+data/exports/

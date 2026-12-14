@@ -1,0 +1,20 @@
+version: 2
+
+seeds:
+  - name: institution_mapping
+    description: >
+      Hand-built correspondence between the institution names printed in each LFI and a stable
+      `institution_id`, so a ministry can be followed across government reshuffles. `note` records
+      perimeter changes (e.g. a ministry that absorbed or lost a department).
+    columns:
+      - name: libelle_source
+        data_tests: [unique, not_null]
+      - name: institution_id
+        data_tests: [not_null]
+      - name: secteur
+        data_tests: [not_null]
+      - name: type_institution
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [institution, organe_constitutionnel, ministere, secretariat_etat]

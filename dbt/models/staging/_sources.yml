@@ -1,0 +1,29 @@
+version: 2
+
+sources:
+  - name: lfi_raw
+    description: "Tables loaded by extraction/load_bigquery.py from the Finance Law PDFs."
+    schema: "{{ env_var('BQ_RAW_DATASET', 'mg_budget_raw') }}"
+    tables:
+      - name: lfi_depenses_institutions
+        description: "Spending table by institution (Article 6 of each LFI), one row per year x institution x nature. Amounts in thousands of Ariary."
+        columns:
+          - name: annee
+            data_tests: [not_null]
+          - name: institution
+            data_tests: [not_null]
+          - name: nature
+            data_tests:
+              - accepted_values:
+                  arguments:
+                    values: [solde, indemnites, biens_services, transferts, invest_externe, invest_interne]
+      - name: lfi_controles
+        description: "Consistency checks computed at extraction time; `attendu` holds the totals printed in the law."
+      - name: wb_contexte
+        description: "World Bank indicators for Madagascar (extraction/fetch_world_bank.py), one row per year x indicator."
+        columns:
+          - name: indicateur
+            data_tests:
+              - accepted_values:
+                  arguments:
+                    values: [pib_courant_ariary, population, ipc_base_2010, inflation_pct, deflateur_pib, taux_change_mga_usd]
