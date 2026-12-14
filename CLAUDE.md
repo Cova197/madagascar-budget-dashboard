@@ -28,7 +28,7 @@ $env:GCP_PROJECT_ID = "madagascar-budget-2062"
 python extraction\extract_lfi.py        # PDF -> CSV, contrôles inclus
 python extraction\fetch_world_bank.py   # contexte Banque mondiale
 python extraction\load_bigquery.py      # CSV -> BigQuery
-cd dbt; dbt build                       # seed + modèles + 25 tests
+cd dbt; dbt build                       # seed + modèles + 24 tests
 ```
 
 ## Tableau de bord (sources Looker Studio)
