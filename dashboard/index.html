@@ -326,7 +326,7 @@ function renderCustoms(){
 const TABS=[["accueil","🏠","Accueil"],["budget","📊","Budget"],["depense","✅","Dépensé"],["douane","🚢","Douane"],["commune","📍","Commune"],["aide","❓","Aide"]];
 function show(tab,keep){
   TABS.forEach(([id])=>{$("p-"+id).hidden=id!==tab; $("t-"+id).setAttribute("aria-selected",id===tab)});
-  if(!keep){ history.replaceState(null,"","#"+tab); scrollTo(0,0) }
+  if(!keep){ try{history.replaceState(null,"","#"+tab)}catch(e){} scrollTo(0,0) }
 }
 TABS.forEach(([id,i,n])=>{const b=el("button"); b.id="t-"+id; b.setAttribute("role","tab"); b.append(el("span",null,i),n); b.onclick=()=>show(id); $("nav").append(b)});
 
