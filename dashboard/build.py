@@ -1,0 +1,62 @@
+"""Build dashboard/index.html (one self-contained file, no server needed) from the CSVs.
+
+Usage:  python dashboard/build.py
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+NATURES = ["solde", "indemnites", "biens_services", "transferts", "invest_interne", "invest_externe"]
+
+
+def build_data() -> dict:
+    lines = pd.read_csv(ROOT / "data" / "processed" / "lfi_depenses_institutions.csv")
+    lines = lines[lines["section"] != "operations_ordre"].copy()
+    lines["label"] = lines["institution"].str.upper().str.strip()
+    mapping = pd.read_csv(ROOT / "dbt" / "seeds" / "institution_mapping.csv")
+    merged = lines.merge(mapping, left_on="label", right_on="libelle_source", how="left", validate="m:1")
+    missing = sorted(merged.loc[merged["institution_id"].isna(), "label"].unique())
+    if missing:
+        raise SystemExit(f"Libelles absents de institution_mapping.csv : {missing}")
+
+    merged["ariary"] = merged["montant_milliers_ariary"] * 1000
+    wide = merged.pivot_table(
+        index=["annee", "institution_nom", "secteur"], columns="nature",
+        values="ariary", aggfunc="sum", fill_value=0,
+    ).reset_index()
+    rows = [
+        {"year": int(r.annee), "name": r.institution_nom, "sector": r.secteur,
+         **{n: int(getattr(r, n)) for n in NATURES},
+         "total": int(sum(getattr(r, n) for n in NATURES))}
+        for r in wide.itertuples()
+    ]
+
+    wb = pd.read_csv(ROOT / "data" / "raw" / "contexte" / "world_bank_mdg.csv")
+    wb = wb.pivot(index="annee", columns="indicateur", values="valeur")
+    context = {
+        int(year): {
+            "population": float(wb.loc[year, "population"]),
+            "ipc": float(wb.loc[year, "ipc_base_2010"]),
+            "gdp": float(wb.loc[year, "pib_courant_ariary"]),
+            "draft": bool(lines.loc[lines["annee"] == year, "fichier_source"].str.contains("projet").any()),
+        }
+        for year in sorted(lines["annee"].unique())
+    }
+    return {"context": context, "rows": rows}
+
+
+def main() -> None:
+    template = (ROOT / "dashboard" / "template.html").read_text(encoding="utf-8")
+    data = json.dumps(build_data(), ensure_ascii=False).replace("</", "<\\/")
+    out = ROOT / "dashboard" / "index.html"
+    out.write_text(template.replace("/*DATA*/", data), encoding="utf-8", newline="\n")
+    print(f"-> {out}")
+
+
+if __name__ == "__main__":
+    main()
