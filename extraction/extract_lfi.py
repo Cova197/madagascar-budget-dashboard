@@ -16,6 +16,11 @@ Usage:
 Outputs (data/processed/):
     lfi_depenses_institutions.csv   tidy table: one row per year x institution x nature
     lfi_controles.csv               result of every consistency check
+
+Passing PDF paths updates only their years and keeps the other years already in the CSVs.
+If any PDF cannot be extracted, nothing is written.
+
+Exit code: 0 = OK, 1 = extraction failed (CSVs untouched), 2 = consistency check failed.
 """
 
 from __future__ import annotations
@@ -199,6 +204,15 @@ def process(pdf_path: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
     return tidy, checks
 
 
+def write_csv(new: pd.DataFrame, path: Path, merge: bool) -> None:
+    """Write `new`; with `merge`, keep the rows of the years that were not re-extracted."""
+    if merge and path.exists():
+        old = pd.read_csv(path, encoding="utf-8")
+        new = pd.concat([old[~old["annee"].isin(new["annee"])], new])
+        new = new.sort_values("annee", kind="stable")
+    new.to_csv(path, index=False, encoding="utf-8")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("pdfs", nargs="*", type=Path, help="LFI PDF files (default: all in data/raw)")
@@ -210,12 +224,13 @@ def main(argv: list[str] | None = None) -> int:
         print(f"No LFI PDF found in {RAW_DIR}", file=sys.stderr)
         return 1
 
-    all_tidy, all_checks = [], []
+    all_tidy, all_checks, errors = [], [], []
     for pdf_path in pdfs:
         try:
             tidy, checks = process(pdf_path)
         except ValueError as err:
             print(f"[ERREUR] {pdf_path.name}: {err}", file=sys.stderr)
+            errors.append(pdf_path.name)
             continue
         failed = checks[~checks["ok"]]
         n_inst = tidy["institution"].nunique()
@@ -232,11 +247,14 @@ def main(argv: list[str] | None = None) -> int:
         all_tidy.append(tidy)
         all_checks.append(checks)
 
-    if not all_tidy:
+    if errors:
+        # A missing year must not go unnoticed, and good files are never replaced by partial ones.
+        print(f"[ERREUR] {len(errors)} PDF non extrait(s) : CSV non modifies.", file=sys.stderr)
         return 1
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    pd.concat(all_tidy).to_csv(OUT_DIR / "lfi_depenses_institutions.csv", index=False, encoding="utf-8")
-    pd.concat(all_checks).to_csv(OUT_DIR / "lfi_controles.csv", index=False, encoding="utf-8")
+    partial = bool(args.pdfs)
+    write_csv(pd.concat(all_tidy), OUT_DIR / "lfi_depenses_institutions.csv", merge=partial)
+    write_csv(pd.concat(all_checks), OUT_DIR / "lfi_controles.csv", merge=partial)
     print(f"-> {OUT_DIR / 'lfi_depenses_institutions.csv'}")
     return 0 if all(c["ok"].all() for c in all_checks) else 2
 

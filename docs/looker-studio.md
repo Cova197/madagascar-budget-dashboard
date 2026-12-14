@@ -1,11 +1,7 @@
 # Monter le tableau de bord dans Looker Studio
 
-## 1. Créer le rapport déjà connecté (1 clic)
-Ouvre ce lien **connecté avec ton compte Gmail personnel**, celui du projet `madagascar-budget-2062` :
-
-https://lookerstudio.google.com/reporting/create?c.mode=edit&r.reportName=O%C3%B9%20va%20l%27argent%20public%20de%20Madagascar%20%3F&ds.ds0.connector=bigQuery&ds.ds0.type=TABLE&ds.ds0.projectId=madagascar-budget-2062&ds.ds0.datasetId=mg_budget_marts&ds.ds0.tableId=mart_budget_institution_annee&ds.ds0.datasourceName=Budget%20par%20institution&ds.ds1.connector=bigQuery&ds.ds1.type=TABLE&ds.ds1.projectId=madagascar-budget-2062&ds.ds1.datasetId=mg_budget_marts&ds.ds1.tableId=mart_budget_detail&ds.ds1.datasourceName=Budget%20detail%20par%20nature
-
-Clique sur **« Modifier et partager »**, puis **« Ajouter au rapport »**. Le rapport s'ouvre avec deux sources de données :
+## 1. Créer le rapport et le connecter à BigQuery
+Dans [Looker Studio](https://lookerstudio.google.com), crée un rapport vide, puis **Ajouter des données → BigQuery → ton projet → `mg_budget_marts`**. Ajoute ces deux tables :
 
 | Source | Table BigQuery | Grain | Pour |
 |---|---|---|---|
@@ -72,7 +68,7 @@ Champs ajoutés automatiquement à « Budget par institution » après `dbt buil
 - Scorecard : dépenses en % du PIB.
 
 ### Page 6 — Méthodologie
-Texte : sources (lois de finances sur CNLEGIS, Assemblée nationale, CABRI ; Banque mondiale), traitement (extraction PDF → BigQuery → dbt, 26 tests dont le contrôle du total par rapport au « TOTAL GENERAL » de chaque loi), limites (années manquantes, 2022 en version projet, changements de périmètre des ministères), lien vers le dépôt GitHub.
+Texte : sources (lois de finances sur CNLEGIS, Assemblée nationale, CABRI ; Banque mondiale), traitement (extraction PDF → BigQuery → dbt, 24 tests dont le contrôle du total par rapport au « TOTAL GENERAL » de chaque loi), limites (années manquantes, 2022 en version projet, changements de périmètre des ministères), lien vers le dépôt GitHub.
 
 ## 4. Partager
 **Partager → Gérer l'accès → « Toute personne disposant du lien peut afficher »**. Les lecteurs n'ont pas besoin d'accès à BigQuery : par défaut, la source utilise **tes identifiants (propriétaire)**. Les requêtes restent dans le quota gratuit de BigQuery vu la taille des tables (< 1 Mo).
