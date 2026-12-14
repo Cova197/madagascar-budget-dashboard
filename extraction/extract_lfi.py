@@ -10,12 +10,15 @@ The table is drawn with cell borders, so pdfplumber.extract_tables() rebuilds it
 reliably even when the raw text layer is out of order.
 
 Usage:
-    python extraction/extract_lfi.py                       # every LFI-*.pdf in data/raw/lois_finances
+    python extraction/extract_lfi.py                       # every LFI-*.pdf and LFR-*.pdf in data/raw/lois_finances
     python extraction/extract_lfi.py path/to/LFI-2025_loi.pdf
 
 Outputs (data/processed/):
     lfi_depenses_institutions.csv   tidy table: one row per year x institution x nature
     lfi_controles.csv               result of every consistency check
+
+Amending laws (LFR-*.pdf) go to separate lfr_*.csv files: they restate the whole year and
+must never be added to the initial budget.
 
 Passing PDF paths updates only their years and keeps the other years already in the CSVs.
 If any PDF cannot be extracted, nothing is written.
@@ -218,13 +221,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("pdfs", nargs="*", type=Path, help="LFI PDF files (default: all in data/raw)")
     args = parser.parse_args(argv)
 
-    pdfs = args.pdfs or sorted(p for p in RAW_DIR.glob("LFI-*.pdf") if "tome" not in p.name
+    pdfs = args.pdfs or sorted(p for p in RAW_DIR.glob("LF[IR]-*.pdf") if "tome" not in p.name
                                and "volume" not in p.name)
     if not pdfs:
         print(f"No LFI PDF found in {RAW_DIR}", file=sys.stderr)
         return 1
 
-    all_tidy, all_checks, errors = [], [], []
+    results: dict[str, tuple[list, list]] = {}  # "lfi" / "lfr" -> (tidy tables, checks)
+    errors = []
     for pdf_path in pdfs:
         try:
             tidy, checks = process(pdf_path)
@@ -244,8 +248,10 @@ def main(argv: list[str] | None = None) -> int:
         for _, f in failed.iterrows():
             print(f"    - {f['controle']} [{f['detail']}] attendu {f['attendu']}, "
                   f"calcule {f['calcule']} (ecart {f['ecart']})")
-        all_tidy.append(tidy)
-        all_checks.append(checks)
+        kind = "lfr" if pdf_path.name.upper().startswith("LFR") else "lfi"
+        tables, records = results.setdefault(kind, ([], []))
+        tables.append(tidy)
+        records.append(checks)
 
     if errors:
         # A missing year must not go unnoticed, and good files are never replaced by partial ones.
@@ -253,10 +259,14 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     partial = bool(args.pdfs)
-    write_csv(pd.concat(all_tidy), OUT_DIR / "lfi_depenses_institutions.csv", merge=partial)
-    write_csv(pd.concat(all_checks), OUT_DIR / "lfi_controles.csv", merge=partial)
-    print(f"-> {OUT_DIR / 'lfi_depenses_institutions.csv'}")
-    return 0 if all(c["ok"].all() for c in all_checks) else 2
+    all_ok = True
+    for kind, (tables, records) in results.items():
+        data_path = OUT_DIR / f"{kind}_depenses_institutions.csv"
+        write_csv(pd.concat(tables), data_path, merge=partial)
+        write_csv(pd.concat(records), OUT_DIR / f"{kind}_controles.csv", merge=partial)
+        all_ok = all_ok and all(c["ok"].all() for c in records)
+        print(f"-> {data_path}")
+    return 0 if all_ok else 2
 
 
 if __name__ == "__main__":

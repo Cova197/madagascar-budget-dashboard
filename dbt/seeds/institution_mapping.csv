@@ -57,3 +57,15 @@ MINISTERE DE L'ENVIRONNEMENT ET DU DEVELOPPEMENT DURABLE,environnement,Environne
 "MINISTERE DE L'AGRICULTURE, DE L'ELEVAGE",agriculture_elevage,Agriculture et Élevage,"Agriculture, élevage et pêche",ministere,Libellé 2024
 "MINISTERE DE L'INDUSTRIE, DU COMMERCE ET DE LA CONSOMMATION",industrie_commerce,Industrie et Commerce,"Commerce, industrie et tourisme",ministere,Libellé 2024
 SECRETARIAT D'ETAT CHARGE DES NOUVELLES VILLES ET DE L'HABITAT,nouvelles_villes_habitat,Nouvelles villes et Habitat,Infrastructures et transports,secretariat_etat,Libellé 2024
+MINISTERE DES MINES,mines,Mines et Ressources stratégiques,"Énergie, eau et mines",ministere,Libellé LFR 2024
+MINISTÈRE DE L'ENSEIGNEMENT SUPÉRIEUR ET DE LA RECHERCHE SCIENTIFIQUE,enseignement_superieur,Enseignement supérieur et Recherche,Éducation,ministere,Libellé LFR 2024
+MINISTÈRE DE L'INTÉRIEUR,interieur,Intérieur,Administration et territoire,ministere,Libellé LFR 2024
+MINISTÈRE DE LA JEUNESSE ET DES SPORTS,jeunesse_sports,Jeunesse et Sports,Jeunesse et sports,ministere,Libellé LFR 2024
+MINISTÈRE DE LA JUSTICE,justice,Justice,Justice,ministere,Libellé LFR 2024
+MINISTÈRE DE LA POPULATION ET DES SOLIDARITES,population_solidarites,Population et Solidarités,Protection sociale et emploi,ministere,Libellé LFR 2024
+MINISTÈRE DE LA SANTÉ PUBLIQUE,sante,Santé publique,Santé,ministere,Libellé LFR 2024
+MINISTÈRE DE LA SÉCURITÉ PUBLIQUE,securite_publique,Sécurité publique,Défense et sécurité,ministere,Libellé LFR 2024
+MINISTÈRE DELEGUÉ EN CHARGE DE LA GENDARMERIE NATIONALE,gendarmerie,Gendarmerie nationale,Défense et sécurité,secretariat_etat,Libellé LFR 2024
+MINISTÈRE DES AFFAIRES ETRANGÈRES,affaires_etrangeres,Affaires étrangères,Affaires étrangères,ministere,Libellé LFR 2024
+MINISTÈRE DES FORCES ARMEES,defense,Défense nationale,Défense et sécurité,ministere,Libellé LFR 2024
+"MINISTÈRE DU DÉVELOPPEMENT NUMÉRIQUE, DES POSTES ET DES TÉLÉCOMMUNICATIONS",numerique,Développement numérique et Télécommunications,"Numérique, communication et culture",ministere,Libellé LFR 2024

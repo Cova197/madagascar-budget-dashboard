@@ -49,7 +49,14 @@ details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;f
   <div class="big" id="total"></div>
   <div class="tiles" id="tiles"></div>
   <div class="warn" id="draft" hidden>2022 : il s'agit du <b>projet</b> de loi présenté au Parlement, pas du texte voté.</div>
-  <div class="warn" id="revised" hidden>2024 : ce budget initial a ensuite été <b>fortement réduit</b> par une loi rectificative, à environ 11 404 milliards Ar. La page montre le budget initial.</div>
+  <div class="warn" id="revised" hidden>Les chiffres ci-dessous montrent le budget <b>initial</b>. Il a été modifié ensuite : voir plus bas.</div>
+</section>
+
+<section id="revision" hidden>
+  <h2>Le budget a été modifié en cours d'année</h2>
+  <p id="revsummary"></p>
+  <p class="soft">Par domaine : montant voté au début, puis montant après la loi rectificative.</p>
+  <div id="revsectors"></div>
 </section>
 
 <section>
@@ -147,6 +154,21 @@ function renderEvolution(){
   $("evolution").replaceChildren(...nodes);
 }
 
+function renderRevision(rows,total){
+  const rev=D.revised.filter(r=>r.year===year);
+  $("revised").hidden=$("revision").hidden=!rev.length;
+  if(!rev.length) return;
+  const after=sum(rev), pct=(a,b)=>(b>=a?"+":"−")+nf(Math.abs(100*(b/a-1)))+" %";
+  $("revsummary").textContent="En "+year+", le budget est passé de "+money(total)+" à "+money(after)+" ("+pct(total,after)+").";
+  const before=Object.fromEntries(ranked(rows,"sector")), now=Object.fromEntries(ranked(rev,"sector"));
+  const names=Object.keys(before).sort((a,b)=>before[b]-before[a]);
+  const max=Math.max(...Object.values(before),...Object.values(now));
+  const line=(name,v,cls)=>{ const p=el("div","pair"), t=el("div","track"), f=el("div","fill"+cls);
+    f.style.width=100*v/max+"%"; t.append(f); p.append(el("span","soft",name),t,el("span",null,money(v))); return p };
+  $("revsectors").replaceChildren(...names.map(n=>{ const d=el("div","row");
+    d.append(el("b",null,n+" · "+pct(before[n],now[n]||0)), line("Au début",before[n],""), line("Révisé",now[n]||0," b")); return d }));
+}
+
 function render(){
   const rows=D.rows.filter(r=>r.year===year), total=sum(rows), c=D.context[year];
   [...$("years").children].forEach(b=>b.setAttribute("aria-pressed",+b.dataset.y===year));
@@ -160,7 +182,7 @@ function render(){
     tile(per100(invest,total)+" Ar sur 100","pour construire et équiper"),
     tile(per100(k("invest_externe"),invest)+" %","de cet investissement payé par l'étranger"));
   $("draft").hidden=!c.draft;
-  $("revised").hidden=year!==2024;
+  renderRevision(rows,total);
   const sec=ranked(rows,"sector");
   $("sectors").replaceChildren(...sec.map(([n,v])=>bar(n,v,sec[0][1],per100(v,total)+" Ar · "+money(v))));
   const kinds=[["Salaires des agents de l'État",k("solde"),"La paie des fonctionnaires et des militaires."],
