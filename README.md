@@ -94,3 +94,7 @@ See [docs/sources.md](docs/sources.md).
 
 ## Author
 Ny Tsiry David Razafindrazaka, Data Analyst based in Antananarivo, Madagascar.
+
+## License
+
+The code is released under the [MIT License](LICENSE). The source documents in `data/raw/` are official publications (and World Bank data) and remain under their publishers' terms.
