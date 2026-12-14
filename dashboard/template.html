@@ -387,6 +387,55 @@ details[open]>summary::before{content:"▾ "}
   </div>
 </div>
 
+<!-- ===== ÉCONOMIE ===== -->
+<div id="p-economie" class="panel">
+  <div class="kpi-row" id="ecokpis"></div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header"><h2>Croissance du PIB</h2></div>
+      <p class="note">Taux de croissance annuel du PIB réel, en pourcentage.</p>
+      <div id="eco-growth" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><h2>PIB par habitant</h2></div>
+      <p class="note">En dollars US courants.</p>
+      <div id="eco-gdppc" style="margin-top:10px"></div>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header"><h2>Inflation</h2></div>
+      <p class="note">Variation annuelle de l’indice des prix à la consommation.</p>
+      <div id="eco-inflation" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><h2>Pression fiscale</h2></div>
+      <p class="note">Recettes fiscales en pourcentage du PIB.</p>
+      <div id="eco-fiscal" style="margin-top:10px"></div>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header"><h2>Balance commerciale</h2></div>
+      <p class="note">Exportations et importations de biens, en millions USD.</p>
+      <div id="eco-trade" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><h2>Dette publique</h2></div>
+      <p class="note">En pourcentage du PIB.</p>
+      <div id="eco-debt" style="margin-top:10px"></div>
+    </div>
+  </div>
+  <div class="grid-1">
+    <div class="card">
+      <div class="card-header"><h2>Population</h2></div>
+      <p class="note">Évolution démographique depuis 2000.</p>
+      <div id="eco-pop" style="margin-top:10px"></div>
+    </div>
+  </div>
+  <div class="callout" style="margin-top:16px">Sources : Banque mondiale (via FRED), FMI, CNUCED, Focus Economics. Certaines séries sont partielles.</div>
+</div>
+
 <!-- ===== COMPRENDRE ===== -->
 <div id="p-aide" class="panel">
   <div class="card">
@@ -397,7 +446,7 @@ details[open]>summary::before{content:"▾ "}
     <details><summary>Financement extérieur</summary><p class="note">Part de l'investissement financée par des dons ou des emprunts venus de partenaires étrangers (Banque mondiale, Union européenne, etc.).</p></details>
     <details><summary>Opérations d'ordre</summary><p class="note">Écritures comptables internes, sans mouvement réel d'argent. Elles sont exclues des totaux affichés.</p></details>
     <details><summary>Ce qui n'est pas compté ici</summary><p class="note">Les totaux du budget n'incluent ni les intérêts de la dette publique, ni les opérations d'ordre. Côté recettes, seule la douane est traitée en détail.</p></details>
-    <details><summary>Sources des données</summary><p class="note">Lois de finances initiales et rectificatives (CNLEGIS, Assemblée nationale, CABRI). Comptes rendus d'exécution budgétaire des 4ᵉˢ trimestres 2023 et 2024 (ministère des Finances). Direction générale des douanes (recettes et tarif). Banque mondiale (population, indice des prix, PIB).</p></details>
+    <details><summary>Sources des données</summary><p class="note">Lois de finances initiales et rectificatives (CNLEGIS, Assemblée nationale, CABRI). Comptes rendus d’exécution budgétaire des 4ᵉˢ trimestres 2023 et 2024 (ministère des Finances). Direction générale des douanes (recettes et tarif). Banque mondiale via FRED (PIB, population). FMI et Macrotrends (inflation). CNUCED et OMC (commerce extérieur). Focus Economics et Trading Economics (dette publique). Statistics of the World (pression fiscale).</p></details>
   </div>
 </div>
 
@@ -609,10 +658,11 @@ const TABS = [
   ['budget', 'Budget', '💰'],
   ['depense', 'Exécution', '📋'],
   ['douane', 'Douane', '🚢'],
+  ['economie', 'Économie', '📈'],
   ['commune', 'Communes', '🏘'],
   ['aide', 'Glossaire', 'ℹ']
 ];
-const TAB_TITLES = { accueil: 'Vue d\'ensemble', budget: 'Budget détaillé', depense: 'Exécution budgétaire', douane: 'Recettes douanières', commune: 'Subventions communales', aide: 'Glossaire' };
+const TAB_TITLES = { accueil: 'Vue d\'ensemble', budget: 'Budget détaillé', depense: 'Exécution budgétaire', douane: 'Recettes douanières', economie: 'Indicateurs économiques', commune: 'Subventions communales', aide: 'Glossaire' };
 
 function show(tab, noScroll) {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
@@ -677,6 +727,7 @@ function renderHome() {
     ['budget', 'Budget détaillé', years.length + ' années', 'Domaines, composition, évolution', 'Explorer →'],
     ['depense', 'Exécution', spent ? nf(100 * spent.paye / spent.prevu_lf, 0) + ' % payés' : '', 'Ce qui a été dépensé', 'Voir →'],
     ['douane', 'Douane ' + lastC.annee, mdB(lastC.total_douanes), 'Recettes depuis 2005', 'Voir →'],
+    ['economie', 'Économie', D.macro && D.macro.gdp.length ? nf(D.macro.gdp[D.macro.gdp.length-1].gdp_per_capita_usd,0)+' $/hab.' : '', 'PIB, inflation, commerce', 'Voir →'],
     ['commune', nf(D.communes.length) + ' communes', 'Subventions 2025', 'Chercher votre commune', 'Chercher →']
   ].forEach(([tab, title, value, note, cta]) => {
     const btn = el('button', 'link-card');
@@ -938,6 +989,240 @@ function renderCustoms() {
 }
 
 /* ══════════════════════════════════════════
+   ÉCONOMIE
+   ══════════════════════════════════════════ */
+function lineChart(container, data, { label, unit, suffix, color, yMin, multiSeries }) {
+  container.innerHTML = '';
+  const W = 700, padL = 55, padR = 10, padT = 20, padB = 36;
+  const plotW = W - padL - padR, plotH = 200;
+  const H = plotH + padT + padB;
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', label || 'Graphique');
+
+  if (multiSeries) {
+    // multi-series: data = [{name, values:[{x,y}], color}]
+    let allVals = data.flatMap(s => s.values.map(v => v.y));
+    const maxY = Math.max(...allVals);
+    const minY = yMin != null ? yMin : Math.min(0, Math.min(...allVals));
+    const rangeY = maxY - minY || 1;
+
+    // Grid
+    const ticks = 5;
+    for (let i = 0; i <= ticks; i++) {
+      const v = minY + rangeY * i / ticks;
+      const y = padT + plotH - plotH * ((v - minY) / rangeY);
+      const line = document.createElementNS(ns, 'line');
+      Object.entries({x1:padL,x2:W-padR,y1:y,y2:y,class:'grid-line'}).forEach(([k,val])=>line.setAttribute(k,val));
+      svg.append(line);
+      const txt = document.createElementNS(ns, 'text');
+      txt.setAttribute('x',padL-6);txt.setAttribute('y',y+4);
+      txt.setAttribute('text-anchor','end');txt.classList.add('axis-label');
+      txt.textContent = nf(v, Math.abs(v)<10?1:0) + (suffix||'');
+      svg.append(txt);
+    }
+    // Baseline
+    if (minY <= 0 && maxY >= 0) {
+      const zy = padT + plotH - plotH * ((0 - minY) / rangeY);
+      const bl = document.createElementNS(ns,'line');
+      Object.entries({x1:padL,x2:W-padR,y1:zy,y2:zy,class:'baseline'}).forEach(([k,v])=>bl.setAttribute(k,v));
+      svg.append(bl);
+    }
+
+    const allX = [...new Set(data.flatMap(s=>s.values.map(v=>v.x)))].sort((a,b)=>a-b);
+    const xScale = x => padL + plotW * ((x - allX[0]) / (allX[allX.length-1] - allX[0] || 1));
+    const yScale = v => padT + plotH - plotH * ((v - minY) / rangeY);
+
+    // X labels
+    const showEvery = allX.length > 15 ? 5 : allX.length > 8 ? 2 : 1;
+    allX.forEach((x,i) => {
+      if (i % showEvery !== 0 && i !== allX.length-1) return;
+      const txt = document.createElementNS(ns,'text');
+      txt.setAttribute('x',xScale(x));txt.setAttribute('y',padT+plotH+18);
+      txt.setAttribute('text-anchor','middle');txt.classList.add('axis-label');
+      txt.textContent = x;
+      svg.append(txt);
+    });
+
+    data.forEach(series => {
+      const pts = series.values.filter(v=>v.y!=null).sort((a,b)=>a.x-b.x);
+      if (!pts.length) return;
+      const pathD = pts.map((p,i)=>(i?'L':'M')+xScale(p.x)+','+yScale(p.y)).join(' ');
+      const path = document.createElementNS(ns,'path');
+      path.setAttribute('d',pathD);path.setAttribute('fill','none');
+      path.setAttribute('stroke',series.color||'var(--s1)');path.setAttribute('stroke-width','2.5');
+      path.setAttribute('stroke-linejoin','round');path.setAttribute('stroke-linecap','round');
+      svg.append(path);
+
+      pts.forEach(p => {
+        const dot = document.createElementNS(ns,'circle');
+        dot.setAttribute('cx',xScale(p.x));dot.setAttribute('cy',yScale(p.y));
+        dot.setAttribute('r','4');dot.setAttribute('fill',series.color||'var(--s1)');
+        dot.style.opacity='0';
+        const hit = document.createElementNS(ns,'circle');
+        hit.setAttribute('cx',xScale(p.x));hit.setAttribute('cy',yScale(p.y));
+        hit.setAttribute('r','12');hit.setAttribute('fill','transparent');hit.style.cursor='pointer';
+        hit.addEventListener('pointerenter',e=>{dot.style.opacity='1';showTip(e,`<div class="tooltip-title">${p.x}</div><div style="color:${series.color||'var(--s1)'}">${series.name} : ${nf(p.y,p.y<10?2:1)}${suffix||''}</div>`)});
+        hit.addEventListener('pointermove',e=>showTip(e,tip.innerHTML));
+        hit.addEventListener('pointerleave',()=>{dot.style.opacity='0';hideTip()});
+        svg.append(dot,hit);
+      });
+    });
+
+    // Legend
+    const legend = el('div');legend.style.cssText='display:flex;gap:16px;margin-top:8px;flex-wrap:wrap';
+    data.forEach(s=>{
+      const item=el('div');item.style.cssText='display:flex;align-items:center;gap:5px;font-size:.75rem';
+      const sw=el('span');sw.style.cssText=`width:12px;height:3px;border-radius:2px;background:${s.color||'var(--s1)'}`;
+      item.append(sw,document.createTextNode(s.name));
+      legend.append(item);
+    });
+    container.append(svg,legend);
+    return;
+  }
+
+  // Single series
+  const vals = data.map(d=>d.value).filter(v=>v!=null);
+  const maxY = Math.max(...vals);
+  const minY = yMin != null ? yMin : Math.min(0, Math.min(...vals));
+  const rangeY = maxY - minY || 1;
+
+  const ticks = 5;
+  for (let i=0;i<=ticks;i++){
+    const v = minY + rangeY*i/ticks;
+    const y = padT+plotH-plotH*((v-minY)/rangeY);
+    const line=document.createElementNS(ns,'line');
+    Object.entries({x1:padL,x2:W-padR,y1:y,y2:y,class:'grid-line'}).forEach(([k,val])=>line.setAttribute(k,val));
+    svg.append(line);
+    const txt=document.createElementNS(ns,'text');
+    txt.setAttribute('x',padL-6);txt.setAttribute('y',y+4);
+    txt.setAttribute('text-anchor','end');txt.classList.add('axis-label');
+    txt.textContent = nf(v, Math.abs(v)<10?1:0) + (suffix||'');
+    svg.append(txt);
+  }
+
+  if (minY<=0 && maxY>=0){
+    const zy=padT+plotH-plotH*((0-minY)/rangeY);
+    const bl=document.createElementNS(ns,'line');
+    Object.entries({x1:padL,x2:W-padR,y1:zy,y2:zy,class:'baseline'}).forEach(([k,v])=>bl.setAttribute(k,v));
+    svg.append(bl);
+  }
+
+  const xMin=data[0].x, xMax=data[data.length-1].x;
+  const xScale = x => padL+plotW*((x-xMin)/(xMax-xMin||1));
+  const yScale = v => padT+plotH-plotH*((v-minY)/rangeY);
+
+  const showEvery = data.length>15?5:data.length>8?2:1;
+  data.forEach((d,i)=>{
+    if(i%showEvery!==0&&i!==data.length-1)return;
+    const txt=document.createElementNS(ns,'text');
+    txt.setAttribute('x',xScale(d.x));txt.setAttribute('y',padT+plotH+18);
+    txt.setAttribute('text-anchor','middle');txt.classList.add('axis-label');
+    txt.textContent=d.x; svg.append(txt);
+  });
+
+  const pts=data.filter(d=>d.value!=null);
+  if(pts.length){
+    const pathD=pts.map((d,i)=>(i?'L':'M')+xScale(d.x)+','+yScale(d.value)).join(' ');
+    const path=document.createElementNS(ns,'path');
+    path.setAttribute('d',pathD);path.setAttribute('fill','none');
+    path.setAttribute('stroke',color||'var(--s1)');path.setAttribute('stroke-width','2.5');
+    path.setAttribute('stroke-linejoin','round');path.setAttribute('stroke-linecap','round');
+    svg.append(path);
+
+    pts.forEach(d=>{
+      const dot=document.createElementNS(ns,'circle');
+      dot.setAttribute('cx',xScale(d.x));dot.setAttribute('cy',yScale(d.value));
+      dot.setAttribute('r','4');dot.setAttribute('fill',color||'var(--s1)');
+      dot.style.opacity='0';
+      const hit=document.createElementNS(ns,'circle');
+      hit.setAttribute('cx',xScale(d.x));hit.setAttribute('cy',yScale(d.value));
+      hit.setAttribute('r','12');hit.setAttribute('fill','transparent');hit.style.cursor='pointer';
+      hit.addEventListener('pointerenter',e=>{dot.style.opacity='1';showTip(e,`<div class="tooltip-title">${d.x}</div><div>${nf(d.value,d.value<10?2:1)}${suffix||''}</div>`)});
+      hit.addEventListener('pointermove',e=>showTip(e,tip.innerHTML));
+      hit.addEventListener('pointerleave',()=>{dot.style.opacity='0';hideTip()});
+      svg.append(dot,hit);
+    });
+  }
+
+  container.append(svg);
+}
+
+function renderEconomy() {
+  const M = D.macro;
+  if (!M) return;
+  const gdp = M.gdp || [], pop = M.population || [], infl = M.inflation || [];
+  const fisc = M.fiscalite || [], trade = M.commerce || [], debt = M.dette || [];
+
+  // KPIs — latest values
+  const kpis = $('ecokpis'); kpis.innerHTML = '';
+  const latestGdp = gdp.length ? gdp[gdp.length-1] : null;
+  const latestPop = pop.length ? pop[pop.length-1] : null;
+  const latestInfl = infl.length ? infl[infl.length-1] : null;
+  const latestFisc = fisc.length ? fisc[fisc.length-1] : null;
+
+  if (latestGdp) {
+    const prevGdp = gdp.length>=2 ? gdp[gdp.length-2] : null;
+    const gr = prevGdp ? 100*(latestGdp.gdp_nominal_usd/prevGdp.gdp_nominal_usd-1) : null;
+    kpis.append(kpiCard('PIB ' + latestGdp.year, nf(latestGdp.gdp_nominal_usd/1e9,1)+' Md USD', {trend:gr, sub:nf(Math.round(latestGdp.gdp_per_capita_usd))+' USD/hab.'}));
+  }
+  if (latestPop) kpis.append(kpiCard('Population ' + latestPop.year, nf(latestPop.population/1e6,1)+' M', {}));
+  if (latestInfl) kpis.append(kpiCard('Inflation ' + latestInfl.year, nf(latestInfl.inflation_pct,1)+' %', {}));
+  if (latestFisc) kpis.append(kpiCard('Pression fiscale ' + latestFisc.year, nf(latestFisc.tax_revenue_pct_gdp,1)+' %', {sub:'Recettes fiscales / PIB'}));
+
+  // GDP growth chart
+  if (gdp.length > 1) {
+    const growthData = gdp.filter(r=>r.gdp_growth_pct!=null).map(r=>({x:r.year,value:r.gdp_growth_pct}));
+    lineChart($('eco-growth'), growthData, {label:'Croissance du PIB',suffix:' %',color:'var(--s3)'});
+  }
+
+  // GDP per capita
+  if (gdp.length > 1) {
+    const pcData = gdp.filter(r=>r.gdp_per_capita_usd!=null).map(r=>({x:r.year,value:r.gdp_per_capita_usd}));
+    lineChart($('eco-gdppc'), pcData, {label:'PIB par habitant',suffix:' $',color:'var(--s1)',yMin:0});
+  }
+
+  // Inflation
+  if (infl.length > 1) {
+    const inflData = infl.map(r=>({x:r.year,value:r.inflation_pct}));
+    lineChart($('eco-inflation'), inflData, {label:'Inflation',suffix:' %',color:'var(--s2)'});
+  }
+
+  // Fiscal pressure
+  if (fisc.length > 1) {
+    const fiscData = fisc.map(r=>({x:r.year,value:r.tax_revenue_pct_gdp}));
+    lineChart($('eco-fiscal'), fiscData, {label:'Pression fiscale',suffix:' %',color:'var(--s4)',yMin:0});
+  }
+
+  // Trade (multi-series)
+  if (trade.length > 1) {
+    const tSeries = [
+      {name:'Exportations',color:'var(--s3)',values:trade.filter(r=>r.exports_goods_musd!=null).map(r=>({x:r.year,y:r.exports_goods_musd}))},
+      {name:'Importations',color:'var(--s2)',values:trade.filter(r=>r.imports_goods_musd!=null).map(r=>({x:r.year,y:r.imports_goods_musd}))}
+    ];
+    lineChart($('eco-trade'), tSeries, {label:'Commerce extérieur',suffix:' M$',multiSeries:true,yMin:0});
+  }
+
+  // Debt
+  if (debt.length > 1) {
+    const dSeries = [];
+    const extDebt = debt.filter(r=>r.dette_externe_pct_gdp!=null);
+    const pubDebt = debt.filter(r=>r.dette_publique_pct_gdp!=null);
+    if (extDebt.length) dSeries.push({name:'Dette extérieure',color:'var(--s2)',values:extDebt.map(r=>({x:r.year,y:r.dette_externe_pct_gdp}))});
+    if (pubDebt.length) dSeries.push({name:'Dette publique totale',color:'var(--s1)',values:pubDebt.map(r=>({x:r.year,y:r.dette_publique_pct_gdp}))});
+    if (dSeries.length) lineChart($('eco-debt'), dSeries, {label:'Dette publique',suffix:' %',multiSeries:true,yMin:0});
+  }
+
+  // Population
+  if (pop.length > 1) {
+    const popData = pop.map(r=>({x:r.year,value:r.population/1e6}));
+    lineChart($('eco-pop'), popData, {label:'Population',suffix:' M',color:'var(--s1)',yMin:0});
+  }
+}
+
+/* ══════════════════════════════════════════
    COMMUNES
    ══════════════════════════════════════════ */
 const plain = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -981,6 +1266,7 @@ renderBudget();
 renderEvolution();
 renderExecution();
 renderCustoms();
+renderEconomy();
 renderCommunes();
 
 const start = location.hash.slice(1);

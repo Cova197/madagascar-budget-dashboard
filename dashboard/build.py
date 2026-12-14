@@ -65,9 +65,19 @@ def build_data() -> dict:
         year: {name: records(f"execution_{year}_{name}.csv") for name in ("categories", "ministeres")}
         for year in (2023, 2024)
     }
+    macro = {
+        "gdp": records("macro_gdp.csv"),
+        "population": records("macro_population.csv"),
+        "inflation": records("macro_inflation.csv"),
+        "fiscalite": records("macro_fiscalite.csv"),
+        "commerce": records("macro_commerce.csv"),
+        "dette": records("macro_dette.csv"),
+        "aide": records("macro_aide.csv"),
+    }
     return {"context": context, "rows": rows, "revised": revised, "execution": execution,
             "customs": records("douanes_recettes.csv"),
-            "communes": communes[columns].values.tolist()}
+            "communes": communes[columns].values.tolist(),
+            "macro": macro}
 
 
 def main() -> None:
