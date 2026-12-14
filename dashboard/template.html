@@ -49,6 +49,7 @@ details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;f
   <div class="big" id="total"></div>
   <div class="tiles" id="tiles"></div>
   <div class="warn" id="draft" hidden>2022 : il s'agit du <b>projet</b> de loi présenté au Parlement, pas du texte voté.</div>
+  <div class="warn" id="revised" hidden>2024 : ce budget initial a ensuite été <b>fortement réduit</b> par une loi rectificative, à environ 11 404 milliards Ar. La page montre le budget initial.</div>
 </section>
 
 <section>
@@ -159,6 +160,7 @@ function render(){
     tile(per100(invest,total)+" Ar sur 100","pour construire et équiper"),
     tile(per100(k("invest_externe"),invest)+" %","de cet investissement payé par l'étranger"));
   $("draft").hidden=!c.draft;
+  $("revised").hidden=year!==2024;
   const sec=ranked(rows,"sector");
   $("sectors").replaceChildren(...sec.map(([n,v])=>bar(n,v,sec[0][1],per100(v,total)+" Ar · "+money(v))));
   const kinds=[["Salaires des agents de l'État",k("solde"),"La paie des fonctionnaires et des militaires."],
