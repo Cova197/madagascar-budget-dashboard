@@ -14,8 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 NATURES = ["solde", "indemnites", "biens_services", "transferts", "invest_interne", "invest_externe"]
 
 
-def build_data() -> dict:
-    lines = pd.read_csv(ROOT / "data" / "processed" / "lfi_depenses_institutions.csv")
+def load_rows(filename: str) -> tuple[pd.DataFrame, list[dict]]:
+    lines = pd.read_csv(ROOT / "data" / "processed" / filename)
     lines = lines[lines["section"] != "operations_ordre"].copy()
     lines["label"] = lines["institution"].str.upper().str.strip()
     mapping = pd.read_csv(ROOT / "dbt" / "seeds" / "institution_mapping.csv")
@@ -35,6 +35,12 @@ def build_data() -> dict:
          "total": int(sum(getattr(r, n) for n in NATURES))}
         for r in wide.itertuples()
     ]
+    return lines, rows
+
+
+def build_data() -> dict:
+    lines, rows = load_rows("lfi_depenses_institutions.csv")
+    _, revised = load_rows("lfr_depenses_institutions.csv")
 
     wb = pd.read_csv(ROOT / "data" / "raw" / "contexte" / "world_bank_mdg.csv")
     wb = wb.pivot(index="annee", columns="indicateur", values="valeur")
@@ -47,7 +53,7 @@ def build_data() -> dict:
         }
         for year in sorted(lines["annee"].unique())
     }
-    return {"context": context, "rows": rows}
+    return {"context": context, "rows": rows, "revised": revised}
 
 
 def main() -> None:

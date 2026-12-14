@@ -12,7 +12,7 @@ An end-to-end data project turning Madagascar's annual Finance Laws (*Lois de fi
 | Total spending, billion Ariary | 10,189 | 11,152 | 14,775 | 14,416 |
 | Share of investment financed externally | 61% | 63% | 69% | 71% |
 
-Initial budget appropriations in current Ariary (not adjusted for inflation), excluding accounting entries (*opérations d'ordre*). Every extracted total is checked against the totals printed in the law. The 2024 budget was later cut to about 11,404 billion by an amending law (LFR), not included here.
+Initial budget appropriations in current Ariary (not adjusted for inflation), excluding accounting entries (*opérations d'ordre*). Every extracted total is checked against the totals printed in the law. The 2024 budget was later cut to 11,404 billion by an amending law (LFR); the web dashboard shows both. The dbt models and Looker Studio use initial budgets only.
 
 ## Questions addressed
 1. How much does the State spend in total, per capita and as a share of GDP?
