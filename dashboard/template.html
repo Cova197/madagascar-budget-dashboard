@@ -220,7 +220,7 @@ function renderCommunes(){
     d.append(el("b",null,r[2]), el("div","soft","District : "+r[1]+" · Région : "+r[0]));
     [["Fonctionnement de la commune",r[3]],["Centres de santé de base",r[4]],["Secrétaires d'état civil",r[5]],["Écoles primaires publiques",r[6]],["Total",r[3]+r[4]+r[5]+r[6]]]
       .forEach(([n,v])=>{const p=el("div");p.style.cssText="display:flex;justify-content:space-between;gap:12px";
-        p.append(el(n==="Total"?"b":"span",null,n), el(n==="Total"?"b":"span",null,nf(v*1000)+" Ar"));d.append(p)});
+        const a=el(n==="Total"?"b":"span",null,nf(v*1000)+" Ar"); a.style.whiteSpace="nowrap"; p.append(el(n==="Total"?"b":"span",null,n), a);d.append(p)});
     return d }));
 }
 $("commune").oninput=renderCommunes; renderCommunes();
