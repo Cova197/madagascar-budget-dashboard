@@ -56,7 +56,11 @@ def build_data() -> dict:
     communes = pd.read_csv(ROOT / "data" / "processed" / "lfi_subventions_communes.csv")
     columns = ["region", "district", "commune", "fonctionnement", "centres_sante",
                "etat_civil", "ecoles_primaires"]
-    return {"context": context, "rows": rows, "revised": revised,
+    execution = {
+        name: pd.read_csv(ROOT / "data" / "processed" / f"execution_2024_{name}.csv").values.tolist()
+        for name in ("categories", "ministeres")
+    }
+    return {"context": context, "rows": rows, "revised": revised, "execution": execution,
             "communes": communes[columns].values.tolist()}
 
 
