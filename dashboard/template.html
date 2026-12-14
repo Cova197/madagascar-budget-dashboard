@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Où va l'argent public de Madagascar ?</title>
+<style>
+:root{--page:#f7f7f5;--card:#fff;--ink:#191919;--soft:#5f5f5f;--line:#e6e6e2;--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600}
+@media (prefers-color-scheme:dark){:root{--page:#0b0b0b;--card:#191919;--ink:#efefef;--soft:#a5a5a5;--line:#2e2e2e;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:880px;margin:auto;padding:24px 16px 56px}
+h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.15;margin:0 0 8px}
+h2{font-size:1.25rem;margin:0 0 4px}
+p{margin:0 0 12px}.soft{color:var(--soft);font-size:.92rem}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:16px}
+.years{position:sticky;top:0;z-index:2;background:var(--page);padding:10px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.big{font-size:clamp(2rem,8vw,3.2rem);font-weight:700;line-height:1.1}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:16px}
+.tile{border:1px solid var(--line);border-radius:10px;padding:12px}
+.tile b{display:block;font-size:1.45rem}
+.row{margin:12px 0}
+.row .top{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:12px}
+.row .top span:last-child{white-space:nowrap;font-weight:600;margin-left:auto}
+.track{height:10px;margin-top:4px}
+.fill{height:100%;background:var(--s1);border-radius:0 4px 4px 0;min-width:2px}
+.stack{display:flex;gap:2px;height:30px;margin:14px 0}
+.stack div{border-radius:3px}
+.key{display:flex;gap:10px;margin:10px 0}
+.key i{flex:0 0 14px;height:14px;border-radius:3px;margin-top:5px}
+.pair{display:grid;grid-template-columns:110px 1fr 130px;gap:10px;align-items:center;margin:4px 0;font-size:.92rem}
+.pair .fill.b{background:var(--s2)}
+input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;margin:8px 0}
+details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600}
+.warn{border-left:4px solid var(--s4);padding:6px 12px;margin-top:12px;font-size:.92rem}
+@media (max-width:520px){.pair{grid-template-columns:1fr auto}.pair .track{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+<main>
+<h1>Où va l'argent public de Madagascar ?</h1>
+<p class="soft">Ce que l'État prévoit de dépenser, d'après les lois de finances. Choisissez une année.</p>
+<div class="years" id="years" role="group" aria-label="Année"></div>
+
+<section aria-live="polite">
+  <p class="soft" id="headline"></p>
+  <div class="big" id="total"></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="warn" id="draft" hidden>2022 : il s'agit du <b>projet</b> de loi présenté au Parlement, pas du texte voté.</div>
+</section>
+
+<section>
+  <h2>Sur 100 Ariary, combien pour chaque domaine ?</h2>
+  <p class="soft">À droite : la part sur 100 Ar, puis le montant total.</p>
+  <div id="sectors"></div>
+</section>
+
+<section>
+  <h2>À quoi sert l'argent ?</h2>
+  <p class="soft">Les 100 mêmes Ariary, rangés par type de dépense.</p>
+  <div class="stack" id="stack" aria-hidden="true"></div>
+  <div id="keys"></div>
+</section>
+
+<section>
+  <h2>Chercher un ministère ou une institution</h2>
+  <input id="search" type="search" placeholder="Exemple : santé, éducation, sénat…" aria-label="Chercher un ministère">
+  <div id="list"></div>
+  <button id="more"></button>
+  <p class="soft" style="margin-top:12px">Un gros budget ne veut pas dire que tout est dépensé pour le ministère lui-même : il peut porter des dépenses communes. Les noms et les attributions des ministères changent d'une année à l'autre.</p>
+</section>
+
+<section>
+  <h2>Est-ce que le budget a vraiment augmenté ?</h2>
+  <p class="soft">Les prix montent chaque année. La 2<sup>e</sup> barre remet tous les montants aux prix de <span id="ref"></span> pour comparer ce qu'on peut réellement acheter.</p>
+  <select id="topic" aria-label="Domaine"></select>
+  <div id="evolution"></div>
+  <p class="soft" style="margin-top:12px">Il manque 2023 et 2024 dans les données : ce ne sont pas des années qui se suivent.</p>
+</section>
+
+<section>
+  <h2>Comprendre les mots</h2>
+  <details><summary>Loi de finances</summary><p>La loi votée chaque année qui autorise les dépenses et les recettes de l'État.</p></details>
+  <details><summary>Budget prévu et argent réellement dépensé</summary><p>Cette page montre les montants <b>prévus</b>. Ce qui a été réellement dépensé peut être différent.</p></details>
+  <details><summary>Investissement</summary><p>Les dépenses pour construire ou équiper : routes, écoles, réseaux d'eau…</p></details>
+  <details><summary>Financement extérieur</summary><p>Investissement payé avec de l'argent venu de l'étranger : dons ou emprunts.</p></details>
+  <details><summary>Ce qui n'est pas compté</summary><p>Les « opérations d'ordre », des écritures comptables qui ne sont pas de vraies dépenses. Les recettes (impôts, douanes) ne sont pas encore traitées.</p></details>
+  <details><summary>Sources</summary><p>Lois de finances initiales (CNLEGIS, Assemblée nationale, CABRI). Population, prix et PIB : Banque mondiale.</p></details>
+</section>
+</main>
+<script>
+const D = /*DATA*/;
+const $ = id => document.getElementById(id);
+const nf = (v,d=0) => v.toLocaleString("fr-FR",{maximumFractionDigits:d,minimumFractionDigits:d});
+const money = v => nf(v/1e9,v<1e10?1:0)+" milliards Ar";
+const per100 = (v,t) => { const p=100*v/t; return p<1 ? "moins de 1" : nf(p,p<10?1:0) };
+const sum = rows => rows.reduce((a,r)=>a+r.total,0);
+const years = Object.keys(D.context).map(Number);
+const refYear = Math.max(...years);
+const el = (tag,cls,text) => { const e=document.createElement(tag); if(cls)e.className=cls; if(text!=null)e.textContent=text; return e };
+let year = refYear, showAll = false;
+
+function bar(label,value,max,right){
+  const r=el("div","row"), top=el("div","top"), tr=el("div","track"), f=el("div","fill");
+  top.append(el("span",null,label), el("span",null,right));
+  f.style.width=100*value/max+"%"; tr.append(f); r.append(top,tr); return r;
+}
+function tile(value,label){ const t=el("div","tile"); t.append(el("b",null,value), el("span","soft",label)); return t }
+
+function ranked(rows,key){
+  const g={}; rows.forEach(r=>g[r[key]]=(g[r[key]]||0)+r.total);
+  return Object.entries(g).sort((a,b)=>b[1]-a[1]);
+}
+
+function renderList(){
+  const rows=D.rows.filter(r=>r.year===year), total=sum(rows), pop=D.context[year].population;
+  const norm=s=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
+  const q=norm($("search").value.trim());
+  const all=ranked(rows,"name"), found=all.filter(([n])=>norm(n).includes(q));
+  const shown=(q||showAll)?found:found.slice(0,10);
+  $("list").replaceChildren(...shown.map(([n,v])=>{
+    const node=bar(n,v,all[0][1],money(v));
+    node.append(el("div","soft",per100(v,total)+" Ar sur 100 · environ "+nf(v/pop)+" Ar par habitant"));
+    return node;
+  }));
+  if(!shown.length) $("list").append(el("p",null,"Aucun résultat pour cette année."));
+  $("more").hidden=!!q; $("more").textContent=showAll?"Voir les 10 premiers":"Voir les "+all.length;
+}
+
+function renderEvolution(){
+  const topic=$("topic").value;
+  const vals=years.map(y=>{
+    const v=sum(D.rows.filter(r=>r.year===y && (!topic||r.sector===topic)));
+    return {y,now:v,real:v*D.context[refYear].ipc/D.context[y].ipc};
+  });
+  const max=Math.max(...vals.flatMap(v=>[v.now,v.real]));
+  const line=(name,v,cls)=>{ const p=el("div","pair"), t=el("div","track"), f=el("div","fill"+cls);
+    f.style.width=100*v/max+"%"; t.append(f); p.append(el("span","soft",name),t,el("span",null,money(v))); return p };
+  const nodes=vals.map(v=>{ const d=el("div","row");
+    d.append(el("b",null,v.y+(D.context[v.y].draft?" (projet)":"")), line("Montant affiché",v.now,""), line("Prix de "+refYear,v.real," b")); return d });
+  const a=vals[0], b=vals[vals.length-1], change=100*(b.real/a.real-1);
+  nodes.push(el("p",null,"Une fois la hausse des prix retirée, de "+a.y+" à "+b.y+", ce budget "+
+    (Math.abs(change)<1?"est resté stable.":(change>0?"a augmenté de ":"a baissé de ")+nf(Math.abs(change))+" %.")));
+  $("evolution").replaceChildren(...nodes);
+}
+
+function render(){
+  const rows=D.rows.filter(r=>r.year===year), total=sum(rows), c=D.context[year];
+  [...$("years").children].forEach(b=>b.setAttribute("aria-pressed",+b.dataset.y===year));
+  $("headline").textContent="Budget de dépenses prévu pour "+year;
+  $("total").textContent=money(total);
+  const k=f=>rows.reduce((a,r)=>a+r[f],0);
+  const invest=k("invest_interne")+k("invest_externe");
+  $("tiles").replaceChildren(
+    tile(nf(total/c.population)+" Ar","par habitant sur l'année"),
+    tile(nf(100*total/c.gdp,1)+" %","de la richesse produite dans le pays (PIB)"),
+    tile(per100(invest,total)+" Ar sur 100","pour construire et équiper"),
+    tile(per100(k("invest_externe"),invest)+" %","de cet investissement payé par l'étranger"));
+  $("draft").hidden=!c.draft;
+  const sec=ranked(rows,"sector");
+  $("sectors").replaceChildren(...sec.map(([n,v])=>bar(n,v,sec[0][1],per100(v,total)+" Ar · "+money(v))));
+  const kinds=[["Salaires des agents de l'État",k("solde"),"La paie des fonctionnaires et des militaires."],
+    ["Fonctionnement",k("indemnites")+k("biens_services")+k("transferts"),"Indemnités, fournitures, services et aides versées à d'autres organismes."],
+    ["Investissement payé par Madagascar",k("invest_interne"),"Construction et équipement sur financement intérieur."],
+    ["Investissement payé par l'étranger",k("invest_externe"),"Construction et équipement grâce à des dons ou des prêts."]];
+  $("stack").replaceChildren(...kinds.map(([,v],i)=>{const d=el("div");d.style.cssText=`flex:${v} 1 0;background:var(--s${i+1})`;return d}));
+  $("keys").replaceChildren(...kinds.map(([n,v,help],i)=>{const r=el("div","key"),sw=el("i"),t=el("div");
+    sw.style.background=`var(--s${i+1})`; t.append(el("b",null,per100(v,total)+" Ar · "+n), el("div","soft",help+" Total : "+money(v)+".")); r.append(sw,t); return r}));
+  renderList();
+}
+
+years.forEach(y=>{const b=el("button",null,y+(D.context[y].draft?" (projet)":"")); b.dataset.y=y; b.onclick=()=>{year=y;render()}; $("years").append(b)});
+$("topic").append(new Option("Tout le budget",""), ...[...new Set(D.rows.map(r=>r.sector))].sort((a,b)=>a.localeCompare(b,"fr")).map(s=>new Option(s,s)));
+$("ref").textContent=refYear;
+$("search").oninput=renderList; $("topic").onchange=renderEvolution;
+$("more").onclick=()=>{showAll=!showAll;renderList()};
+render(); renderEvolution();
+</script>
+</body>
+</html>
