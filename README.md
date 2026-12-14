@@ -2,37 +2,51 @@
 
 > 🚧 Work in progress
 
-An end-to-end data project turning Madagascar's annual Finance Laws (*Lois de finances*, 2019–2026), published as PDFs, into a public, easy-to-read dashboard.
+An end-to-end data project turning Madagascar's annual Finance Laws (*Lois de finances*), published as PDFs, into an easy-to-read dashboard.
 
-## Questions answered
+**Years covered so far: 2021, 2022 (bill submitted to Parliament, not the voted law) and 2025.**
+
+## Key figures
+| | 2021 | 2022 (bill) | 2025 |
+|---|---|---|---|
+| Total spending, billion Ariary | 10,189 | 11,152 | 14,416 |
+| Share of investment financed externally | 61% | 63% | 71% |
+
+Initial budget appropriations in current Ariary (not adjusted for inflation), excluding accounting entries (*opérations d'ordre*). Every extracted total is checked against the totals printed in the law.
+
+## Questions addressed
 1. How much does the State spend in total, per capita and as a share of GDP?
 2. Which ministries receive the most, and how have their shares changed?
 3. How is spending split between operating costs and investment?
-4. Where does revenue come from (taxes, customs, grants, borrowing)?
-5. After inflation, did education and health budgets really grow?
+4. After inflation, did education and health budgets really grow?
+
+## Coming next
+- Finance Laws for 2019, 2020, 2023, 2024 and 2026
+- Revenue: taxes, customs, grants, borrowing
+- Public dashboard link and screenshots
 
 ## Stack
 ```
-Finance Law PDFs ─► Python (pdfplumber / camelot) ─► raw CSV
+Finance Law PDFs ─► Python (pdfplumber) ───────────► raw CSV
 World Bank API ───► Python ──────────────────────────┘
                               │
                      BigQuery (sandbox)
                               │
             dbt: staging ─► intermediate ─► marts (+ tests)
                               │
-                      Looker Studio (public)
+                      Looker Studio
 ```
 
 ## Repository structure
 | Folder | Content |
 |---|---|
-| `data/raw/lois_finances/` | Original Finance Law PDFs (2019–2026) |
+| `data/raw/lois_finances/` | Original Finance Law PDFs |
 | `data/raw/contexte/` | GDP, population, CPI, exchange rates |
 | `data/processed/` | Clean CSV extracted from the PDFs |
 | `extraction/` | Python extraction & download scripts |
 | `dbt/` | dbt project (models, tests, docs) |
 | `dashboard/` | Dashboard link, screenshots |
-| `docs/` | Methodology, data dictionary, sources |
+| `docs/` | Sources and Looker Studio build guide |
 
 ## Run the extraction
 ```powershell
@@ -40,6 +54,7 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 python extraction/extract_lfi.py
+python extraction/fetch_world_bank.py   # GDP, population, CPI, exchange rate
 ```
 Outputs in `data/processed/`:
 - `lfi_depenses_institutions.csv`: one row per year × institution × spending nature (thousands of Ariary)
@@ -52,7 +67,7 @@ $env:GCP_PROJECT_ID = "<your-project-id>"
 python extraction/load_bigquery.py          # -> dataset mg_budget_raw
 copy dbt\profiles.example.yml $HOME\.dbt\profiles.yml
 cd dbt
-dbt build                                   # seed + models + 25 tests
+dbt build                                   # seed + models + 24 tests
 ```
 
 dbt layers:
