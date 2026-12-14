@@ -38,6 +38,11 @@ def load_rows(filename: str) -> tuple[pd.DataFrame, list[dict]]:
     return lines, rows
 
 
+def records(filename: str) -> list[dict]:
+    data = pd.read_csv(ROOT / "data" / "processed" / filename)
+    return data.astype(object).where(data.notna(), None).to_dict("records")
+
+
 def build_data() -> dict:
     lines, rows = load_rows("lfi_depenses_institutions.csv")
     _, revised = load_rows("lfr_depenses_institutions.csv")
@@ -57,10 +62,11 @@ def build_data() -> dict:
     columns = ["region", "district", "commune", "fonctionnement", "centres_sante",
                "etat_civil", "ecoles_primaires"]
     execution = {
-        name: pd.read_csv(ROOT / "data" / "processed" / f"execution_2024_{name}.csv").values.tolist()
-        for name in ("categories", "ministeres")
+        year: {name: records(f"execution_{year}_{name}.csv") for name in ("categories", "ministeres")}
+        for year in (2023, 2024)
     }
     return {"context": context, "rows": rows, "revised": revised, "execution": execution,
+            "customs": records("douanes_recettes.csv"),
             "communes": communes[columns].values.tolist()}
 
 

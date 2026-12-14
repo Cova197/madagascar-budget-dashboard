@@ -59,15 +59,28 @@ details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;f
   <div id="revsectors"></div>
 </section>
 
-<section id="execution" hidden>
+<section id="execution">
   <h2>Qu'est-ce qui a été réellement dépensé ?</h2>
-  <p class="soft"><b>Engagé</b> : la dépense est lancée. <b>Mandaté</b> : l'ordre de payer est donné. Ni l'un ni l'autre ne prouve que l'argent a été versé.</p>
+  <div id="exyears" role="group" aria-label="Année d'exécution" style="display:flex;gap:8px;margin:10px 0"></div>
+  <p class="soft"><b>Engagé</b> : la dépense est lancée. <b>Mandaté</b> : l'ordre de payer est donné. <b>Payé</b> : l'argent est versé.</p>
+  <p class="soft" id="exnote"></p>
   <div class="warn">Ces chiffres ne couvrent pas les investissements payés par l'étranger.</div>
   <div id="excat"></div>
   <h2 style="margin-top:18px">Par ministère</h2>
-  <p class="soft">Hors salaires. « Prévu » = budget révisé.</p>
+  <p class="soft">Hors salaires.</p>
   <div id="exmin"></div>
   <button id="exmore"></button>
+</section>
+
+<section>
+  <h2>Combien rapporte la douane ?</h2>
+  <p id="dgsummary"></p>
+  <p class="soft" id="dgarrears">Fin 2024, 157,3 milliards Ar de droits et taxes restaient à recouvrer.</p>
+  <div id="dgyears"></div>
+  <button id="dgmore"></button>
+  <h2 style="margin-top:18px">Sur 100 Ariary de douane en <span id="dgref"></span></h2>
+  <div id="dgparts"></div>
+  <p class="soft">Montants aux prix de chaque année, sans correction de la hausse des prix.</p>
 </section>
 
 <section>
@@ -113,8 +126,8 @@ details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;f
   <details><summary>Budget prévu et argent réellement dépensé</summary><p>Cette page montre les montants <b>prévus</b>. Ce qui a été réellement dépensé peut être différent.</p></details>
   <details><summary>Investissement</summary><p>Les dépenses pour construire ou équiper : routes, écoles, réseaux d'eau…</p></details>
   <details><summary>Financement extérieur</summary><p>Investissement payé avec de l'argent venu de l'étranger : dons ou emprunts.</p></details>
-  <details><summary>Ce qui n'est pas compté</summary><p>Les intérêts de la dette et les « opérations d'ordre » (des écritures comptables) ne sont pas dans les totaux. Les recettes (impôts, douanes) ne sont pas encore traitées.</p></details>
-  <details><summary>Sources</summary><p>Lois de finances (CNLEGIS, Assemblée nationale, CABRI), compte rendu d'exécution du 4e trimestre 2024 (ministère des Finances). Population, prix et PIB : Banque mondiale.</p></details>
+  <details><summary>Ce qui n'est pas compté</summary><p>Les intérêts de la dette et les « opérations d'ordre » (des écritures comptables) ne sont pas dans les totaux. Côté recettes, seule la douane est traitée, pas encore les impôts intérieurs.</p></details>
+  <details><summary>Sources</summary><p>Lois de finances (CNLEGIS, Assemblée nationale, CABRI), comptes rendus d'exécution des 4es trimestres 2023 et 2024 (ministère des Finances). Recettes douanières et montants à recouvrer : Direction Générale des Douanes. Population, prix et PIB : Banque mondiale.</p></details>
 </section>
 </main>
 <script>
@@ -188,22 +201,26 @@ function renderRevision(rows,total){
     d.append(el("b",null,n+" · "+pct(before[n],now[n]||0)), line("Au début",before[n],""), line("Révisé",now[n]||0," b")); return d }));
 }
 
-let exAll=false;
 const md=v=>nf(v,1)+" md Ar";
-function exLine(label,plan,done,paid){
+function exLine(label,plan,done,mandated,paid){
   const p=el("div"), t=el("div","track"), f=el("div","fill");
   f.style.width=Math.min(100,plan?100*done/plan:0)+"%"; t.append(f);
   p.append(el("div",null,label+" : "+(plan?nf(100*done/plan)+" % engagé":"rien de prévu")),t,
-    el("div","soft","Prévu "+md(plan)+" · engagé "+md(done)+" · mandaté "+md(paid)));
+    el("div","soft","Prévu "+md(plan)+" · engagé "+md(done)+" · mandaté "+md(mandated)+(paid==null?"":" · payé "+md(paid))));
   return p;
 }
+let exYear=2024, exAll=false;
+const exValues=r=>[r.prevu_lfr??r.prevu_lf,r.engage,r.mandate,r.paye];
 function renderExecution(){
-  $("execution").hidden=year!==2024;
-  if(year!==2024) return;
-  $("excat").replaceChildren(...D.execution.categories.map(([,n,a,b,c])=>{const d=el("div","row"); d.append(exLine(n,a,b,c)); return d}));
+  const data=D.execution[exYear];
+  [...$("exyears").children].forEach(b=>b.setAttribute("aria-pressed",+b.textContent===exYear));
+  $("exnote").textContent=exYear===2023
+    ? "2023 : « prévu » = budget voté au départ. Les paiements ne sont pas publiés pour la dette et les salaires."
+    : "2024 : « prévu » = budget révisé. Le rapport 2024 ne publie pas les paiements.";
+  $("excat").replaceChildren(...data.categories.map(r=>{const d=el("div","row"); d.append(exLine(r.categorie,...exValues(r))); return d}));
   const by={};
-  D.execution.ministeres.forEach(([,n,k,a,b,c])=>(by[n]??={})[k]=[a,b,c]);
-  const total=m=>Object.values(m).reduce((s,v)=>s+v[0],0);
+  data.ministeres.forEach(r=>(by[r.institution_nom]??={})[r.nature]=exValues(r));
+  const total=m=>Object.values(m).reduce((a,v)=>a+v[0],0);
   const list=Object.entries(by).sort((a,b)=>total(b[1])-total(a[1]));
   $("exmin").replaceChildren(...(exAll?list:list.slice(0,8)).map(([n,m])=>{const d=el("div","row"); d.append(el("b",null,n));
     if(m.fonctionnement_hors_solde) d.append(exLine("Fonctionnement",...m.fonctionnement_hors_solde));
@@ -211,7 +228,24 @@ function renderExecution(){
     return d}));
   $("exmore").textContent=exAll?"Voir moins":"Voir les "+list.length+" institutions";
 }
+Object.keys(D.execution).map(Number).forEach(y=>{const b=el("button",null,String(y)); b.onclick=()=>{exYear=y;renderExecution()}; $("exyears").append(b)});
 $("exmore").onclick=()=>{exAll=!exAll;renderExecution()};
+
+let dgAll=false;
+function renderCustoms(){
+  const all=D.customs, last=all[all.length-1], max=Math.max(...all.map(r=>r.total_douanes));
+  $("dgsummary").textContent="En "+last.annee+", la douane a collecté "+md(last.total_douanes)+", soit "+
+    nf(100*last.total_douanes/last.total_recettes_fiscales)+" % des recettes fiscales du pays.";
+  $("dgyears").replaceChildren(...(dgAll?all:all.slice(-8)).map(r=>bar(String(r.annee),r.total_douanes,max,md(r.total_douanes))));
+  $("dgmore").textContent=dgAll?"Voir moins":"Voir depuis "+all[0].annee;
+  $("dgref").textContent=last.annee;
+  const parts=[["TVA sur les importations (hors pétrole)",last.tva_import],["Droits de douane",last.droit_de_douane],
+    ["TVA sur les produits pétroliers",last.tva_petroliers],["Taxe sur les produits pétroliers",last.taxe_petroliers],
+    ["Autres",last.autres_taxes+last.droit_de_sortie]];
+  const top=Math.max(...parts.map(p=>p[1]));
+  $("dgparts").replaceChildren(...parts.map(([n,v])=>bar(n,v,top,per100(v,last.total_douanes)+" Ar · "+md(v))));
+}
+$("dgmore").onclick=()=>{dgAll=!dgAll;renderCustoms()};
 
 function render(){
   const rows=D.rows.filter(r=>r.year===year), total=sum(rows), c=D.context[year];
@@ -227,7 +261,6 @@ function render(){
     tile(per100(k("invest_externe"),invest)+" %","de cet investissement payé par l'étranger"));
   $("draft").hidden=!c.draft;
   renderRevision(rows,total);
-  renderExecution();
   const sec=ranked(rows,"sector");
   $("sectors").replaceChildren(...sec.map(([n,v])=>bar(n,v,sec[0][1],per100(v,total)+" Ar · "+money(v))));
   const kinds=[["Salaires des agents de l'État",k("solde"),"La paie des fonctionnaires et des militaires."],
@@ -263,7 +296,7 @@ function renderCommunes(){
 $("commune").oninput=renderCommunes; renderCommunes();
 $("search").oninput=renderList; $("topic").onchange=renderEvolution;
 $("more").onclick=()=>{showAll=!showAll;renderList()};
-render(); renderEvolution();
+render(); renderEvolution(); renderExecution(); renderCustoms();
 </script>
 </body>
 </html>

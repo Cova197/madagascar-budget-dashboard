@@ -6,9 +6,17 @@ An end-to-end data project turning Madagascar's annual Finance Laws (*Lois de fi
 
 **Years covered so far: 2021, 2022 (bill submitted to Parliament, not the voted law), 2024 and 2025.**
 
-## Execution (2024)
+## Execution (2023-2024)
 
 `python extraction/extract_execution.py` reads the Q4 2024 execution report (`data/raw/execution/`): committed and ordered-for-payment amounts by category and institution, in billions of Ariary. Externally financed investment is not covered.
+
+`python extraction/extract_execution_2023.py` does the same for 2023 (forecasts are those of the initial law) and adds actual payments, which that report publishes for operating and internally financed investment spending.
+
+## Customs
+
+- `python extraction/extract_recettes_douanes.py`: customs revenue 2005-2025, checked against printed totals (`douanes_recettes.csv`, billions of Ariary).
+- `python extraction/extract_tarif.py`: rates per product code from the 2026 tariff after the amending law (`douanes_tarif_2026.csv`). A label such as "Autres" only makes sense with its parent heading, which is not extracted.
+- Source files, including the December 2024 customs report and the customs code, are in `data/raw/douanes/`.
 
 ## Communes (2025)
 

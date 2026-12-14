@@ -48,3 +48,15 @@ Mise à jour : 2026-12-14.
 
 ## Analyse externe utile
 - UNICEF, *Analyse du budget national de Madagascar 2026* (PDF) : pour contrôler les chiffres 2026.
+
+## Ajouts du 14/12/2026 : exécution 2023 et douanes (✅ téléchargés)
+
+| Document | Fichier | Source |
+|---|---|---|
+| Compte rendu d'exécution 4T 2023 | `data/raw/execution/CREB-4T-2023.pdf` | dgbf.mg, rubrique Transparence |
+| Évolution des recettes douanières 2005-2025 | `data/raw/douanes/EVOREC_2005_decembre_2025.xlsx` | douanes.gov.mg |
+| Tableau de bord DGD, décembre 2024 | `data/raw/douanes/tdb_DECEMBRE_2024-1.pdf` | douanes.gov.mg |
+| Tarif des douanes 2026, à jour de la LFR | `data/raw/douanes/TARIF-DES-DOUANES-2026-MAJ-LFR.pdf` | douanes.gov.mg |
+| Code des douanes après LFI 2026 | `data/raw/douanes/CODE-DES-DOUANES-APRES-LFI-2026.pdf` | douanes.gov.mg |
+
+Le tableau de bord de décembre 2025 n'est publié qu'en images sur le site, sans fichier à télécharger.
