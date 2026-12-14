@@ -71,11 +71,12 @@
   --seq-400: #338ced; --seq-500: #6aabf1; --seq-600: #9dc8f7;
 }
 *{box-sizing:border-box;margin:0}
+html,body{overflow-x:hidden;width:100%}
 [hidden]{display:none!important}
 body{background:var(--page);color:var(--ink);font:14px/1.5 'Inter',system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 
 /* --- Analytics Layout --- */
-.app{display:flex;min-height:100vh}
+.app{display:flex;min-height:100vh;overflow-x:hidden}
 
 /* Sidebar */
 .sidebar{width:220px;flex-shrink:0;background:var(--sidebar);border-right:1px solid var(--rule);padding:20px 0;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column}
@@ -89,7 +90,7 @@ body{background:var(--page);color:var(--ink);font:14px/1.5 'Inter',system-ui,-ap
 .sidebar-footer{padding:12px 20px;border-top:1px solid var(--rule);font-size:.7rem;color:var(--ink3);line-height:1.4}
 
 /* Main content */
-.main{flex:1;min-width:0;padding:24px 32px 60px}
+.main{flex:1;min-width:0;padding:24px 32px 60px;overflow-x:hidden}
 
 /* Top bar */
 .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
@@ -115,7 +116,7 @@ body{background:var(--page);color:var(--ink);font:14px/1.5 'Inter',system-ui,-ap
 /* Cards grid */
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
 .grid-1{margin-bottom:16px}
-.card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:20px;overflow:hidden}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:20px;overflow:hidden;max-width:100%}
 h2{font-size:.88rem;font-weight:600;line-height:1.3;margin-bottom:4px;color:var(--ink)}
 h3{font-size:.82rem;font-weight:600;margin:16px 0 6px;color:var(--ink)}
 p{margin:0}
@@ -143,7 +144,7 @@ p{margin:0}
 .pills button[aria-pressed=true]{background:var(--s1);color:#fff;border-color:var(--s1);font-weight:600}
 
 /* SVG charts */
-svg{display:block;width:100%}
+svg{display:block;width:100%;max-width:100%;height:auto}
 svg text{fill:var(--ink2);font:11px system-ui,-apple-system,sans-serif}
 svg .axis-label{fill:var(--ink3);font-size:10px;font-variant-numeric:tabular-nums}
 svg .bar-label{fill:var(--ink);font-size:11px;font-weight:600}
@@ -229,6 +230,12 @@ details[open]>summary::before{content:"▾ "}
   .link-cards{grid-template-columns:1fr}
   .main{padding:16px}
   .kpi-row{grid-template-columns:repeat(2,1fr)}
+  .card{padding:16px}
+  .hbar-name{flex:0 0 110px;font-size:.74rem}
+  .hbar-val{min-width:48px;font-size:.74rem}
+  h2{font-size:.82rem}
+  .note{font-size:.74rem}
+  .step-grid{grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:8px}
 }
 @media (min-width:901px){
   .mobile-nav{display:none !important}
@@ -240,7 +247,7 @@ details[open]>summary::before{content:"▾ "}
 }
 
 /* Mobile nav (top bar tabs) */
-.mobile-nav{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--rule);padding:0 16px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:0}
+.mobile-nav{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--rule);padding:0 16px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:0;margin:-16px -16px 16px}
 .mobile-nav::-webkit-scrollbar{display:none}
 .mobile-nav button{flex:0 0 auto;background:none;border:0;border-bottom:2px solid transparent;padding:10px 12px;font:inherit;font-size:.78rem;color:var(--ink2);cursor:pointer;white-space:nowrap;transition:color .12s,border-color .12s}
 .mobile-nav button:hover{color:var(--ink)}
@@ -257,11 +264,11 @@ details[open]>summary::before{content:"▾ "}
   <div class="sidebar-footer">Sources : ministère des Finances, Assemblée nationale, DGD, Banque mondiale.</div>
 </aside>
 
-<!-- Mobile nav -->
-<div class="mobile-nav" role="tablist" id="mnav"></div>
-
 <!-- Main content -->
 <div class="main">
+
+<!-- Mobile nav -->
+<div class="mobile-nav" role="tablist" id="mnav"></div>
 
 <div class="topbar">
   <h1 id="page-title">Vue d'ensemble</h1>
