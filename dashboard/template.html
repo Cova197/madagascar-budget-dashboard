@@ -89,6 +89,14 @@ details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;f
 </section>
 
 <section>
+  <h2>Et ma commune ?</h2>
+  <p class="soft">Subventions <b>prévues</b> pour chaque commune dans la loi de finances 2025. Cela ne prouve pas que l'argent a été versé.</p>
+  <input id="commune" type="search" placeholder="Nom de la commune, du district ou de la région" aria-label="Chercher une commune">
+  <p class="soft" id="ccount" aria-live="polite"></p>
+  <div id="communes"></div>
+</section>
+
+<section>
   <h2>Comprendre les mots</h2>
   <details><summary>Loi de finances</summary><p>La loi votée chaque année qui autorise les dépenses et les recettes de l'État.</p></details>
   <details><summary>Budget prévu et argent réellement dépensé</summary><p>Cette page montre les montants <b>prévus</b>. Ce qui a été réellement dépensé peut être différent.</p></details>
@@ -198,6 +206,24 @@ function render(){
 years.forEach(y=>{const b=el("button",null,y+(D.context[y].draft?" (projet)":"")); b.dataset.y=y; b.onclick=()=>{year=y;render()}; $("years").append(b)});
 $("topic").append(new Option("Tout le budget",""), ...[...new Set(D.rows.map(r=>r.sector))].sort((a,b)=>a.localeCompare(b,"fr")).map(s=>new Option(s,s)));
 $("ref").textContent=refYear;
+
+// Communes : montants en milliers d'Ariary dans la loi.
+const plain=s=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+const communes=D.communes.map(r=>({r, name:plain(r[2]), all:plain(r[2]+" "+r[1]+" "+r[0])}));
+function renderCommunes(){
+  const words=plain($("commune").value).split(" ").filter(Boolean), q=words.join(" ");
+  const found=words.length?communes.filter(c=>words.every(w=>c.all.includes(w)))
+    .sort((a,b)=>(b.name===q)-(a.name===q)||b.name.startsWith(q)-a.name.startsWith(q)):[];
+  $("ccount").textContent=!words.length?nf(communes.length)+" communes. Tapez un nom.":
+    !found.length?"Aucune commune trouvée.":found.length>8?nf(found.length)+" résultats, les 8 premiers sont affichés.":"";
+  $("communes").replaceChildren(...found.slice(0,8).map(({r})=>{const d=el("div","row");
+    d.append(el("b",null,r[2]), el("div","soft","District : "+r[1]+" · Région : "+r[0]));
+    [["Fonctionnement de la commune",r[3]],["Centres de santé de base",r[4]],["Secrétaires d'état civil",r[5]],["Écoles primaires publiques",r[6]],["Total",r[3]+r[4]+r[5]+r[6]]]
+      .forEach(([n,v])=>{const p=el("div");p.style.cssText="display:flex;justify-content:space-between;gap:12px";
+        p.append(el(n==="Total"?"b":"span",null,n), el(n==="Total"?"b":"span",null,nf(v*1000)+" Ar"));d.append(p)});
+    return d }));
+}
+$("commune").oninput=renderCommunes; renderCommunes();
 $("search").oninput=renderList; $("topic").onchange=renderEvolution;
 $("more").onclick=()=>{showAll=!showAll;renderList()};
 render(); renderEvolution();

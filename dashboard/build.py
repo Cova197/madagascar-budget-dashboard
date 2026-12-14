@@ -53,7 +53,11 @@ def build_data() -> dict:
         }
         for year in sorted(lines["annee"].unique())
     }
-    return {"context": context, "rows": rows, "revised": revised}
+    communes = pd.read_csv(ROOT / "data" / "processed" / "lfi_subventions_communes.csv")
+    columns = ["region", "district", "commune", "fonctionnement", "centres_sante",
+               "etat_civil", "ecoles_primaires"]
+    return {"context": context, "rows": rows, "revised": revised,
+            "communes": communes[columns].values.tolist()}
 
 
 def main() -> None:

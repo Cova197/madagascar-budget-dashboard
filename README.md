@@ -6,6 +6,10 @@ An end-to-end data project turning Madagascar's annual Finance Laws (*Lois de fi
 
 **Years covered so far: 2021, 2022 (bill submitted to Parliament, not the voted law), 2024 and 2025.**
 
+## Communes (2025)
+
+`python extraction/extract_communes.py` reads annex 16 of the 2025 finance law (volume 2): budgeted subsidies for 1,695 communes, written to `data/processed/lfi_subventions_communes.csv` (thousands of Ariary). Column sums match the printed totals. These are allocations, not proof of payment.
+
 ## Key figures
 | | 2021 | 2022 (bill) | 2024 | 2025 |
 |---|---|---|---|---|
