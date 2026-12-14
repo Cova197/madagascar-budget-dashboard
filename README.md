@@ -1,6 +1,6 @@
 # Where does Madagascar's public money go?
 
-> 🚧 Work in progress. **Dashboard:** [Looker Studio report](https://lookerstudio.google.com/reporting/680ac8cd-6616-40fa-8bc6-b3447476a408) (private until finished)
+> 🚧 Work in progress. **Dashboard (in French):** https://cova197.github.io/madagascar-budget-dashboard/
 
 An end-to-end data project turning Madagascar's annual Finance Laws (*Lois de finances*), published as PDFs, into an easy-to-read dashboard.
 
@@ -23,7 +23,7 @@ Initial budget appropriations in current Ariary (not adjusted for inflation), ex
 ## Coming next
 - Finance Laws for 2019, 2020, 2023, 2024 and 2026
 - Revenue: taxes, customs, grants, borrowing
-- Public dashboard link and screenshots
+- Screenshots of the dashboard
 
 ## Stack
 ```
@@ -34,7 +34,7 @@ World Bank API ───► Python ───────────────
                               │
             dbt: staging ─► intermediate ─► marts (+ tests)
                               │
-                      Looker Studio
+           Looker Studio + static web page
 ```
 
 ## Repository structure

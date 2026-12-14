@@ -21,3 +21,6 @@ Thumbs.db
 
 # Regenerable exports
 data/exports/
+
+# Local notes
+CLAUDE.md
