@@ -60,3 +60,23 @@ Mise à jour : 2026-12-14.
 | Code des douanes après LFI 2026 | `data/raw/douanes/CODE-DES-DOUANES-APRES-LFI-2026.pdf` | douanes.gov.mg |
 
 Le tableau de bord de décembre 2025 n'est publié qu'en images sur le site, sans fichier à télécharger.
+
+## Indicateurs économiques (vérifiés le 15/12/2026)
+
+Les fichiers `data/processed/macro_*.csv` reprennent maintenant une seule source par série, de 2000 à 2025, au lieu d'un mélange de sites secondaires.
+
+| Fichier | Indicateur | Source | Version |
+|---|---|---|---|
+| `macro_gdp.csv` | PIB courant, PIB par habitant, croissance réelle | Banque mondiale `NY.GDP.MKTP.CD`, `NY.GDP.PCAP.CD`, `NY.GDP.MKTP.KD.ZG` | mise à jour du 11/11/2026 |
+| `macro_population.csv` | Population | Banque mondiale `SP.POP.TOTL` | idem |
+| `macro_inflation.csv` | Inflation (prix à la consommation) | Banque mondiale `FP.CPI.TOTL.ZG` | idem |
+| `macro_taux_change.csv` | Ariary pour 1 USD, moyenne annuelle | Banque mondiale `PA.NUS.FCRF` | idem |
+| `macro_fiscalite.csv` | Recettes fiscales en % du PIB | Banque mondiale `GC.TAX.TOTL.GD.ZS` | idem (2025 pas encore publié) |
+| `macro_commerce.csv` | Biens et services, exportations et importations (balance des paiements) | Banque mondiale `BX.GSR.MRCH.CD`, `BM.GSR.MRCH.CD`, `BX.GSR.NFSV.CD`, `BM.GSR.NFSV.CD` ; solde = exportations − importations de biens | idem |
+| `macro_compte_courant.csv` | Compte courant en % du PIB | Banque mondiale `BN.CAB.XOKA.GD.ZS` | idem |
+| `macro_ide.csv` | IDE entrants nets | Banque mondiale `BX.KLT.DINV.CD.WD` | idem |
+| `macro_dette.csv` | Dette publique brute en % du PIB | FMI, Perspectives de l'économie mondiale, `GGXWDG_NGDP` (DataMapper) ; 2025 = estimation | copie du 01/12/2026 |
+| `macro_dette.csv` | Dette extérieure en % du PIB | Calcul : encours Banque mondiale `DT.DOD.DECT.CD` ÷ PIB `NY.GDP.MKTP.CD` | mise à jour du 11/11/2026 |
+| `macro_aide.csv` | Aide publique au développement nette reçue | Banque mondiale `DT.ODA.ODAT.CD` (2024 et 2025 pas encore publiés) | idem |
+
+À noter : les importations de la balance des paiements ne comptent ni le fret ni l'assurance, elles sont donc plus basses que les chiffres des douanes. `macro_aide.csv` n'est pas affiché dans le tableau de bord.
