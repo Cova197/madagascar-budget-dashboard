@@ -4,13 +4,21 @@
 
 An end-to-end data project turning Madagascar's annual Finance Laws (*Lois de finances*), published as PDFs, into an easy-to-read dashboard.
 
-**Years covered so far: 2021, 2022 (bill submitted to Parliament, not the voted law), 2024 and 2025.**
+**Years covered so far: 2021, 2022 (bill submitted to Parliament, not the voted law), 2024, 2025 and 2026 (amending law only: the initial 2026 law is not online yet).**
 
-## Execution (2023-2024)
+## Execution (2023, 2024 and Q1 2026)
 
 `python extraction/extract_execution.py` reads the Q4 2024 execution report (`data/raw/execution/`): committed and ordered-for-payment amounts by category and institution, in billions of Ariary. Externally financed investment is not covered.
 
 `python extraction/extract_execution_2023.py` does the same for 2023 (forecasts are those of the initial law) and adds actual payments, which that report publishes for operating and internally financed investment spending.
+
+`python extraction/import_execution_2026.py` reads a hand transcription of the Q1 2026 report (`data/raw/execution/CREB-1T-2026_tableaux.csv`, position at 31 March 2026, against the initial 2026 law) and checks every table against its printed total. Low rates are normal after one quarter, and that report gives no payments.
+
+## 2026 budget
+
+The initial 2026 law (Loi n° 2025-021) is not available online in a readable form (see `docs/sources.md`). The dashboard therefore shows 2026 from the amending law, Loi n° 2026-004 (LFR 2026), and labels it as such. Its table by institution (page 42) was transcribed into `data/raw/lois_finances/LFR-2026_tableau_institutions.csv`, then `python extraction/import_transcription.py` runs the same 156 consistency checks as the PDF extraction (rows, section totals, grand total) before adding it to `lfr_*.csv`. When the PDF can be downloaded, rerun the normal extraction on it to replace the transcription.
+
+2026 population, GDP and prices are projected from the last World Bank year with IMF World Economic Outlook figures (`data/raw/contexte/fmi_weo_projections.csv`).
 
 ## Customs
 
@@ -23,12 +31,12 @@ An end-to-end data project turning Madagascar's annual Finance Laws (*Lois de fi
 `python extraction/extract_communes.py` reads annex 16 of the 2025 finance law (volume 2): budgeted subsidies for 1,695 communes, written to `data/processed/lfi_subventions_communes.csv` (thousands of Ariary). Column sums match the printed totals. These are allocations, not proof of payment.
 
 ## Key figures
-| | 2021 | 2022 (bill) | 2024 | 2025 |
-|---|---|---|---|---|
-| Total spending, billion Ariary | 10,189 | 11,152 | 14,775 | 14,416 |
-| Share of investment financed externally | 61% | 63% | 69% | 71% |
+| | 2021 | 2022 (bill) | 2024 | 2025 | 2026 (amending law) |
+|---|---|---|---|---|---|
+| Total spending, billion Ariary | 10,189 | 11,152 | 14,775 | 14,416 | 16,470 |
+| Share of investment financed externally | 61% | 63% | 69% | 71% | 83% |
 
-Initial budget appropriations in current Ariary (not adjusted for inflation), excluding accounting entries (*opérations d'ordre*). Every extracted total is checked against the totals printed in the law. The 2024 budget was later cut to 11,404 billion by an amending law (LFR); the web dashboard shows both. The dbt models and Looker Studio use initial budgets only.
+Initial budget appropriations in current Ariary (not adjusted for inflation; 2026 is the amending law), excluding accounting entries (*opérations d'ordre*). Every extracted total is checked against the totals printed in the law. The 2024 budget was later cut to 11,404 billion by an amending law (LFR); the web dashboard shows both. The dbt models and Looker Studio use initial budgets only.
 
 ## Questions addressed
 1. How much does the State spend in total, per capita and as a share of GDP?
@@ -37,7 +45,7 @@ Initial budget appropriations in current Ariary (not adjusted for inflation), ex
 4. After inflation, did education and health budgets really grow?
 
 ## Coming next
-- Finance Laws for 2019, 2020, 2023 and 2026
+- Finance Laws for 2019, 2020 and 2023, and the initial 2026 law once it is online
 - Revenue: taxes, customs, grants, borrowing
 - Screenshots of the dashboard
 

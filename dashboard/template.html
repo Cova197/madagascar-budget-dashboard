@@ -463,7 +463,7 @@ details[open]>summary::before{content:"▾ "}
     <details><summary>Financement extérieur</summary><p class="note">Part de l'investissement financée par des dons ou des emprunts venus de partenaires étrangers (Banque mondiale, Union européenne, etc.).</p></details>
     <details><summary>Opérations d'ordre</summary><p class="note">Écritures comptables internes, sans mouvement réel d'argent. Elles sont exclues des totaux affichés.</p></details>
     <details><summary>Ce qui n'est pas compté ici</summary><p class="note">Les totaux du budget n'incluent ni les intérêts de la dette publique, ni les opérations d'ordre. Côté recettes, seule la douane est traitée en détail.</p></details>
-    <details><summary>Sources des données</summary><p class="note">Lois de finances initiales et rectificatives (CNLEGIS, Assemblée nationale, CABRI). Comptes rendus d’exécution budgétaire des 4ᵉˢ trimestres 2023 et 2024 (ministère des Finances). Direction générale des douanes (recettes et tarif). Banque mondiale (PIB, croissance, population, inflation, taux de change, pression fiscale, commerce extérieur, compte courant, IDE, dette extérieure). FMI, Perspectives de l’économie mondiale (dette publique).</p></details>
+    <details><summary>Sources des données</summary><p class="note">Lois de finances initiales et rectificatives (CNLEGIS, Assemblée nationale, CABRI). Comptes rendus d’exécution budgétaire des 4ᵉˢ trimestres 2023 et 2024 et du 1ᵉʳ trimestre 2026 (ministère des Finances). Pour 2026, loi de finances rectificative n° 2026-004 (CNLEGIS), la loi initiale n’étant pas encore en ligne. Direction générale des douanes (recettes et tarif). Banque mondiale (PIB, croissance, population, inflation, taux de change, pression fiscale, commerce extérieur, compte courant, IDE, dette extérieure). FMI, Perspectives de l’économie mondiale (dette publique ; projections 2026 de population, croissance et inflation).</p></details>
   </div>
 </div>
 
@@ -489,6 +489,8 @@ const pct = (v, t) => { const p = 100 * v / t; return p < 1 ? '< 1' : nf(p, p < 
 const sum = rows => rows.reduce((a, r) => a + r.total, 0);
 const years = Object.keys(D.context).map(Number);
 const refYear = Math.max(...years);
+// "(projet)": bill only; "(rectifiée)": initial law not published, amending law shown instead
+const yearLabel = y => y + (D.context[y].draft ? ' (projet)' : D.context[y].revised_only ? ' (rectifiée)' : '');
 const norm = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const CAT_COLORS = ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)', 'var(--s5)', 'var(--other)'];
 
@@ -714,10 +716,10 @@ function renderHome() {
   const prevTotal = prevYear ? sum(D.rows.filter(r => r.year === prevYear)) : null;
   const growth = prevTotal ? 100 * (total / prevTotal - 1) : null;
   kpis.append(
-    kpiCard('Budget ' + refYear, money(total), { trend: growth, sub: 'Dépenses prévues' }),
+    kpiCard('Budget ' + refYear, money(total), { trend: growth, sub: c.revised_only ? 'Loi rectificative' : 'Dépenses prévues' }),
     kpiCard('Par habitant', nf(Math.round(total / pop)) + ' Ar', { sub: nf(Math.round(total / pop / 365)) + ' Ar/jour' }),
-    kpiCard('Part du PIB', nf(100 * total / c.gdp, 1) + ' %', { sub: 'PIB ' + nf(c.gdp / 1e12, 1) + ' T Ar' }),
-    kpiCard('Population', nf(pop / 1e6, 1) + ' M', { sub: 'Estimation ' + refYear })
+    kpiCard('Part du PIB', nf(100 * total / c.gdp, 1) + ' %', { sub: 'PIB ' + nf(c.gdp / 1e12, 1) + ' T Ar' + (c.estimate ? ' (projection FMI)' : '') }),
+    kpiCard('Population', nf(pop / 1e6, 1) + ' M', { sub: (c.estimate ? 'Projection FMI ' : 'Estimation ') + refYear })
   );
 
   // Sector bars
@@ -770,7 +772,7 @@ function pills(id, values, labelFn, current, pick) {
 
 function renderBudget() {
   const rows = D.rows.filter(r => r.year === bYear), total = sum(rows), c = D.context[bYear];
-  pills('byears', years, y => y + (D.context[y].draft ? ' (projet)' : ''), bYear, y => { bYear = y; renderBudget(); });
+  pills('byears', years, yearLabel, bYear, y => { bYear = y; renderBudget(); });
 
   // KPIs for budget page
   const kpis = $('bkpis'); kpis.innerHTML = '';
@@ -778,16 +780,17 @@ function renderBudget() {
   const prevT = prevIdx >= 0 ? sum(D.rows.filter(r => r.year === years[prevIdx])) : null;
   const growth = prevT ? 100 * (total / prevT - 1) : null;
   kpis.append(
-    kpiCard((c.draft ? 'Projet ' : 'Budget ') + bYear, money(total), { trend: growth }),
+    kpiCard((c.draft ? 'Projet ' : c.revised_only ? 'Budget rectifié ' : 'Budget ') + bYear, money(total), { trend: growth }),
     kpiCard('Par habitant', nf(Math.round(total / c.population)) + ' Ar', {}),
     kpiCard('Part du PIB', nf(100 * total / c.gdp, 1) + ' %', {})
   );
 
-  $('bdraft').hidden = !c.draft;
+  $('bdraft').hidden = !c.draft && !c.revised_only;
   if (c.draft) $('bdraft').textContent = bYear + " : il s’agit du projet de loi, pas du texte définitivement voté.";
+  if (c.revised_only) $('bdraft').textContent = bYear + " : la loi de finances initiale n’est pas encore publiée en ligne. Les chiffres sont ceux de la loi de finances rectificative, votée en cours d’année." + (c.estimate ? " La part du PIB et le montant par habitant utilisent des projections du FMI." : "");
 
   // Revision
-  const rev = D.revised.filter(r => r.year === bYear);
+  const rev = c.revised_only ? [] : D.revised.filter(r => r.year === bYear);
   $('brevised').hidden = !rev.length;
   $('brevision').hidden = !rev.length;
   if (rev.length) {
@@ -852,7 +855,7 @@ function renderEvolution() {
   const c = $('bevo'); c.innerHTML = '';
   vals.forEach(v => {
     const row = el('div', 'hbar-row');
-    const nm = el('div', 'hbar-name', v.y + (D.context[v.y].draft ? ' (projet)' : ''));
+    const nm = el('div', 'hbar-name', yearLabel(v.y));
     const track = el('div', 'hbar-track');
     const fill = el('div', 'hbar-fill');
     fill.style.width = (100 * v.real / max) + '%';
@@ -879,12 +882,14 @@ $('btopic').onchange = renderEvolution;
 /* ══════════════════════════════════════════
    EXÉCUTION
    ══════════════════════════════════════════ */
+const exYears = Object.keys(D.execution).map(Number);
+const exLabel = y => y + (y === 2026 ? ' (au 31 mars)' : '');
 let exYear = 2023, exKind = 'investissement_interne', exAll = false;
 const exValues = r => ({ plan: r.prevu_lfr ?? r.prevu_lf, engaged: r.engage, ordered: r.mandate, paid: r.paye });
 
 function renderExecution() {
   const data = D.execution[exYear], cats = data.categories.filter(r => !r.categorie.includes('Intérêts')).map(r => [r.categorie, exValues(r)]);
-  pills('exyears', [2023, 2024], String, exYear, y => { exYear = y; renderExecution(); });
+  pills('exyears', exYears, exLabel, exYear, y => { exYear = y; renderExecution(); });
 
   // KPIs
   const kpis = $('exkpis'); kpis.innerHTML = '';
@@ -899,7 +904,9 @@ function renderExecution() {
 
   $('exnote').textContent = exYear === 2023
     ? 'Pour chaque type de dépense : le pourcentage du budget voté qui a été effectivement utilisé.'
-    : 'Sur le budget révisé. Le rapport 2024 ne fournit pas les montants payés.';
+    : exYear === 2026
+      ? 'Premier trimestre seulement (au 31 mars 2026), sur le budget initial : des taux bas sont normaux à ce stade de l’année. Le rapport ne fournit pas les montants payés.'
+      : 'Sur le budget révisé. Le rapport 2024 ne fournit pas les montants payés.';
 
   const labels = { 'Dépenses de solde': 'Salaires', 'Dépenses de fonctionnement': 'Fonctionnement', "Dépenses d'investissement": 'Investissement' };
   const steps = $('exsteps'); steps.innerHTML = '';

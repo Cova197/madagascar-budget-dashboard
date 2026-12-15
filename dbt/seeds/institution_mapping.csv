@@ -69,3 +69,13 @@ MINISTÈRE DELEGUÉ EN CHARGE DE LA GENDARMERIE NATIONALE,gendarmerie,Gendarmeri
 MINISTÈRE DES AFFAIRES ETRANGÈRES,affaires_etrangeres,Affaires étrangères,Affaires étrangères,ministere,Libellé LFR 2024
 MINISTÈRE DES FORCES ARMEES,defense,Défense nationale,Défense et sécurité,ministere,Libellé LFR 2024
 "MINISTÈRE DU DÉVELOPPEMENT NUMÉRIQUE, DES POSTES ET DES TÉLÉCOMMUNICATIONS",numerique,Développement numérique et Télécommunications,"Numérique, communication et culture",ministere,Libellé LFR 2024
+PRESIDENCE DE LA REFONDATION DE LA REPUBLIQUE,presidence,Présidence de la République,Pouvoirs publics et institutions,institution,Libellé LFR 2026
+MINISTERE CHARGE DE LA REFONDATION,refondation,Refondation,Pouvoirs publics et institutions,ministere,Nouveau en 2026 (ministère d'État auprès de la Présidence)
+MINISTÈRE DE L'INTÉRIEUR ET DE LA DECENTRALISATION,interieur,Intérieur,Administration et territoire,ministere,Libellé LFR 2026 : reprend la décentralisation (rattachée à l'Aménagement en 2025)
+MINISTERE DE L'AGRICULTURE ET DE LA SOUVERAINETE ALIMENTAIRE,agriculture_souverainete,Agriculture et Souveraineté alimentaire,"Agriculture, élevage et pêche",ministere,Nouveau en 2026 : agriculture et souveraineté alimentaire réunies ; l'élevage devient un ministère distinct
+MINISTERE DE L'ELEVAGE,elevage,Élevage,"Agriculture, élevage et pêche",ministere,Nouveau en 2026 : détaché de l'Agriculture
+MINISTERE DE L'INDUSTRIALISATION ET DU DEVELOPPEMENT DU SECTEUR PRIVE,industrialisation,Industrialisation et Secteur privé,"Commerce, industrie et tourisme",ministere,Nouveau en 2026 : issu de la séparation de l'Industrialisation et du Commerce
+MINISTERE DU COMMERCE ET DE LA CONSOMMATION,commerce,Commerce et Consommation,"Commerce, industrie et tourisme",ministere,Nouveau en 2026 : issu de la séparation de l'Industrialisation et du Commerce
+HAUT CONSEIL POUR LA DEFENSE DE LA DEMOCRATIE ET DE L'ETAT DE DROIT,hcdded,HCDDED,Pouvoirs publics et institutions,organe_constitutionnel,Libellé LFR 2026
+COMMISSION NATIONALE INDEPENDANTE DES DROITS DE L'HOMME,cnidh,CNIDH,Pouvoirs publics et institutions,organe_constitutionnel,Libellé LFR 2026
+"CONSEIL ECONOMIQUE, SOCIAL ET CULTUREL",cesc,"Conseil économique, social et culturel",Pouvoirs publics et institutions,organe_constitutionnel,Nouveau en 2026

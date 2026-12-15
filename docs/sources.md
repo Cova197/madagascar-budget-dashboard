@@ -2,7 +2,7 @@
 
 Statut : ⬜ à trouver · 🔍 trouvé, à télécharger · ✅ téléchargé · 📝 texte exploitable · 🖼️ scanné (OCR)
 
-Mise à jour : 2026-12-14.
+Mise à jour : 2026-12-15.
 
 ## Où chercher (par ordre d'utilité)
 1. **CNLEGIS** (portail législatif de l'État) : `https://cnlegis.gov.mg/uploads/L{année}-{numéro}-VF.pdf`, textes définitifs. Le site est instable et a cessé de répondre après une série de requêtes : y aller doucement.
@@ -19,7 +19,7 @@ Mise à jour : 2026-12-14.
 | 2023 | Loi n° 2022-0?? | ⬜ | | Non trouvé | |
 | 2024 | Loi n° 2023-021 | ✅ 📝 | `LFI-2024_loi.pdf` | CNLEGIS `L2023-021-VF.pdf` | Extraite, tous les contrôles passent |
 | 2025 | Loi n° 2024-025 | ✅ 📝 | `LFI-2025_loi.pdf`, `LFI-2025_volume2.pdf` | CABRI ; aussi CNLEGIS `L2024-025-VF.pdf` | |
-| 2026 | Loi n° 2025-021 du 20/12/2025 | ⬜ | | Pas encore en PDF en ligne (`L2025-021-VF` absent) | LFR 2026 : CNLEGIS `L2026-004-VF.pdf` |
+| 2026 | Loi n° 2025-021 du 20/12/2025 | ⬜ | | Introuvable en version exploitable au 15/12/2026 (voir « Budget 2026 » plus bas) | Le tableau de bord montre la LFR 2026 à la place |
 
 ## Autres documents téléchargés
 - `LFR-2024_loi.pdf` : Loi n° 2024-003 portant LFR 2024 (pour la V2).
@@ -45,6 +45,30 @@ Mise à jour : 2026-12-14.
 | Population | Banque mondiale `SP.POP.TOTL` | ⬜ |
 | Inflation / IPC | INSTAT ou Banque mondiale `FP.CPI.TOTL` | ⬜ |
 | Taux de change MGA/USD | BFM ou Banque mondiale `PA.NUS.FCRF` | ⬜ |
+
+## Budget 2026 (recherche du 15/12/2026)
+
+### Ce qui est utilisé
+| Document | Fichier local | Source | Notes |
+|---|---|---|---|
+| Loi n° 2026-004 portant LFR 2026 (adoptée par l'Assemblée le 22/06/2026, décision HCC du 15/07/2026) | `data/raw/lois_finances/LFR-2026_tableau_institutions.csv` (transcription) | CNLEGIS `L2026-004-VF.pdf`, page 42/50 | Tableau de répartition par institutions et ministères, en milliers d'Ariary. Le PDF n'a pas pu être téléchargé depuis l'environnement de travail (accès refusé par le réseau) : le tableau a été transcrit depuis une copie lue le 14/12/2026, puis vérifié par 156 contrôles arithmétiques (lignes, totaux de section, total général 19 655 997 196). À remplacer par l'extraction normale dès que le PDF est dans `data/raw/`. |
+| Compte rendu d'exécution budgétaire, 1ᵉʳ trimestre 2026 | `data/raw/execution/CREB-1T-2026_tableaux.csv` (transcription) | dgbf.mg, page Transparence (`creb-1t-2026-…pdf`) | Situation au 31/03/2026, comparée à la LFI 2026. Tableaux 6 (catégories), 12 (fonctionnement hors solde par ministère) et 16 (investissement interne par ministère), en milliards d'Ariary. Sommes contrôlées contre les totaux imprimés. |
+| Projections FMI 2026 | `data/raw/contexte/fmi_weo_projections.csv` | FMI DataMapper (Perspectives de l'économie mondiale) : `LP`, `NGDP_RPCH`, `PCPIPCH` | Population 32,3 M, croissance réelle 3,8 %, inflation 8,4 %. Servent à prolonger d'un an les séries Banque mondiale. |
+
+### Ce qui n'a pas été trouvé
+- **LFI 2026 (Loi n° 2025-021)** : CNLEGIS `L2025-021-VF.pdf` renvoie vers la page d'accueil. Les tomes 2 et 3 sont listés sur mef.gov.mg (`…/2026/janv/TOME 2 Loi 015-2025 LF2026 …`) mais le site du ministère était hors ligne. Le tome 2 sur dgbf.mg (`/api/textes/7/download`) ne se lit pas en ligne. Le budget des citoyens LFI 2026 n'existe que sur Google Drive, illisible ici. La page « Loi de Finances » de dgbf.mg répond 404.
+- **Exécution 2026 après mars** : la page Transparence de dgbf.mg ne publie pas encore de 2ᵉ ou 3ᵉ trimestre 2026 (ni le 4ᵉ trimestre 2025).
+- Chiffres LFI 2026 connus indirectement (tableau 6 du CREB 1T 2026, milliards d'Ariary) : solde 4 852,8 ; fonctionnement hors solde 2 029,5 ; investissement 8 902,0 ; intérêts 980,4 ; total 16 764,6.
+
+### Changements de périmètre des ministères en 2026 (LFR 2026)
+- La Présidence devient « Présidence de la Refondation de la République » ; création d'un **Ministère chargé de la Refondation**.
+- L'**Intérieur** reprend la décentralisation (rattachée à l'Aménagement du territoire en 2025).
+- **Agriculture et Souveraineté alimentaire** d'un côté, **Élevage** de l'autre ; une ligne résiduelle « Agriculture et Élevage » (15 milliards, surtout des salaires) subsiste.
+- **Industrialisation et Développement du secteur privé** et **Commerce et Consommation** remplacent le ministère commun de 2025.
+- Nouvel organe constitutionnel : le **Conseil économique, social et culturel**.
+- « Nouvelles villes et Habitat » n'apparaît plus.
+
+Comparer 2026 à 2025 revient donc à comparer une loi rectificative à une loi initiale, avec ces changements de périmètre.
 
 ## Analyse externe utile
 - UNICEF, *Analyse du budget national de Madagascar 2026* (PDF) : pour contrôler les chiffres 2026.
