@@ -1,0 +1,5 @@
+annee,indicateur,code_fmi,valeur,date_extraction
+2025,population_millions,LP,31.444,2026-12-15
+2026,population_millions,LP,32.319,2026-12-15
+2026,croissance_reelle_pct,NGDP_RPCH,3.8,2026-12-15
+2026,inflation_pct,PCPIPCH,8.4,2026-12-15

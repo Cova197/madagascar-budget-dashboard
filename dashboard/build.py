@@ -38,6 +38,36 @@ def load_rows(filename: str) -> tuple[pd.DataFrame, list[dict]]:
     return lines, rows
 
 
+def rows_years(rows: list[dict]) -> list[int]:
+    return sorted({r["year"] for r in rows})
+
+
+def world_bank_context() -> pd.DataFrame:
+    """World Bank context by year; years after the last World Bank year are IMF projections.
+
+    Population follows the IMF growth rate, CPI the IMF inflation forecast, and nominal GDP grows
+    with real growth and that inflation (an approximation of the GDP deflator).
+    """
+    wb = pd.read_csv(ROOT / "data" / "raw" / "contexte" / "world_bank_mdg.csv")
+    wb = wb.pivot(index="annee", columns="indicateur", values="valeur")
+    wb["projection"] = False
+    imf = pd.read_csv(ROOT / "data" / "raw" / "contexte" / "fmi_weo_projections.csv")
+    imf = imf.pivot(index="annee", columns="indicateur", values="valeur")
+    for year in sorted(y for y in imf.index if y > wb.index.max()):
+        if year - 1 not in wb.index or year - 1 not in imf.index:
+            continue
+        last, prices = wb.loc[year - 1], 1 + imf.loc[year, "inflation_pct"] / 100
+        wb.loc[year] = {
+            "population": last["population"] * imf.loc[year, "population_millions"]
+            / imf.loc[year - 1, "population_millions"],
+            "ipc_base_2010": last["ipc_base_2010"] * prices,
+            "pib_courant_ariary": last["pib_courant_ariary"] * prices
+            * (1 + imf.loc[year, "croissance_reelle_pct"] / 100),
+            "projection": True,
+        }
+    return wb
+
+
 def records(filename: str) -> list[dict]:
     data = pd.read_csv(ROOT / "data" / "processed" / filename)
     return data.astype(object).where(data.notna(), None).to_dict("records")
@@ -47,23 +77,29 @@ def build_data() -> dict:
     lines, rows = load_rows("lfi_depenses_institutions.csv")
     _, revised = load_rows("lfr_depenses_institutions.csv")
 
-    wb = pd.read_csv(ROOT / "data" / "raw" / "contexte" / "world_bank_mdg.csv")
-    wb = wb.pivot(index="annee", columns="indicateur", values="valeur")
+    # A year voted only through an amending law (initial law not published yet) is shown from it.
+    initial_years = set(rows_years(rows))
+    revised_only = sorted(set(rows_years(revised)) - initial_years)
+    rows += [r for r in revised if r["year"] in revised_only]
+
+    wb = world_bank_context()
     context = {
-        int(year): {
+        year: {
             "population": float(wb.loc[year, "population"]),
             "ipc": float(wb.loc[year, "ipc_base_2010"]),
             "gdp": float(wb.loc[year, "pib_courant_ariary"]),
+            "estimate": bool(wb.loc[year, "projection"]),
             "draft": bool(lines.loc[lines["annee"] == year, "fichier_source"].str.contains("projet").any()),
+            "revised_only": year in revised_only,
         }
-        for year in sorted(lines["annee"].unique())
+        for year in sorted(initial_years | set(revised_only))
     }
     communes = pd.read_csv(ROOT / "data" / "processed" / "lfi_subventions_communes.csv")
     columns = ["region", "district", "commune", "fonctionnement", "centres_sante",
                "etat_civil", "ecoles_primaires"]
     execution = {
         year: {name: records(f"execution_{year}_{name}.csv") for name in ("categories", "ministeres")}
-        for year in (2023, 2024)
+        for year in (2023, 2024, 2026)
     }
     macro = {
         "gdp": records("macro_gdp.csv"),
