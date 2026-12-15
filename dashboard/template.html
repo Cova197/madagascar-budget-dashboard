@@ -883,7 +883,7 @@ $('btopic').onchange = renderEvolution;
    EXÉCUTION
    ══════════════════════════════════════════ */
 const exYears = Object.keys(D.execution).map(Number);
-const exLabel = y => y + (y === 2026 ? ' (au 31 mars)' : '');
+const exLabel = y => y + (y === 2026 ? ' (au 31 mars)' : y === 2025 ? ' (au 30 juin)' : '');
 let exYear = 2023, exKind = 'investissement_interne', exAll = false;
 const exValues = r => ({ plan: r.prevu_lfr ?? r.prevu_lf, engaged: r.engage, ordered: r.mandate, paid: r.paye });
 
@@ -906,7 +906,9 @@ function renderExecution() {
     ? 'Pour chaque type de dépense : le pourcentage du budget voté qui a été effectivement utilisé.'
     : exYear === 2026
       ? 'Premier trimestre seulement (au 31 mars 2026), sur le budget initial : des taux bas sont normaux à ce stade de l’année. Le rapport ne fournit pas les montants payés.'
-      : 'Sur le budget révisé. Le rapport 2024 ne fournit pas les montants payés.';
+      : exYear === 2025
+        ? 'Premier semestre seulement (au 30 juin 2025), sur le budget initial : des taux bas sont normaux à ce stade de l’année. Le rapport ne fournit ni les montants mandatés ni les montants payés.'
+        : 'Sur le budget révisé. Le rapport 2024 ne fournit pas les montants payés.';
 
   const labels = { 'Dépenses de solde': 'Salaires', 'Dépenses de fonctionnement': 'Fonctionnement', "Dépenses d'investissement": 'Investissement' };
   const steps = $('exsteps'); steps.innerHTML = '';

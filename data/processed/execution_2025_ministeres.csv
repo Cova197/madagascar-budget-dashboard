@@ -1,0 +1,72 @@
+annee,institution_nom,nature,prevu_lf,engage
+2025,Présidence de la République,fonctionnement_hors_solde,73.0,26.5
+2025,Sénat,fonctionnement_hors_solde,21.3,9.6
+2025,Assemblée nationale,fonctionnement_hors_solde,69.3,32.5
+2025,Haute Cour constitutionnelle,fonctionnement_hors_solde,9.3,3.6
+2025,Primature,fonctionnement_hors_solde,34.8,12.8
+2025,Conseil du Fampihavanana Malagasy,fonctionnement_hors_solde,6.3,0.5
+2025,Commission électorale nationale indépendante (CENI),fonctionnement_hors_solde,16.4,5.4
+2025,Affaires étrangères,fonctionnement_hors_solde,34.4,22.4
+2025,Défense nationale,fonctionnement_hors_solde,71.3,26.4
+2025,Gendarmerie nationale,fonctionnement_hors_solde,25.2,6.9
+2025,Intérieur,fonctionnement_hors_solde,44.6,12.6
+2025,Sécurité publique,fonctionnement_hors_solde,14.8,4.0
+2025,Justice,fonctionnement_hors_solde,47.4,11.0
+2025,Économie et Finances,fonctionnement_hors_solde,1171.1,600.8
+2025,Travail et Fonction publique,fonctionnement_hors_solde,5.5,1.8
+2025,Tourisme,fonctionnement_hors_solde,7.9,2.4
+2025,Communication et Culture,fonctionnement_hors_solde,11.3,3.5
+2025,Industrialisation et Commerce,fonctionnement_hors_solde,29.2,22.1
+2025,Environnement et Développement durable,fonctionnement_hors_solde,11.2,2.8
+2025,Souveraineté alimentaire,fonctionnement_hors_solde,3.7,0.9
+2025,Agriculture et Élevage,fonctionnement_hors_solde,13.6,1.9
+2025,Pêche et Économie bleue,fonctionnement_hors_solde,14.4,3.2
+2025,Énergie et Hydrocarbures,fonctionnement_hors_solde,4.5,1.1
+2025,"Eau, Assainissement et Hygiène",fonctionnement_hors_solde,5.9,1.8
+2025,Mines et Ressources stratégiques,fonctionnement_hors_solde,10.5,3.4
+2025,Développement numérique et Télécommunications,fonctionnement_hors_solde,3.2,1.2
+2025,Nouvelles villes et Habitat,fonctionnement_hors_solde,6.8,1.8
+2025,Travaux publics,fonctionnement_hors_solde,11.8,3.0
+2025,Transports et Météorologie,fonctionnement_hors_solde,5.3,1.1
+2025,Décentralisation et Aménagement du territoire,fonctionnement_hors_solde,94.1,55.4
+2025,Santé publique,fonctionnement_hors_solde,65.2,10.6
+2025,Jeunesse et Sports,fonctionnement_hors_solde,13.3,4.8
+2025,Population et Solidarités,fonctionnement_hors_solde,29.7,5.9
+2025,Éducation nationale,fonctionnement_hors_solde,206.8,28.5
+2025,Enseignement technique et Formation professionnelle,fonctionnement_hors_solde,17.6,4.8
+2025,Enseignement supérieur et Recherche,fonctionnement_hors_solde,86.3,24.6
+2025,HCDDED,fonctionnement_hors_solde,2.0,1.2
+2025,CNIDH,fonctionnement_hors_solde,2.0,0.7
+2025,Haute Cour de justice,fonctionnement_hors_solde,3.4,1.5
+2025,Présidence de la République,investissement_interne,4.6,1.4
+2025,Assemblée nationale,investissement_interne,16.6,0.0
+2025,Primature,investissement_interne,1.7,0.0
+2025,Affaires étrangères,investissement_interne,2.5,2.5
+2025,Défense nationale,investissement_interne,9.8,0.0
+2025,Gendarmerie nationale,investissement_interne,4.3,0.0
+2025,Intérieur,investissement_interne,45.0,30.8
+2025,Sécurité publique,investissement_interne,0.0,0.0
+2025,Justice,investissement_interne,12.4,0.0
+2025,Économie et Finances,investissement_interne,282.0,110.5
+2025,Travail et Fonction publique,investissement_interne,1.9,0.0
+2025,Tourisme,investissement_interne,23.3,16.7
+2025,Communication et Culture,investissement_interne,5.5,0.0
+2025,Industrialisation et Commerce,investissement_interne,3.3,0.3
+2025,Environnement et Développement durable,investissement_interne,4.9,3.4
+2025,Souveraineté alimentaire,investissement_interne,123.6,48.0
+2025,Agriculture et Élevage,investissement_interne,16.3,0.4
+2025,Pêche et Économie bleue,investissement_interne,0.8,0.0
+2025,Énergie et Hydrocarbures,investissement_interne,587.6,0.0
+2025,"Eau, Assainissement et Hygiène",investissement_interne,169.0,72.3
+2025,Mines et Ressources stratégiques,investissement_interne,1.5,0.0
+2025,Développement numérique et Télécommunications,investissement_interne,0.9,0.0
+2025,Nouvelles villes et Habitat,investissement_interne,22.0,0.0
+2025,Travaux publics,investissement_interne,781.6,696.5
+2025,Transports et Météorologie,investissement_interne,69.8,0.0
+2025,Décentralisation et Aménagement du territoire,investissement_interne,21.9,0.7
+2025,Santé publique,investissement_interne,40.8,0.4
+2025,Jeunesse et Sports,investissement_interne,23.5,0.0
+2025,Population et Solidarités,investissement_interne,7.4,0.0
+2025,Éducation nationale,investissement_interne,62.3,20.1
+2025,Enseignement technique et Formation professionnelle,investissement_interne,4.5,0.0
+2025,Enseignement supérieur et Recherche,investissement_interne,17.0,11.4

@@ -99,7 +99,7 @@ def build_data() -> dict:
                "etat_civil", "ecoles_primaires"]
     execution = {
         year: {name: records(f"execution_{year}_{name}.csv") for name in ("categories", "ministeres")}
-        for year in (2023, 2024, 2026)
+        for year in (2023, 2024, 2025, 2026)
     }
     macro = {
         "gdp": records("macro_gdp.csv"),
