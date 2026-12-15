@@ -16,7 +16,7 @@ Mise à jour : 2026-12-15.
 | 2020 | Ordonnance n° 2019-016 du 23/12/2019 | ⬜ | | Fiche CABRI « Order No. 2019-016 » (PDF en 404) ; piste africa-laws.org | Adoptée par ordonnance. LFR Covid : Loi 2020-010 |
 | 2021 | Loi n° 2020-013 | ✅ 📝 | `LFI-2021_loi.pdf` | AN (r2) `archives_textes/pl/2020-013/` | Contient le tableau récapitulatif par institution |
 | 2022 | Projet de loi n° 018/2021 | ✅ 📝 | `LFI-2022_projet-loi.pdf`, `_tome1/2/3.pdf` | AN (r2) `depot_textes/pl/018-2021/` | ⚠️ Version **projet**, à comparer avec la loi votée. Le Tome 1 a peu de texte |
-| 2023 | Loi n° 2022-0?? | ⬜ | | Non trouvé | |
+| 2023 | Loi n° 2022-015 | ⬜ | | Introuvable en version exploitable au 15/12/2026 (voir « LFI 2023 » plus bas) | |
 | 2024 | Loi n° 2023-021 | ✅ 📝 | `LFI-2024_loi.pdf` | CNLEGIS `L2023-021-VF.pdf` | Extraite, tous les contrôles passent |
 | 2025 | Loi n° 2024-025 | ✅ 📝 | `LFI-2025_loi.pdf`, `LFI-2025_volume2.pdf` | CABRI ; aussi CNLEGIS `L2024-025-VF.pdf` | |
 | 2026 | Loi n° 2025-021 du 20/12/2025 | ⬜ | | Introuvable en version exploitable au 15/12/2026 (voir « Budget 2026 » plus bas) | Le tableau de bord montre la LFR 2026 à la place |
@@ -72,6 +72,28 @@ Comparer 2026 à 2025 revient donc à comparer une loi rectificative à une loi 
 
 ## Analyse externe utile
 - UNICEF, *Analyse du budget national de Madagascar 2026* (PDF) : pour contrôler les chiffres 2026.
+
+## Recherche du 15/12/2026 : LFI 2023 et exécution 2025
+
+### Exécution 2025 (1ᵉʳ semestre) : ajoutée
+
+| Document | Fichier local | Source | Notes |
+|---|---|---|---|
+| Compte rendu d'exécution budgétaire, 2ᵉ trimestre 2025 (publié le 31/07/2025) | `data/raw/execution/CREB-2T-2025_tableaux.csv` (transcription) | dgbf.mg, page Transparence, lien court vers Google Drive (fichier `CREB-2T-2025.pdf`, 29 pages, logo du MEF) | Situation au 30/06/2025, comparée à la LFI 2025, en milliards d'Ariary. Tableau 6 page 11 (catégories, colonnes LFI, Modifiés, Engagés), tableau 12 pages 14-15 (fonctionnement hors solde par ministère), tableau 16 page 21 (investissement sur financement interne par ministère). Le PDF n'a pas pu être téléchargé depuis l'environnement de travail : il a été lu dans le visualiseur Google Drive le 15/12/2026 et transcrit. Sommes contrôlées contre les totaux imprimés, et tableau 6 contre les tableaux 12 et 16. L'en-tête du tableau 16 indique « milliers d'Ariary » alors que les montants sont en milliards (ils correspondent au tableau 6). Le rapport ne donne ni mandaté ni payé. |
+
+Autres rapports 2025 repérés :
+- **1ᵉʳ trimestre 2025** : sur dgbf.mg (lien court vers Google Drive), non utilisé puisque le 2ᵉ trimestre est plus récent.
+- **3ᵉ trimestre 2025** : seulement un projet (`Projet_CREB_3T 2025_v19.01.pdf`) listé sur mef.gov.mg, site hors ligne le 15/12/2026.
+- **4ᵉ trimestre 2025 (année complète)** : introuvable.
+
+### LFI 2023 (Loi n° 2022-015) : non trouvée
+
+- **mef.gov.mg** : la loi promulguée et ses tomes sont listés (`lfi2023/LFI2023_N°2022-015_PROMULGUEE_FR.pdf`, tomes 1 à 3), mais le site était hors ligne le 15/12/2026.
+- **CNLEGIS** : `L2022-015-VF.pdf` renvoie vers la page d'accueil.
+- **dgfag.mg** : la page LFI cite la loi sans lien de téléchargement.
+- **Assemblée nationale** : seulement le corps de la loi amendée (errata du 16/12/2022), sans le tableau par institution.
+- **CABRI** : seulement le tome 2 livre 1 du **projet** (n° 017/2022), trop long pour être lu en entier ici. Ce n'est pas la loi votée.
+- Le CREB 4T 2023 déjà dans `data/raw/execution/` donne les crédits LFI 2023 par catégorie, mais pas par institution sous la forme des autres années.
 
 ## Ajouts du 14/12/2026 : exécution 2023 et douanes (✅ téléchargés)
 

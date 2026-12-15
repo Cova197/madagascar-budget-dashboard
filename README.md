@@ -6,11 +6,13 @@ An end-to-end data project turning Madagascar's annual Finance Laws (*Lois de fi
 
 **Years covered so far: 2021, 2022 (bill submitted to Parliament, not the voted law), 2024, 2025 and 2026 (amending law only: the initial 2026 law is not online yet).**
 
-## Execution (2023, 2024 and Q1 2026)
+## Execution (2023, 2024, first half of 2025 and Q1 2026)
 
 `python extraction/extract_execution.py` reads the Q4 2024 execution report (`data/raw/execution/`): committed and ordered-for-payment amounts by category and institution, in billions of Ariary. Externally financed investment is not covered.
 
 `python extraction/extract_execution_2023.py` does the same for 2023 (forecasts are those of the initial law) and adds actual payments, which that report publishes for operating and internally financed investment spending.
+
+`python extraction/import_execution_2025.py` reads a hand transcription of the Q2 2025 report (`data/raw/execution/CREB-2T-2025_tableaux.csv`, position at 30 June 2025, against the initial 2025 law) and checks every table against its printed total. That report gives commitments only: no ordered-for-payment amounts and no payments. No report after June 2025 could be found (see `docs/sources.md`).
 
 `python extraction/import_execution_2026.py` reads a hand transcription of the Q1 2026 report (`data/raw/execution/CREB-1T-2026_tableaux.csv`, position at 31 March 2026, against the initial 2026 law) and checks every table against its printed total. Low rates are normal after one quarter, and that report gives no payments.
 
@@ -45,7 +47,8 @@ Initial budget appropriations in current Ariary (not adjusted for inflation; 202
 4. After inflation, did education and health budgets really grow?
 
 ## Coming next
-- Finance Laws for 2019, 2020 and 2023, and the initial 2026 law once it is online
+- Finance Laws for 2019, 2020 and 2023 (see `docs/sources.md` for where the 2023 law was searched), and the initial 2026 law once it is online
+- 2025 execution after June (Q3 and full year)
 - Revenue: taxes, customs, grants, borrowing
 - Screenshots of the dashboard
 
