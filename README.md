@@ -1,5 +1,7 @@
 # Where does Madagascar's public money go?
 
+[![Dashboard overview: 2026 budget, spending by sector and by type](dashboard/screenshot-overview.jpg)](https://cova197.github.io/madagascar-budget-dashboard/)
+
 > 🚧 Work in progress. **Dashboard (in French):** https://cova197.github.io/madagascar-budget-dashboard/
 
 An end-to-end data project turning Madagascar's annual Finance Laws (*Lois de finances*), published as PDFs, into an easy-to-read dashboard.
@@ -50,7 +52,6 @@ Initial budget appropriations in current Ariary (not adjusted for inflation; 202
 - Finance Laws for 2019, 2020 and 2023 (see `docs/sources.md` for where the 2023 law was searched), and the initial 2026 law once it is online
 - 2025 execution after June (Q3 and full year)
 - Revenue: taxes, customs, grants, borrowing
-- Screenshots of the dashboard
 
 ## Stack
 ```
